@@ -260,3 +260,4 @@ app.mawja.android.lab.NightLevelingTest
 app.mawja.android.lab.OneHandLayoutTest
 app.mawja.android.ui.theme.TimeOfDayThemeTest
 app.mawja.android.ui.theme.EffectBudgetTest
+app.mawja.android.lab.WatchRhythmTest

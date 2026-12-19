@@ -5486,4 +5486,9 @@
     <string name="lab_forget_title">تنسّي ملف ذوقك؟</string>
     <string name="lab_forget_message">الرئيسية هتبدأ من الأول. اللي اخترت تخفيه هيفضل مخفي. مفيش رجوع في ده.</string>
     <string name="lab_forget_confirm">انسى</string>
+    <string name="lab_rhythm_peak">ساعتك المعتادة</string>
+    <string name="lab_rhythm_peak_value">حوالي %1$s، و%2$d%% من مشاهدتك بتبدأ آخر الليل (من ١٠ مساءً لـ٥ فجراً)</string>
+    <string name="lab_rhythm_finish">بتكمّل اللي بتفتحه؟</string>
+    <string name="lab_rhythm_finish_value">بتكمّل %1$d%% من الفيديوهات للآخر وبتسيب %2$d%% في أول خُمسها</string>
+    <string name="lab_rhythm_none">كام يوم مشاهدة كمان وده هيتملي</string>
 </resources>

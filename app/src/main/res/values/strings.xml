@@ -5093,4 +5093,9 @@
     <string name="lab_forget_title">Forget your taste profile?</string>
     <string name="lab_forget_message">Home starts fresh. What you chose to hide stays hidden. This cannot be undone.</string>
     <string name="lab_forget_confirm">Forget</string>
+    <string name="lab_rhythm_peak">Your usual hour</string>
+    <string name="lab_rhythm_peak_value">Around %1$s, and %2$d%% of your watching starts late at night (10 pm to 5 am)</string>
+    <string name="lab_rhythm_finish">Do you finish what you open?</string>
+    <string name="lab_rhythm_finish_value">You watch %1$d%% of videos to the end and drop %2$d%% in the first fifth</string>
+    <string name="lab_rhythm_none">A few more days of watching and this fills in</string>
 </resources>

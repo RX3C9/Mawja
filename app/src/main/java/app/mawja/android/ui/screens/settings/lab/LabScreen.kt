@@ -63,6 +63,22 @@ internal fun LabScreen(
     val statsTopTitle = stringResource(R.string.lab_stats_top_channel)
     val statsMixTitle = stringResource(R.string.lab_stats_mix)
     val statsMix = stringResource(R.string.lab_stats_mix_value, week.musicPercent, week.shortsPercent)
+    val rhythm = androidx.compose.runtime.remember(history) { app.mawja.android.lab.WatchRhythms.of(history, System.currentTimeMillis()) }
+    val rhythmReady = app.mawja.android.lab.WatchRhythms.enough(rhythm)
+    val rhythmPeakTitle = stringResource(R.string.lab_rhythm_peak)
+    val rhythmPeak =
+        if (rhythmReady && rhythm.peakHour != null) {
+            stringResource(R.string.lab_rhythm_peak_value, "%02d:00".format(rhythm.peakHour), rhythm.nightPercent)
+        } else {
+            stringResource(R.string.lab_rhythm_none)
+        }
+    val rhythmFinishTitle = stringResource(R.string.lab_rhythm_finish)
+    val rhythmFinish =
+        if (rhythmReady && rhythm.sample > 0) {
+            stringResource(R.string.lab_rhythm_finish_value, rhythm.finishedPercent, rhythm.droppedPercent)
+        } else {
+            stringResource(R.string.lab_rhythm_none)
+        }
     val sleepSentence by MawjaLab.sleepSentence.collectAsStateWithLifecycle()
     val nightSounds by MawjaLab.nightSounds.collectAsStateWithLifecycle()
     val bedtime by MawjaLab.bedtime.collectAsStateWithLifecycle()
@@ -168,6 +184,8 @@ internal fun LabScreen(
             info("lab.stats.average", statsAvgTitle, statsAvg)
             info("lab.stats.top", statsTopTitle, week.topChannel ?: "—")
             info("lab.stats.mix", statsMixTitle, statsMix)
+            info("lab.stats.rhythm", rhythmPeakTitle, rhythmPeak)
+            info("lab.stats.finish", rhythmFinishTitle, rhythmFinish)
             nav(
                 LabIndex.memo,
                 onClick = {
