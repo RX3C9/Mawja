@@ -1,0 +1,4 @@
+{"apps": [
+ {"name": "Seal", "summary": "Video/Audio Downloader for Android, based on yt-dlp", "url": "https://f-droid.org/packages/com.junkfood.seal/"},
+ {"name": "Shuttle", "summary": "Local music player", "url": "https://f-droid.org/packages/x.y/"}
+]}

@@ -37,6 +37,11 @@ internal fun ShortsPagerPlaybackEffects(
     val settledShortId = shorts.getOrNull(settledPage)?.id
     val preparedShortId = remember { mutableStateOf<String?>(null) }
 
+    // Time guardian (opt-in): every reel that settles is one swipe; a long quick run suggests a break.
+    LaunchedEffect(settledShortId) {
+        if (settledShortId != null) app.mawja.android.lab.MawjaLab.onShortSwiped()
+    }
+
     LaunchedEffect(settledPage, settledShortId, targetHeight) {
         val height = targetHeight ?: return@LaunchedEffect
         val current = shorts.getOrNull(settledPage) ?: return@LaunchedEffect

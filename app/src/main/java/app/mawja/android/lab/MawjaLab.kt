@@ -16,7 +16,8 @@ object MawjaLab {
     private var prefs: SharedPreferences? = null
 
     private val _mood = MutableStateFlow(FeedMood.OFF)
-    private val _guardian = MutableStateFlow(true)
+    // Opt-in: the guardian only watches once the viewer turns it on in the Lab.
+    private val _guardian = MutableStateFlow(false)
 
     val mood: StateFlow<FeedMood> = _mood.asStateFlow()
     val guardian: StateFlow<Boolean> = _guardian.asStateFlow()
@@ -25,6 +26,42 @@ object MawjaLab {
     val shakeRewind: StateFlow<Boolean> = _shakeRewind.asStateFlow()
 
     fun setShakeRewind(on: Boolean) = save("shake_rewind", on) { _shakeRewind.value = on }
+
+    private val _aiArabicCaptions = MutableStateFlow(false)
+
+    /** Foreign captions get an Arabic second line, translated by Gemini with the member's own key (else YouTube's). */
+    val aiArabicCaptions: StateFlow<Boolean> = _aiArabicCaptions.asStateFlow()
+
+    fun setAiArabicCaptions(on: Boolean) = save("ai_arabic_captions", on) { _aiArabicCaptions.value = on }
+
+    private val _speechMemory = MutableStateFlow(false)
+
+    /** Keeps the spoken words of watched videos on the phone, so a phrase can be found across history. */
+    val speechMemory: StateFlow<Boolean> = _speechMemory.asStateFlow()
+
+    fun setSpeechMemory(on: Boolean) = save("speech_memory", on) { _speechMemory.value = on }
+
+    /** A video to open at a moment, asked for by a Lab screen that has no player of its own. */
+    data class PlayAt(
+        val video: app.mawja.android.data.model.Video,
+        val startMs: Long,
+    )
+
+    private val _playRequests =
+        kotlinx.coroutines.flow.MutableSharedFlow<PlayAt>(
+            extraBufferCapacity = 1,
+            onBufferOverflow = kotlinx.coroutines.channels.BufferOverflow.DROP_OLDEST,
+        )
+
+    /** Collected by the app shell, which owns the player. */
+    val playRequests: kotlinx.coroutines.flow.SharedFlow<PlayAt> = _playRequests
+
+    fun requestPlay(
+        video: app.mawja.android.data.model.Video,
+        startMs: Long,
+    ) {
+        _playRequests.tryEmit(PlayAt(video, startMs.coerceAtLeast(0L)))
+    }
 
     private val _sleepSentence = MutableStateFlow(true)
     private val _nightSounds = MutableStateFlow(true)
@@ -73,7 +110,8 @@ object MawjaLab {
         trackUrl: String,
         cues: List<app.mawja.android.data.transcript.TranscriptCue>,
     ) {
-        if (cues.isNotEmpty()) lastCues = trackUrl to cues
+        if (cues.isEmpty()) return
+        lastCues = trackUrl to cues
     }
 
     fun cuesFor(videoId: String?): List<app.mawja.android.data.transcript.TranscriptCue> {
@@ -85,13 +123,13 @@ object MawjaLab {
     val watchGuardian = WatchGuardian()
 
     private val _breakPrompts =
-        kotlinx.coroutines.flow.MutableSharedFlow<Unit>(
+        kotlinx.coroutines.flow.MutableSharedFlow<Boolean>(
             extraBufferCapacity = 1,
             onBufferOverflow = kotlinx.coroutines.channels.BufferOverflow.DROP_OLDEST,
         )
 
-    /** Emits when the guardian holds back an autoplay and the UI should offer a break. */
-    val breakPrompts: kotlinx.coroutines.flow.SharedFlow<Unit> = _breakPrompts
+    /** Emits when the UI should offer a break: true after a long run of Shorts swipes, false after held-back autoplay. */
+    val breakPrompts: kotlinx.coroutines.flow.SharedFlow<Boolean> = _breakPrompts
 
     /** The viewer picked a video themselves. */
     fun onUserChose() {
@@ -100,11 +138,17 @@ object MawjaLab {
         watchGuardian.onEvent(WatchGuardian.Event.Started(now, autoplayed = false))
     }
 
+    /** A reel settled after a swipe: a long run of quick swipes is autopilot too. */
+    fun onShortSwiped() {
+        if (!_guardian.value) return
+        if (watchGuardian.onEvent(WatchGuardian.Event.ShortSwiped(System.currentTimeMillis()))) _breakPrompts.tryEmit(true)
+    }
+
     /** Asked before an autoplay: false holds it back (and asks the UI for the break card). */
     fun allowAutoplay(): Boolean {
         if (!_guardian.value) return true
         val nudge = watchGuardian.onEvent(WatchGuardian.Event.Started(System.currentTimeMillis(), autoplayed = true))
-        if (nudge) _breakPrompts.tryEmit(Unit)
+        if (nudge) _breakPrompts.tryEmit(false)
         return !nudge
     }
 
@@ -112,7 +156,9 @@ object MawjaLab {
         val p = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         prefs = p
         _mood.value = runCatching { FeedMood.valueOf(p.getString("mood", null) ?: "OFF") }.getOrDefault(FeedMood.OFF)
-        _guardian.value = p.getBoolean("guardian", true)
+        _guardian.value = p.getBoolean("guardian", false)
+        _aiArabicCaptions.value = p.getBoolean("ai_arabic_captions", false)
+        _speechMemory.value = p.getBoolean("speech_memory", false)
         _shakeRewind.value = p.getBoolean("shake_rewind", false)
         _sleepSentence.value = p.getBoolean("sleep_sentence", true)
         _nightSounds.value = p.getBoolean("night_sounds", true)

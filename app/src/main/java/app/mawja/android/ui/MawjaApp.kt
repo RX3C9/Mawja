@@ -158,6 +158,13 @@ fun MawjaApp(
         onStartDestinationKnown()
     }
 
+    // Lab screens with no player of their own (search inside speech) open a video at a moment.
+    LaunchedEffect(playerViewModel) {
+        app.mawja.android.lab.MawjaLab.playRequests.collect { request ->
+            playerViewModel.playVideo(request.video, startPositionMs = request.startMs)
+        }
+    }
+
     MawjaAppSideEffects(
         snackbarHostState = snackbarHostState,
         sleepTimerCloseAppOnExpiry = sleepTimerCloseAppOnExpiry,

@@ -91,6 +91,7 @@ internal object DestinationIndex {
             SettingsDestination.WELLBEING -> R.string.settings_wellbeing_summary
             SettingsDestination.ISLAMIC -> R.string.islamic_summary
             SettingsDestination.LAB -> R.string.lab_summary
+            SettingsDestination.ORBIT -> R.string.orbit_summary
             SettingsDestination.QIBLA -> R.string.islamic_qibla
             SettingsDestination.WIDGETS -> R.string.settings_widgets_summary
             SettingsDestination.ABOUT -> R.string.settings_about_summary

@@ -20,8 +20,10 @@ import app.mawja.android.R
 @Composable
 fun BreakPromptHost() {
     var show by remember { mutableStateOf(false) }
+    var fromShorts by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
-        MawjaLab.breakPrompts.collect {
+        MawjaLab.breakPrompts.collect { shorts ->
+            fromShorts = shorts
             show = true
         }
     }
@@ -29,10 +31,16 @@ fun BreakPromptHost() {
     AlertDialog(
         onDismissRequest = { show = false },
         title = { Text(stringResource(R.string.lab_guardian_title)) },
-        text = { Text(stringResource(R.string.lab_guardian_message)) },
+        text = { Text(stringResource(if (fromShorts) R.string.lab_guardian_message_shorts else R.string.lab_guardian_message)) },
         confirmButton = {
             TextButton(onClick = {
                 show = false
+                // A break means the picture stops too, not only the next autoplay.
+                if (fromShorts) {
+                    runCatching { app.mawja.android.player.shorts.ShortsPlayerPool.getInstance().pauseAll() }
+                } else {
+                    runCatching { app.mawja.android.player.EnhancedPlayerManager.getInstance().pause() }
+                }
             }) { Text(stringResource(R.string.lab_guardian_break)) }
         },
         dismissButton = {

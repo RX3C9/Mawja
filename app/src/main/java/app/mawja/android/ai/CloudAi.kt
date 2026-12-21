@@ -28,6 +28,8 @@ object CloudAi {
     /** Tried in order; the first one this key can use wins (free-tier models of the Gemini API). */
     val MODELS = listOf("gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash")
     const val KEY_PREF = "user_key"
+    private const val KEY_SEALED_PREF = "user_key_sealed"
+    private const val PREFS = "mawja_cloud_ai"
     const val KEY_PAGE = "https://aistudio.google.com/apikey"
     private const val MIN_KEY_LENGTH = 30
     const val MAX_TRANSCRIPT_CHARS = 24_000
@@ -75,7 +77,10 @@ object CloudAi {
             "then 4 to 7 short bullet points with the key ideas, each starting with its [mm:ss] time from the transcript. " +
             "Use only what the transcript says; do not invent. Plain text, no markdown headings.\n\nTranscript:\n$transcript"
 
-    fun requestBody(prompt: String): String =
+    fun requestBody(
+        prompt: String,
+        maxOutputTokens: Int = 700,
+    ): String =
         JSONObject()
             .put(
                 "contents",
@@ -84,7 +89,7 @@ object CloudAi {
                         .put("role", "user")
                         .put("parts", JSONArray().put(JSONObject().put("text", prompt))),
                 ),
-            ).put("generationConfig", JSONObject().put("temperature", 0.3).put("maxOutputTokens", 700))
+            ).put("generationConfig", JSONObject().put("temperature", 0.3).put("maxOutputTokens", maxOutputTokens))
             .toString()
 
     /** The reply text, or null when the response carries none (blocked, empty or malformed). */
@@ -126,23 +131,39 @@ object CloudAi {
         return k.length >= MIN_KEY_LENGTH && k.none { it.isWhitespace() } && k.startsWith("AIza")
     }
 
-    fun userKey(context: Context): String =
-        context.applicationContext
-            .getSharedPreferences("mawja_cloud_ai", Context.MODE_PRIVATE)
-            .getString(KEY_PREF, "")
-            .orEmpty()
+    /** The pasted key, read from its sealed copy (Android Keystore); an older plain copy is sealed on first read. */
+    fun userKey(context: Context): String {
+        val prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        prefs.getString(KEY_SEALED_PREF, null)?.let { sealed ->
+            return SecureKeyStore.open(sealed).orEmpty()
+        }
+        val plain = prefs.getString(KEY_PREF, "").orEmpty()
+        if (plain.isNotBlank()) {
+            SecureKeyStore.seal(plain)?.let { sealed ->
+                prefs.edit().putString(KEY_SEALED_PREF, sealed).remove(KEY_PREF).apply()
+            }
+        }
+        return plain
+    }
 
     fun saveUserKey(
         context: Context,
         raw: String,
     ): Boolean {
-        val prefs = context.applicationContext.getSharedPreferences("mawja_cloud_ai", Context.MODE_PRIVATE)
+        val prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         if (raw.isBlank()) {
-            prefs.edit().remove(KEY_PREF).apply()
+            prefs.edit().remove(KEY_PREF).remove(KEY_SEALED_PREF).apply()
             return true
         }
         if (!looksLikeKey(raw)) return false
-        prefs.edit().putString(KEY_PREF, raw.trim()).apply()
+        val key = raw.trim()
+        val sealed = SecureKeyStore.seal(key)
+        if (sealed != null) {
+            prefs.edit().putString(KEY_SEALED_PREF, sealed).remove(KEY_PREF).apply()
+        } else {
+            // No usable Keystore on this phone: the app-private copy is still never sent anywhere but Google.
+            prefs.edit().putString(KEY_PREF, key).remove(KEY_SEALED_PREF).apply()
+        }
         return true
     }
 
@@ -215,14 +236,27 @@ object CloudAi {
         context: Context,
         cues: List<TranscriptCue>,
         promptFor: (String) -> String,
+    ): Outcome {
+        val transcript = transcriptForPrompt(cues)
+        if (transcript.length < 200) return Outcome.Unavailable("short")
+        return complete(context, promptFor(transcript))
+    }
+
+    /**
+     * One prompt to Gemini with the member's own key, under the same daily cap and model fallback as
+     * the summary. Used by the summary, "ask the video" and the Arabic caption translation.
+     */
+    suspend fun complete(
+        context: Context,
+        prompt: String,
+        maxOutputTokens: Int = 700,
     ): Outcome =
         withContext(Dispatchers.IO) {
             val appCtx = context.applicationContext
             val key = userKey(appCtx)
             if (key.isBlank()) return@withContext Outcome.NeedKey
-            val transcript = transcriptForPrompt(cues)
-            if (transcript.length < 200) return@withContext Outcome.Unavailable("short")
-            val prefs = appCtx.getSharedPreferences("mawja_cloud_ai", Context.MODE_PRIVATE)
+            if (prompt.isBlank()) return@withContext Outcome.Unavailable("empty")
+            val prefs = appCtx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             val today = LocalDate.now().toString()
             val used = usedToday(prefs.getString("day", "") ?: "", prefs.getInt("count", 0), today)
             if (!allowed(used)) return@withContext Outcome.CapReached
@@ -239,7 +273,7 @@ object CloudAi {
                             .Builder()
                             .url(endpoint(model))
                             .header("x-goog-api-key", key)
-                            .post(requestBody(promptFor(transcript)).toRequestBody("application/json".toMediaType()))
+                            .post(requestBody(prompt, maxOutputTokens).toRequestBody("application/json".toMediaType()))
                             .build()
                     client.newCall(request).execute().use { r ->
                         val body = r.body.string()

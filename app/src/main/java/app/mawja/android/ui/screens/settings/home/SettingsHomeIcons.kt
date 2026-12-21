@@ -23,6 +23,7 @@ import androidx.compose.material.icons.outlined.PlayCircle
 import androidx.compose.material.icons.outlined.Psychology
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.SelfImprovement
+import androidx.compose.material.icons.outlined.SettingsRemote
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.Update
@@ -58,6 +59,7 @@ internal fun destinationIcon(destination: SettingsDestination): ImageVector =
         SettingsDestination.WELLBEING -> Icons.Outlined.SelfImprovement
         SettingsDestination.ISLAMIC -> Icons.Outlined.NightsStay
         SettingsDestination.LAB -> Icons.Outlined.Science
+        SettingsDestination.ORBIT -> Icons.Outlined.SettingsRemote
         SettingsDestination.QIBLA -> Icons.Outlined.Explore
         SettingsDestination.WIDGETS -> Icons.Outlined.Widgets
         SettingsDestination.ABOUT -> Icons.Outlined.Info

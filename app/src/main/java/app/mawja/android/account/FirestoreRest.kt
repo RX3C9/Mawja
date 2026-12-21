@@ -96,7 +96,23 @@ internal class FirestoreRest(
         orderBy: List<String> = emptyList(),
         startAfter: List<Any?>? = null,
         limit: Int? = null,
-    ): List<Doc> {
+    ): List<Doc> = runQueryTimed(parentPath, collectionId, where, orderBy, startAfter, limit).docs
+
+    /** A query's documents and the server time it read them at (for age checks on server time). */
+    data class QueryResult(
+        val docs: List<Doc>,
+        val readTime: Instant,
+    )
+
+    /** [runQuery] plus the server's read time, so callers can judge age without the device clock. */
+    suspend fun runQueryTimed(
+        parentPath: String,
+        collectionId: String,
+        where: JSONObject? = null,
+        orderBy: List<String> = emptyList(),
+        startAfter: List<Any?>? = null,
+        limit: Int? = null,
+    ): QueryResult {
         val q = JSONObject().put("from", JSONArray().put(JSONObject().put("collectionId", collectionId)))
         if (where != null) q.put("where", where)
         if (orderBy.isNotEmpty()) {
@@ -112,12 +128,17 @@ internal class FirestoreRest(
         val verb = (if (parentPath.isEmpty()) "" else "/$parentPath") + ":runQuery"
         val array = JSONArray(post(verb, JSONObject().put("structuredQuery", q)))
         val out = ArrayList<Doc>(array.length())
+        var readTime: Instant? = null
         for (i in 0 until array.length()) {
-            val document = array.getJSONObject(i).optJSONObject("document") ?: continue
+            val item = array.getJSONObject(i)
+            item.optString("readTime").takeIf { it.isNotEmpty() }?.let { text ->
+                runCatching { Instant.parse(text) }.getOrNull()?.let { readTime = it }
+            }
+            val document = item.optJSONObject("document") ?: continue
             val path = document.getString("name").removePrefix("$root/")
             out += Doc(path, decodeFields(document.optJSONObject("fields")))
         }
-        return out
+        return QueryResult(out, readTime ?: Instant.now())
     }
 
     /** A document reference value for cursors on `__name__`. */

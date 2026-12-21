@@ -23,6 +23,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.PictureAsPdf
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -134,6 +135,7 @@ fun KeyMomentsPanel(
                 Text(stringResource(R.string.ai_study_notes))
             }
         }
+        item { StudyNotesPdfButton(cues) }
         item { CloudSummaryCard(cues, brush, question) }
         itemsIndexed(shown, key = { _, m -> "${answers != null}-${m.startMs}" }) { index, m ->
             val enter = remember { Animatable(if (still) 1f else 0f) }
@@ -292,5 +294,55 @@ private fun CloudSummaryCard(
                 }) { Text(stringResource(R.string.ai_cloud_key_change)) }
             }
         }
+    }
+}
+
+/** Saves the study notes as an A4 PDF in the app cache and opens the share sheet for it. */
+@Composable
+private fun StudyNotesPdfButton(cues: List<app.mawja.android.data.transcript.TranscriptCue>) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    var busy by remember { androidx.compose.runtime.mutableStateOf(false) }
+    val heading = stringResource(R.string.ai_study_notes_title)
+    val empty = stringResource(R.string.ai_study_notes_empty)
+    val failed = stringResource(R.string.ai_study_notes_pdf_failed)
+    val footerFormat = stringResource(R.string.ai_study_notes_pdf_footer)
+    androidx.compose.material3.TextButton(
+        enabled = !busy,
+        onClick = {
+            val sections = StudyNotes.sections(cues)
+            if (sections.isEmpty()) {
+                android.widget.Toast.makeText(context, empty, android.widget.Toast.LENGTH_SHORT).show()
+            } else {
+                busy = true
+                scope.launch {
+                    val title = app.mawja.android.player.GlobalPlayerState.currentVideo.value?.title
+                    val file =
+                        StudyNotesPdfWriter.write(context, heading, title, sections) { page, pages ->
+                            String.format(java.util.Locale.getDefault(), footerFormat, page, pages)
+                        }
+                    busy = false
+                    if (file == null) {
+                        android.widget.Toast.makeText(context, failed, android.widget.Toast.LENGTH_SHORT).show()
+                        return@launch
+                    }
+                    runCatching {
+                        val uri = app.mawja.android.utils.sharedFileUri(context, file)
+                        val send =
+                            android.content.Intent(android.content.Intent.ACTION_SEND)
+                                .setType("application/pdf")
+                                .putExtra(android.content.Intent.EXTRA_STREAM, uri)
+                                .addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        context.startActivity(android.content.Intent.createChooser(send, heading))
+                    }.onFailure {
+                        android.widget.Toast.makeText(context, failed, android.widget.Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
+        },
+    ) {
+        Icon(Icons.Outlined.PictureAsPdf, contentDescription = null)
+        androidx.compose.foundation.layout.Spacer(Modifier.padding(horizontal = 4.dp))
+        Text(stringResource(R.string.ai_study_notes_pdf))
     }
 }

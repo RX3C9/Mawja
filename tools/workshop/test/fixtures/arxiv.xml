@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <entry>
+    <id>http://arxiv.org/abs/2401.00001v1</id>
+    <title>Sketch-Based Video Retrieval
+      with On-Device Embeddings</title>
+    <summary>We retrieve video moments from a user's free-hand sketch.</summary>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2401.00002v1</id>
+    <title>Query by Humming at Scale</title>
+    <summary>Melody matching for songs.</summary>
+  </entry>
+</feed>

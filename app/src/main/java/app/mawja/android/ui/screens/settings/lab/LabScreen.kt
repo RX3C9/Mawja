@@ -11,8 +11,12 @@ import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.NightsStay
 import androidx.compose.material.icons.outlined.PhoneAndroid
+import androidx.compose.material.icons.automirrored.outlined.ManageSearch
+import androidx.compose.material.icons.outlined.RecordVoiceOver
 import androidx.compose.material.icons.outlined.SelfImprovement
 import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.outlined.Translate
+import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material.icons.outlined.Vibration
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
@@ -109,6 +113,39 @@ internal fun LabScreen(
     val memoChooser = stringResource(R.string.lab_memo_chooser)
     var glimpse by androidx.compose.runtime.remember { mutableStateOf<BrainGlimpse?>(null) }
     var confirmForget by androidx.compose.runtime.remember { mutableStateOf(false) }
+    var speechSearchOpen by androidx.compose.runtime.remember { mutableStateOf(false) }
+    val speechMemory by MawjaLab.speechMemory.collectAsStateWithLifecycle()
+    if (speechSearchOpen) app.mawja.android.lab.SpeechSearchDialog(onDismiss = { speechSearchOpen = false })
+    // Year story is Pro: the tier comes from the account, the story itself from history on this phone.
+    val entitlementsFlow =
+        androidx.compose.runtime.remember(context) {
+            runCatching {
+                dagger.hilt.android.EntryPointAccessors
+                    .fromApplication(context.applicationContext, app.mawja.android.lab.YearStoryEntryPoint::class.java)
+                    .entitlements()
+                    .entitlements
+            }.getOrNull() ?: kotlinx.coroutines.flow.MutableStateFlow(app.mawja.android.account.Entitlements.FREE)
+        }
+    val entitlements by entitlementsFlow.collectAsStateWithLifecycle()
+    val yearLocked = !entitlements.has(app.mawja.android.account.MawjaFeature.YEAR_STORY)
+    var yearOpen by androidx.compose.runtime.remember { mutableStateOf(false) }
+    var yearLockedOpen by androidx.compose.runtime.remember { mutableStateOf(false) }
+    if (yearOpen) {
+        val story =
+            androidx.compose.runtime.remember(history) {
+                app.mawja.android.lab.YearStory.pick(history, System.currentTimeMillis(), java.time.ZoneId.systemDefault())
+            }
+        app.mawja.android.lab.YearStoryDialog(story, onDismiss = { yearOpen = false })
+    }
+    if (yearLockedOpen) {
+        AlertDialog(
+            onDismissRequest = { yearLockedOpen = false },
+            title = { Text(stringResource(R.string.lab_year_locked_title)) },
+            text = { Text(stringResource(R.string.lab_year_locked_message)) },
+            confirmButton = { TextButton(onClick = { yearLockedOpen = false }) { Text(stringResource(android.R.string.ok)) } },
+        )
+    }
+    val yearValue = if (yearLocked) stringResource(R.string.lab_year_pro) else null
     val scope = rememberCoroutineScope()
     LaunchedEffect(Unit) {
         glimpse = runCatching { Transparency.glimpse(MawjaNeuroEngine.getInstance(context).getBrainSnapshot()) }.getOrNull()
@@ -159,6 +196,12 @@ internal fun LabScreen(
         }
         group(key = "lab.player", header = R.string.lab_section_player) {
             switch(LabIndex.oneHand, oneHand, { MawjaLab.setOneHand(it) }, icon = Icons.Outlined.PhoneAndroid)
+            switch(
+                LabIndex.aiArabicCaptions,
+                MawjaLab.aiArabicCaptions,
+                { MawjaLab.setAiArabicCaptions(it) },
+                icon = Icons.Outlined.Translate,
+            )
         }
         group(key = "lab.night", header = R.string.lab_section_night) {
             switch(LabIndex.sleepSentence, sleepSentence, { MawjaLab.setSleepSentence(it) }, icon = Icons.Outlined.Bedtime)
@@ -176,6 +219,13 @@ internal fun LabScreen(
         group(key = "lab.know", header = R.string.lab_section_know) {
             info("lab.know.topics", knowTopicsTitle, knowTopics)
             info("lab.know.counts", knowCountsTitle, knowCounts)
+            switch(LabIndex.speechMemory, speechMemory, { MawjaLab.setSpeechMemory(it) }, icon = Icons.Outlined.RecordVoiceOver)
+            nav(
+                LabIndex.speechSearch,
+                onClick = { speechSearchOpen = true },
+                enabled = speechMemory,
+                icon = Icons.AutoMirrored.Outlined.ManageSearch,
+            )
             nav(LabIndex.forget, onClick = { confirmForget = true }, showChevron = false, icon = Icons.Outlined.DeleteSweep)
         }
         group(key = "lab.stats", header = R.string.lab_section_stats) {
@@ -186,6 +236,12 @@ internal fun LabScreen(
             info("lab.stats.mix", statsMixTitle, statsMix)
             info("lab.stats.rhythm", rhythmPeakTitle, rhythmPeak)
             info("lab.stats.finish", rhythmFinishTitle, rhythmFinish)
+            nav(
+                LabIndex.yearStory,
+                onClick = { if (yearLocked) { yearLockedOpen = true } else { yearOpen = true } },
+                value = yearValue,
+                icon = Icons.Outlined.WorkspacePremium,
+            )
             nav(
                 LabIndex.memo,
                 onClick = {

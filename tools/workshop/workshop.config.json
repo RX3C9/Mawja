@@ -1,0 +1,29 @@
+{
+  "_comment": "Point the workshop at another repo by changing \"repo\" (e.g. \"RX3C9/Kashif\"). Everything else has sane defaults.",
+  "repo": "RX3C9/Mawja",
+  "product": {
+    "name": "Mawja",
+    "nameAr": "موجة",
+    "pitch": "A privacy-first Android YouTube / YouTube Music client with an independent companion downloader (Madd) and an admin app. Arabic-first, Nile Glass design, on-device AI with the user's own free Gemini key.",
+    "domain": "video player, music player, media downloader"
+  },
+  "categories": ["design", "performance", "download", "ai", "security"],
+  "model": "gemini-2.5-flash",
+  "fallbackModels": ["gemini-2.0-flash", "gemini-1.5-flash"],
+  "ideasPerRun": 6,
+  "evolveRounds": 2,
+  "prototypeThreshold": 85,
+  "maxPrototypesPerRun": 1,
+  "dataBranch": "workshop-data",
+  "memoryPath": "docs/workshop/ideas.json",
+  "competitors": [
+    { "name": "NewPipe", "type": "github", "repo": "TeamNewPipe/NewPipe" },
+    { "name": "Seal", "type": "github", "repo": "JunkFood02/Seal" },
+    { "name": "LibreTube", "type": "github", "repo": "libre-tube/LibreTube" },
+    { "name": "PipePipe", "type": "github", "repo": "InfinityLoop1308/PipePipe" },
+    { "name": "yt-dlp", "type": "github", "repo": "yt-dlp/yt-dlp" },
+    { "name": "IDM+", "type": "page", "url": "https://play.google.com/store/apps/details?id=idm.internet.download.manager.plus&hl=en", "marker": "What.{1,8}s new" }
+  ],
+  "fdroidSearch": "https://search.f-droid.org/api/search_apps?q=",
+  "crashLabels": ["crash", "bug"]
+}

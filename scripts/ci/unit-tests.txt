@@ -261,3 +261,11 @@ app.mawja.android.lab.OneHandLayoutTest
 app.mawja.android.ui.theme.TimeOfDayThemeTest
 app.mawja.android.ui.theme.EffectBudgetTest
 app.mawja.android.lab.WatchRhythmTest
+app.mawja.android.ai.CaptionTranslatorTest
+app.mawja.android.lab.SpeechIndexTest
+app.mawja.android.ai.StudyNotesPdfTest
+app.mawja.android.lab.YearStoryTest
+app.mawja.android.orbit.OrbitCryptoTest
+app.mawja.android.orbit.OrbitSealTest
+app.mawja.android.orbit.OrbitPoliciesTest
+app.mawja.android.orbit.OrbitFeaturePoliciesTest

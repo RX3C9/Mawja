@@ -1,0 +1,493 @@
+{
+  "version": 1,
+  "target": "RX3C9/Mawja",
+  "updatedAt": "2026-12-20T00:00:00.000Z",
+  "ideas": [
+    {
+      "id": "seed-download-by-meaning",
+      "hash": "742b0f5ee3f0",
+      "createdAt": "2026-12-20T00:00:00.000Z",
+      "seenCount": 1,
+      "status": "seed",
+      "seed": true,
+      "source": "Mawja 3.0 plan §14 examples",
+      "title": "Download by meaning",
+      "titleAr": "تحميل بالمعنى",
+      "pitch": "\"Download only the parts about taxes\" from a 3-hour lecture: you get 12 minutes instead of 3 GB.",
+      "pitchAr": "«حمّل الأجزاء اللي بيشرح فيها الضرايب بس» من محاضرة ٣ ساعات، فيتحمّل ١٢ دقيقة بدل ٣ جيجا.",
+      "category": "download",
+      "how": "Fetch captions first, let the user's Gemini key pick the matching ranges, then download only those byte ranges and stitch them in Madd.",
+      "whyNew": "Downloaders cut by timestamps you type; none cut by topic.",
+      "difficulty": "hard",
+      "ratings": {
+        "novelty": 80,
+        "usefulness": 85,
+        "feasibility": 55
+      },
+      "slug": "download-by-meaning",
+      "scores": {
+        "novelty": 80,
+        "usefulness": 85,
+        "feasibility": 55,
+        "total": 75
+      },
+      "novelty": {
+        "maxSimilarity": 0,
+        "nearest": [],
+        "sourcesChecked": 0
+      },
+      "critic": {
+        "flags": [],
+        "reasons": [
+          "Seed from the plan: novelty not yet checked against prior art."
+        ]
+      }
+    },
+    {
+      "id": "seed-hum-and-return",
+      "hash": "29e2dc8483f7",
+      "createdAt": "2026-12-20T00:00:00.000Z",
+      "seenCount": 1,
+      "status": "seed",
+      "seed": true,
+      "source": "Mawja 3.0 plan §14 examples",
+      "title": "Hum and return",
+      "titleAr": "دندن وارجع",
+      "pitch": "Hum part of a song or a line you heard in a video and Mawja jumps to the exact second in your history.",
+      "pitchAr": "دندن جزء من أغنية أو جملة سمعتها في فيديو، ويوديك للثانية بالظبط في سجلّك.",
+      "category": "ai",
+      "how": "Keep a compact pitch-contour fingerprint per watched audio segment on-device; match hummed contour with DTW; jump player to the timestamp.",
+      "whyNew": "Song recognisers find the song, not the second in a video you personally watched.",
+      "difficulty": "hard",
+      "ratings": {
+        "novelty": 85,
+        "usefulness": 75,
+        "feasibility": 45
+      },
+      "slug": "hum-and-return",
+      "scores": {
+        "novelty": 85,
+        "usefulness": 75,
+        "feasibility": 45,
+        "total": 72
+      },
+      "novelty": {
+        "maxSimilarity": 0,
+        "nearest": [],
+        "sourcesChecked": 0
+      },
+      "critic": {
+        "flags": [],
+        "reasons": [
+          "Seed from the plan: novelty not yet checked against prior art."
+        ]
+      }
+    },
+    {
+      "id": "seed-download-before-you-need-it",
+      "hash": "9c353d18c4b8",
+      "createdAt": "2026-12-20T00:00:00.000Z",
+      "seenCount": 1,
+      "status": "seed",
+      "seed": true,
+      "source": "Mawja 3.0 plan §14 examples",
+      "title": "Download before you need it",
+      "titleAr": "التحميل اللي قبل ما تحتاجه",
+      "pitch": "Mawja learns you leave Wi-Fi at 8 every day and downloads what you will watch on the way half an hour before.",
+      "pitchAr": "موجة بتتعلم إنك بتخرج من الواي فاي الساعة ٨ كل يوم، فتحمّل اللي هتتفرج عليه في الطريق قبلها بنص ساعة.",
+      "category": "performance",
+      "how": "On-device routine model from Wi-Fi disconnect times + watch-later queue; WorkManager job with unmetered constraint before the predicted leave time.",
+      "whyNew": "Offline modes need you to pick videos and a time; none predict your commute.",
+      "difficulty": "hard",
+      "ratings": {
+        "novelty": 70,
+        "usefulness": 80,
+        "feasibility": 65
+      },
+      "slug": "download-before-you-need-it",
+      "scores": {
+        "novelty": 70,
+        "usefulness": 80,
+        "feasibility": 65,
+        "total": 72
+      },
+      "novelty": {
+        "maxSimilarity": 0,
+        "nearest": [],
+        "sourcesChecked": 0
+      },
+      "critic": {
+        "flags": [],
+        "reasons": [
+          "Seed from the plan: novelty not yet checked against prior art."
+        ]
+      }
+    },
+    {
+      "id": "seed-elastic-video",
+      "hash": "f2f3e72ed9ea",
+      "createdAt": "2026-12-20T00:00:00.000Z",
+      "seenCount": 1,
+      "status": "seed",
+      "seed": true,
+      "source": "Mawja 3.0 plan §15",
+      "title": "Elastic video",
+      "titleAr": "الفيديو المرن",
+      "pitch": "Pull the seek bar up and the video squeezes into a 5-minute version of its key moments; pull down and it is whole again.",
+      "pitchAr": "اسحب شريط التقدم لفوق، الفيديو يتضغط لنسخة ٥ دقايق من أهم اللقطات، ولتحت يرجع كامل.",
+      "category": "ai",
+      "how": "Score segments from captions + scene changes, build a skip-list playlist over the same stream; the gesture toggles it.",
+      "whyNew": "Summaries are text; no player turns the same video into a shorter cut with one gesture.",
+      "difficulty": "medium",
+      "ratings": {
+        "novelty": 75,
+        "usefulness": 75,
+        "feasibility": 60
+      },
+      "slug": "elastic-video",
+      "scores": {
+        "novelty": 75,
+        "usefulness": 75,
+        "feasibility": 60,
+        "total": 71
+      },
+      "novelty": {
+        "maxSimilarity": 0,
+        "nearest": [],
+        "sourcesChecked": 0
+      },
+      "critic": {
+        "flags": [],
+        "reasons": [
+          "Seed from the plan: novelty not yet checked against prior art."
+        ]
+      }
+    },
+    {
+      "id": "seed-draw-the-scene",
+      "hash": "dce4400f928c",
+      "createdAt": "2026-12-20T00:00:00.000Z",
+      "seenCount": 1,
+      "status": "seed",
+      "seed": true,
+      "source": "Mawja 3.0 plan §14 examples",
+      "title": "Draw the scene",
+      "titleAr": "ارسم المشهد",
+      "pitch": "Sketch what you remember (a car, the sea, someone running) and Mawja finds that moment in any video you watched.",
+      "pitchAr": "ارسم بصباعك شكل اللي فاكره (عربية، بحر، شخص بيجري) وموجة تلاقي اللحظة دي في أي فيديو اتفرجت عليه.",
+      "category": "ai",
+      "how": "Sample keyframes of watched videos on-device, embed them with a small sketch-to-image model, match the user sketch by cosine similarity; index lives only on the phone.",
+      "whyNew": "Video apps search titles and transcripts; none search your own watch history by a drawing.",
+      "difficulty": "hard",
+      "ratings": {
+        "novelty": 85,
+        "usefulness": 70,
+        "feasibility": 40
+      },
+      "slug": "draw-the-scene",
+      "scores": {
+        "novelty": 85,
+        "usefulness": 70,
+        "feasibility": 40,
+        "total": 69
+      },
+      "novelty": {
+        "maxSimilarity": 0,
+        "nearest": [],
+        "sourcesChecked": 0
+      },
+      "critic": {
+        "flags": [],
+        "reasons": [
+          "Seed from the plan: novelty not yet checked against prior art."
+        ]
+      }
+    },
+    {
+      "id": "seed-family-mesh",
+      "hash": "b5bd036a5731",
+      "createdAt": "2026-12-20T00:00:00.000Z",
+      "seenCount": 1,
+      "status": "seed",
+      "seed": true,
+      "source": "Mawja 3.0 plan §14 examples",
+      "title": "Family mesh",
+      "titleAr": "شبكة العيلة",
+      "pitch": "If your brother already downloaded the same video, your phone takes it from his over Wi-Fi in seconds instead of the internet.",
+      "pitchAr": "لو أخوك حمّل نفس الفيديو، موبايلك ياخده منه على الواي فاي في ثواني بدل النت، من غير ما حد يعمل حاجة.",
+      "category": "download",
+      "how": "Trusted devices announce content hashes over NSD on the LAN; Madd pulls chunks peer-to-peer with hash verification before falling back to the network.",
+      "whyNew": "LAN sharing exists for files you send by hand, not automatic dedupe across a household's downloads.",
+      "difficulty": "hard",
+      "ratings": {
+        "novelty": 75,
+        "usefulness": 75,
+        "feasibility": 45
+      },
+      "slug": "family-mesh",
+      "scores": {
+        "novelty": 75,
+        "usefulness": 75,
+        "feasibility": 45,
+        "total": 68
+      },
+      "novelty": {
+        "maxSimilarity": 0,
+        "nearest": [],
+        "sourcesChecked": 0
+      },
+      "critic": {
+        "flags": [],
+        "reasons": [
+          "Seed from the plan: novelty not yet checked against prior art."
+        ]
+      }
+    },
+    {
+      "id": "seed-self-healing-link",
+      "hash": "a9c78911e7c2",
+      "createdAt": "2026-12-20T00:00:00.000Z",
+      "seenCount": 1,
+      "status": "seed",
+      "seed": true,
+      "source": "Mawja 3.0 plan §15",
+      "title": "Self-healing link",
+      "titleAr": "رابط بيتصلّح لوحده",
+      "pitch": "Link died? Madd finds the same file elsewhere with the same fingerprint and finishes the download.",
+      "pitchAr": "الرابط مات؟ يلاقي نفس الملف في مكان تاني بنفس البصمة.",
+      "category": "download",
+      "how": "Store size + partial hashes on start; on 404/410 search mirrors and known hosts, verify hash of the first chunks before resuming.",
+      "whyNew": "Download managers retry the same URL; none re-locate the file by content.",
+      "difficulty": "medium",
+      "ratings": {
+        "novelty": 70,
+        "usefulness": 75,
+        "feasibility": 55
+      },
+      "slug": "self-healing-link",
+      "scores": {
+        "novelty": 70,
+        "usefulness": 75,
+        "feasibility": 55,
+        "total": 68
+      },
+      "novelty": {
+        "maxSimilarity": 0,
+        "nearest": [],
+        "sourcesChecked": 0
+      },
+      "critic": {
+        "flags": [],
+        "reasons": [
+          "Seed from the plan: novelty not yet checked against prior art."
+        ]
+      }
+    },
+    {
+      "id": "seed-storage-health",
+      "hash": "ff1227b42008",
+      "createdAt": "2026-12-20T00:00:00.000Z",
+      "seenCount": 1,
+      "status": "seed",
+      "seed": true,
+      "source": "Mawja 3.0 plan §15",
+      "title": "Storage health",
+      "titleAr": "صحة المساحة",
+      "pitch": "\"These 40 videos were not opened in two months, 18 GB. Remove them?\"",
+      "pitchAr": "«الـ٤٠ فيديو دول ما اتفتحوش من شهرين، ١٨ جيجا، أشيلهم؟».",
+      "category": "performance",
+      "how": "Track last-opened time per download in Room; weekly worker groups stale files by size and offers one-tap cleanup with undo.",
+      "whyNew": "Cleaners look at file age, not whether you actually watched the download.",
+      "difficulty": "easy",
+      "ratings": {
+        "novelty": 45,
+        "usefulness": 80,
+        "feasibility": 90
+      },
+      "slug": "storage-health",
+      "scores": {
+        "novelty": 45,
+        "usefulness": 80,
+        "feasibility": 90,
+        "total": 67
+      },
+      "novelty": {
+        "maxSimilarity": 0,
+        "nearest": [],
+        "sourcesChecked": 0
+      },
+      "critic": {
+        "flags": [],
+        "reasons": [
+          "Seed from the plan: novelty not yet checked against prior art."
+        ]
+      }
+    },
+    {
+      "id": "seed-transparent-mode",
+      "hash": "b5b15398ca9c",
+      "createdAt": "2026-12-20T00:00:00.000Z",
+      "seenCount": 1,
+      "status": "seed",
+      "seed": true,
+      "source": "Mawja 3.0 plan §15",
+      "title": "Transparent mode",
+      "titleAr": "الوضع الشفاف",
+      "pitch": "One page shows everything Mawja knows about you, and wipes it with one tap.",
+      "pitchAr": "صفحة واحدة توريك كل حاجة موجة عرفتها عنك، وتمسحها بضغطة.",
+      "category": "security",
+      "how": "Each on-device store registers a describe()/wipe() pair; the page lists them with sizes and examples.",
+      "whyNew": "Privacy pages list policies; few apps show the actual data with a real wipe per item.",
+      "difficulty": "easy",
+      "ratings": {
+        "novelty": 45,
+        "usefulness": 80,
+        "feasibility": 90
+      },
+      "slug": "transparent-mode",
+      "scores": {
+        "novelty": 45,
+        "usefulness": 80,
+        "feasibility": 90,
+        "total": 67
+      },
+      "novelty": {
+        "maxSimilarity": 0,
+        "nearest": [],
+        "sourcesChecked": 0
+      },
+      "critic": {
+        "flags": [],
+        "reasons": [
+          "Seed from the plan: novelty not yet checked against prior art."
+        ]
+      }
+    },
+    {
+      "id": "seed-heat-seek-bar",
+      "hash": "4f5ae5fe92d3",
+      "createdAt": "2026-12-20T00:00:00.000Z",
+      "seenCount": 1,
+      "status": "seed",
+      "seed": true,
+      "source": "Mawja 3.0 plan §15",
+      "title": "Heat seek bar",
+      "titleAr": "الشريط الحراري",
+      "pitch": "The seek bar glows where people (and you) rewatched most, and the boring parts look faded.",
+      "pitchAr": "شريط التقدم بيتلوّن بالأجزاء اللي الناس (وانت) رجعولها أكتر، والأجزاء المملة بتبان باهتة.",
+      "category": "design",
+      "how": "Blend the public most-replayed data with your own rewatch counts stored locally; draw as a gradient under the Nile Glass seek bar.",
+      "whyNew": "Most-replayed graphs show the crowd only, never your own rewatches, and never fade dull parts.",
+      "difficulty": "medium",
+      "ratings": {
+        "novelty": 55,
+        "usefulness": 70,
+        "feasibility": 80
+      },
+      "slug": "heat-seek-bar",
+      "scores": {
+        "novelty": 55,
+        "usefulness": 70,
+        "feasibility": 80,
+        "total": 66
+      },
+      "novelty": {
+        "maxSimilarity": 0,
+        "nearest": [],
+        "sourcesChecked": 0
+      },
+      "critic": {
+        "flags": [],
+        "reasons": [
+          "Seed from the plan: novelty not yet checked against prior art."
+        ]
+      }
+    },
+    {
+      "id": "seed-download-fingerprint",
+      "hash": "aa659ee193f4",
+      "createdAt": "2026-12-20T00:00:00.000Z",
+      "seenCount": 1,
+      "status": "seed",
+      "seed": true,
+      "source": "Mawja 3.0 plan §15",
+      "title": "Download fingerprint",
+      "titleAr": "بصمة التحميل",
+      "pitch": "Every downloaded file gets its fingerprint recorded, so if anyone changes it you know.",
+      "pitchAr": "كل ملف بيتحمّل بيتسجل بصمته، فلو حد عدّله تعرف.",
+      "category": "security",
+      "how": "SHA-256 on completion into an HMAC-sealed local ledger; periodic and on-open verification with a quiet warning badge.",
+      "whyNew": "Checksums are shown once on download pages; nothing keeps watching your library.",
+      "difficulty": "medium",
+      "ratings": {
+        "novelty": 50,
+        "usefulness": 65,
+        "feasibility": 90
+      },
+      "slug": "download-fingerprint",
+      "scores": {
+        "novelty": 50,
+        "usefulness": 65,
+        "feasibility": 90,
+        "total": 65
+      },
+      "novelty": {
+        "maxSimilarity": 0,
+        "nearest": [],
+        "sourcesChecked": 0
+      },
+      "critic": {
+        "flags": [],
+        "reasons": [
+          "Seed from the plan: novelty not yet checked against prior art."
+        ]
+      }
+    },
+    {
+      "id": "seed-phone-theatre",
+      "hash": "bbfd2d43323c",
+      "createdAt": "2026-12-20T00:00:00.000Z",
+      "seenCount": 1,
+      "status": "seed",
+      "seed": true,
+      "source": "Mawja 3.0 plan §14 examples",
+      "title": "Phone theatre",
+      "titleAr": "مسرح الموبايلات",
+      "pitch": "Three phones in a room become one surround system for the same video, each phone a channel.",
+      "pitchAr": "٣ موبايلات في أوضة يشتغلوا كنظام صوت محيطي واحد لنفس الفيديو، كل موبايل قناة.",
+      "category": "performance",
+      "how": "One phone is clock master; others sync with NTP-style pings over LAN and play a downmixed channel with millisecond drift correction.",
+      "whyNew": "Multi-room speakers need special hardware; no video app turns ordinary phones into channels.",
+      "difficulty": "hard",
+      "ratings": {
+        "novelty": 85,
+        "usefulness": 55,
+        "feasibility": 35
+      },
+      "slug": "phone-theatre",
+      "scores": {
+        "novelty": 85,
+        "usefulness": 55,
+        "feasibility": 35,
+        "total": 64
+      },
+      "novelty": {
+        "maxSimilarity": 0,
+        "nearest": [],
+        "sourcesChecked": 0
+      },
+      "critic": {
+        "flags": [],
+        "reasons": [
+          "Seed from the plan: novelty not yet checked against prior art."
+        ]
+      }
+    }
+  ],
+  "radar": {
+    "competitors": [],
+    "crashes": [],
+    "checkedAt": null
+  },
+  "runs": []
+}

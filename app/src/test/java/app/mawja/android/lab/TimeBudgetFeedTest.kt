@@ -44,4 +44,15 @@ class TimeBudgetFeedTest {
         assertEquals(3, picked.size)
         assertTrue(picked.all { it.removePrefix("v").toInt() > 5 })
     }
+
+    @Test fun watchLaterPlansOldestSavedFirstAndSkipsMusic() {
+        val newest = v("new", 300)
+        val oldest = v("old", 300)
+        val song = v("song", 200).copy(isMusic = true)
+        val pool = TimeBudgetFeed.pool(TimeBudgetFeed.Source.WATCH_LATER, feed = listOf(v("home", 60)), watchLater = listOf(newest, song, oldest))
+        assertEquals(listOf("old", "new"), pool.map { it.id })
+        // Five minutes fits one video: the most overdue one.
+        assertEquals(listOf("old"), TimeBudgetFeed.plan(pool, 5).map { it.id })
+        assertEquals(listOf("home"), TimeBudgetFeed.pool(TimeBudgetFeed.Source.FEED, listOf(v("home", 60)), listOf(newest)).map { it.id })
+    }
 }

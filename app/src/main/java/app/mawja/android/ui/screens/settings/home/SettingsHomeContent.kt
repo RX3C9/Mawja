@@ -131,6 +131,7 @@ internal fun SettingsListScope.homeContent(
     group(key = "home.data", header = R.string.settings_group_data) {
         page(SettingsDestination.BACKUP)
         page(SettingsDestination.SYNC)
+        page(SettingsDestination.ORBIT)
         page(SettingsDestination.HISTORY)
         page(SettingsDestination.DOWNLOADS)
     }

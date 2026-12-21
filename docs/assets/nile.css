@@ -1,0 +1,140 @@
+/* Nile Glass (زجاج النيل): shared tokens and components for Mawja's web pages. No external requests. */
+@font-face { font-family: "Plex Arabic"; src: url("fonts/ibm_plex_sans_arabic_regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Arabic"; src: url("fonts/ibm_plex_sans_arabic_medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Plex Arabic"; src: url("fonts/ibm_plex_sans_arabic_bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+:root {
+  --bg: #0B1020;
+  --bg-2: #121a33;
+  --teal: #19C3B1;
+  --coral: #FF7A59;
+  --gold: #F2C14E;
+  --ink: #EEF2FA;
+  --ink-2: #AEB8D0;
+  --ink-3: #7884a3;
+  --glass: rgba(255, 255, 255, 0.055);
+  --glass-2: rgba(255, 255, 255, 0.09);
+  --edge: rgba(255, 255, 255, 0.12);
+  --edge-hi: rgba(255, 255, 255, 0.28);
+  --radius: 22px;
+  --radius-s: 14px;
+  --shadow-1: 0 1px 0 rgba(255,255,255,0.06) inset, 0 2px 6px rgba(0,0,0,0.25);
+  --shadow-2: 0 1px 0 rgba(255,255,255,0.08) inset, 0 6px 14px rgba(0,0,0,0.28), 0 18px 40px rgba(0,0,0,0.30);
+  --shadow-3: 0 1px 0 rgba(255,255,255,0.10) inset, 0 10px 24px rgba(0,0,0,0.32), 0 30px 70px rgba(0,0,0,0.38), 0 0 0 1px rgba(25,195,177,0.10);
+  --font: "Plex Arabic", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink);
+  background:
+    radial-gradient(1100px 600px at 85% -10%, rgba(25,195,177,0.18), transparent 60%),
+    radial-gradient(900px 520px at -10% 20%, rgba(255,122,89,0.12), transparent 60%),
+    radial-gradient(800px 500px at 50% 110%, rgba(242,193,78,0.10), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+body::before { /* fine grain so the glass reads as glass, not flat grey */
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+main, header, footer { position: relative; z-index: 1; }
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+img { max-width: 100%; display: block; }
+h1, h2, h3 { line-height: 1.25; margin: 0 0 0.5em; font-weight: 700; }
+p { margin: 0 0 0.8em; }
+.wrap { width: min(1180px, 100% - 32px); margin-inline: auto; }
+.muted { color: var(--ink-2); }
+.small { font-size: 0.86rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.grad { background: linear-gradient(90deg, var(--teal), var(--coral) 55%, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Glass surfaces, three depths */
+.glass {
+  background: linear-gradient(160deg, var(--glass-2), var(--glass) 60%);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-2);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+.glass.d1 { box-shadow: var(--shadow-1); }
+.glass.d3 { box-shadow: var(--shadow-3); }
+
+/* Subtle 3D tilt (nile.js sets --rx/--ry; off for reduced motion and touch) */
+.tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(.2,.7,.2,1), box-shadow 0.35s, border-color 0.35s;
+  will-change: transform;
+}
+.tilt:hover { box-shadow: var(--shadow-3); border-color: var(--edge-hi); }
+.tilt .lift { transform: translateZ(24px); }
+.tilt::after { /* moving light on the glass edge */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.35s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,0.10), transparent 45%);
+}
+.tilt:hover::after { opacity: 1; }
+.tilt { position: relative; }
+
+/* Header */
+.topbar { position: sticky; top: 0; z-index: 20; padding-block: 12px; }
+.topbar .bar { display: flex; align-items: center; gap: 14px; padding: 10px 16px; border-radius: 18px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; font-size: 1.08rem; }
+.brand:hover { text-decoration: none; }
+.brand svg { width: 34px; height: 34px; flex: none; filter: drop-shadow(0 4px 10px rgba(25,195,177,0.35)); }
+.spacer { flex: 1; }
+.nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.nav a { color: var(--ink-2); padding: 6px 12px; border-radius: 999px; font-size: 0.95rem; }
+.nav a:hover { color: var(--ink); background: var(--glass); text-decoration: none; }
+
+/* Buttons and chips */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: inherit; font-weight: 600; font-size: 0.95rem; cursor: pointer; text-decoration: none;
+  color: var(--ink); background: var(--glass-2); border: 1px solid var(--edge); border-radius: 999px;
+  padding: 9px 18px; box-shadow: var(--shadow-1); transition: transform 0.15s, background 0.2s, border-color 0.2s;
+}
+.btn:hover { text-decoration: none; border-color: var(--edge-hi); background: rgba(255,255,255,0.13); }
+.btn:active { transform: translateY(1px) scale(0.98); }
+.btn.primary { color: #06201d; background: linear-gradient(180deg, #3fe0cf, var(--teal)); border-color: transparent; box-shadow: 0 8px 24px rgba(25,195,177,0.35), 0 1px 0 rgba(255,255,255,0.5) inset; }
+.btn.coral { color: #2b0d05; background: linear-gradient(180deg, #ff9a80, var(--coral)); border-color: transparent; box-shadow: 0 8px 24px rgba(255,122,89,0.30); }
+.btn.gold { color: #2a1d00; background: linear-gradient(180deg, #ffd978, var(--gold)); border-color: transparent; box-shadow: 0 8px 24px rgba(242,193,78,0.28); }
+.btn.sm { padding: 6px 12px; font-size: 0.85rem; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 0.86rem; cursor: pointer;
+  color: var(--ink-2); background: var(--glass); border: 1px solid var(--edge); border-radius: 999px; padding: 5px 13px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.chip:hover { color: var(--ink); border-color: var(--edge-hi); }
+.chip[aria-pressed="true"] { color: #06201d; background: var(--teal); border-color: transparent; font-weight: 600; }
+.tag { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: rgba(255,255,255,0.08); color: var(--ink-2); }
+.tag.teal { background: rgba(25,195,177,0.16); color: #7ff0e3; }
+.tag.coral { background: rgba(255,122,89,0.16); color: #ffb39f; }
+.tag.gold { background: rgba(242,193,78,0.16); color: #ffe08f; }
+
+.lang-toggle { min-width: 64px; }
+
+/* Footer */
+.foot { padding: 40px 0 56px; color: var(--ink-3); font-size: 0.9rem; }
+.foot .row { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; justify-content: space-between; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .tilt { transform: none !important; }
+}
+@media (max-width: 720px) {
+  .nav { display: none; }
+  body { font-size: 15px; }
+}

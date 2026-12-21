@@ -39,9 +39,31 @@ internal object LabIndex {
     val nightLeveling =
         entry("night_leveling", R.string.lab_night_leveling, R.string.lab_section_night, R.string.lab_night_leveling_summary)
     val oneHand = entry("one_hand", R.string.lab_one_hand, R.string.lab_section_player, R.string.lab_one_hand_summary)
+    val aiArabicCaptions =
+        entry("ai_arabic_captions", R.string.lab_ai_arabic_captions, R.string.lab_section_player, R.string.lab_ai_arabic_captions_summary)
+    val speechMemory = entry("speech_memory", R.string.lab_speech_memory, R.string.lab_section_know, R.string.lab_speech_memory_summary)
+    val speechSearch = entry("speech_search", R.string.lab_speech_search, R.string.lab_section_know, R.string.lab_speech_search_summary)
     val memo = entry("memo", R.string.lab_memo, R.string.lab_section_stats, R.string.lab_memo_summary)
+    val yearStory = entry("year_story", R.string.lab_year, R.string.lab_section_stats, R.string.lab_year_summary)
 
     val forget = entry("forget", R.string.lab_forget, R.string.lab_section_know, R.string.lab_forget_summary)
 
-    val all = listOf(mood, guardian, shake, oneHand, sleepSentence, nightSounds, bedtime, nightLeveling, bedtimeStart, memo, forget)
+    val all =
+        listOf(
+            mood,
+            guardian,
+            shake,
+            oneHand,
+            aiArabicCaptions,
+            sleepSentence,
+            nightSounds,
+            bedtime,
+            nightLeveling,
+            bedtimeStart,
+            memo,
+            yearStory,
+            speechMemory,
+            speechSearch,
+            forget,
+        )
 }

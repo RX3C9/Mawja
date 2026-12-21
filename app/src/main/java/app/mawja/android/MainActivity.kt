@@ -121,6 +121,10 @@ class MainActivity : ComponentActivity() {
     @Inject
     lateinit var playlistTransfer: dagger.Lazy<PlaylistTransfer>
 
+    /** Orbit «المدار»: handoff, links, remote and downloads between the user's own devices. */
+    @Inject
+    lateinit var orbit: dagger.Lazy<app.mawja.android.orbit.OrbitRepository>
+
     @Inject
     lateinit var videoPlayerManager: dagger.Lazy<EnhancedPlayerManager>
 
@@ -363,11 +367,13 @@ class MainActivity : ComponentActivity() {
                                 }
                                 app.mawja.android.ui.components.shared.DownloaderInstallPrompt()
                                 app.mawja.android.lab.BreakPromptHost()
+                                app.mawja.android.lab.SpeechMemoryHost()
                                 app.mawja.android.lab.ShakeRewindHost()
                                 app.mawja.android.lab.BedtimeOverlay()
                                 app.mawja.android.lab.NightLevelHost()
                                 app.mawja.android.remote.RemoteControlOverlay(remoteConfig, entitlementsRepository, appUpdater)
                                 app.mawja.android.account.ModerationOverlay(accountBackend)
+                                app.mawja.android.orbit.OrbitHost(orbit.get(), onOpenVideo = { links.openVideo(it) })
                             }
                         }
                     }
@@ -385,6 +391,13 @@ class MainActivity : ComponentActivity() {
         // Launcher shortcuts (#79): pushed only when they changed (language, last playlist).
         lifecycleScope.launch(Dispatchers.Default) { app.mawja.android.shortcuts.AppShortcuts.refresh(this@MainActivity) }
         DiscordPresenceRuntime.setAppForeground(true)
+        orbit.get().start()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        // Android 10+ lets an app read the clipboard only while it has focus.
+        if (hasFocus) runCatching { app.mawja.android.orbit.OrbitClipboard.onWindowFocus(this, orbit.get()) }
     }
 
     override fun onDestroy() {
@@ -664,6 +677,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         DiscordPresenceRuntime.setAppForeground(false)
+        // Before background handling may pause the player: hand off what is playing now.
+        runCatching { orbit.get().stop() }
         super.onStop()
         MawjaCrashHandler.recordPhase(
             "activity",

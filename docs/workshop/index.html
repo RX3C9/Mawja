@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورشة المخترع · موجة</title>
+<meta name="description" content="Mawja Inventor Workshop: features no video or download app has yet, invented every six hours, checked against prior art and scored.">
+<meta name="theme-color" content="#0B1020">
+<link rel="icon" href="../assets/mawja-mark.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/ibm_plex_sans_arabic_regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/nile.css">
+<link rel="stylesheet" href="workshop.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="bar glass d1">
+      <a class="brand" href="../">
+        <img src="../assets/mawja-mark.svg" alt="" width="34" height="34">
+        <span data-i18n="brand">موجة · ورشة المخترع</span>
+      </a>
+      <span class="spacer"></span>
+      <nav class="nav" aria-label="sections">
+        <a href="#ideas" data-i18n="nav.ideas">الاختراعات</a>
+        <a href="#radar" data-i18n="nav.radar">الرادار</a>
+        <a href="#runs" data-i18n="nav.runs">الدورات</a>
+      </nav>
+      <button class="btn sm lang-toggle" type="button" data-lang-toggle>English</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow" data-i18n="hero.eyebrow">كل ٦ ساعات · على منصات مجانية</p>
+    <h1><span class="grad" data-i18n="hero.title">اختراعات مش موجودة في أي تطبيق</span></h1>
+    <p class="lead muted" data-i18n="hero.lead">الورشة بتقرا كود موجة والبلاغات، تخترع، تدوّر على كل فكرة في GitHub وF-Droid وصفحات المنافسين وأوراق البحث، وتديها درجة. انت اللي بتقرر: وافق، ارفض، أو طوّر.</p>
+    <div class="stats" id="stats" aria-live="polite"></div>
+    <p class="source small muted" id="source"></p>
+  </section>
+
+  <section id="ideas" class="panel-section" aria-labelledby="ideas-h">
+    <div class="section-head">
+      <h2 id="ideas-h" data-i18n="ideas.h">الاختراعات</h2>
+      <div class="views" role="group" aria-label="view">
+        <button class="chip" type="button" data-view="ranked" aria-pressed="true" data-i18n="view.ranked">بالدرجة</button>
+        <button class="chip" type="button" data-view="timeline" aria-pressed="false" data-i18n="view.timeline">خط زمني</button>
+      </div>
+    </div>
+    <div class="controls glass d1">
+      <div class="filters" role="group" aria-label="category" id="cat-filters">
+        <button class="chip" type="button" data-cat="all" aria-pressed="true" data-i18n="cat.all">الكل</button>
+        <button class="chip" type="button" data-cat="design" aria-pressed="false" data-i18n="cat.design">تصميم</button>
+        <button class="chip" type="button" data-cat="performance" aria-pressed="false" data-i18n="cat.performance">أداء</button>
+        <button class="chip" type="button" data-cat="download" aria-pressed="false" data-i18n="cat.download">تحميل</button>
+        <button class="chip" type="button" data-cat="ai" aria-pressed="false" data-i18n="cat.ai">ذكاء</button>
+        <button class="chip" type="button" data-cat="security" aria-pressed="false" data-i18n="cat.security">أمان</button>
+      </div>
+      <label class="status-pick">
+        <span class="small muted" data-i18n="status.label">الحالة</span>
+        <select id="status-filter">
+          <option value="open" data-i18n="status.open">مفتوحة</option>
+          <option value="all" data-i18n="status.all">الكل</option>
+          <option value="seed" data-i18n="st.seed">بذرة</option>
+          <option value="proposed" data-i18n="st.proposed">مقترحة</option>
+          <option value="prototyped" data-i18n="st.prototyped">ليها نموذج</option>
+          <option value="approved" data-i18n="st.approved">موافَق عليها</option>
+          <option value="evolve" data-i18n="st.evolve">تتطوّر</option>
+          <option value="rejected" data-i18n="st.rejected">مرفوضة</option>
+        </select>
+      </label>
+    </div>
+    <div id="ideas-list" class="ideas" aria-live="polite"></div>
+  </section>
+
+  <section id="radar" class="panel-section radar" aria-labelledby="radar-h">
+    <div class="section-head"><h2 id="radar-h" data-i18n="radar.h">الرادار</h2><span class="small muted" id="radar-time"></span></div>
+    <div class="radar-grid">
+      <article class="glass d3 radar-panel">
+        <h3><span class="dot teal" aria-hidden="true"></span><span data-i18n="radar.comp">رادار المنافسين</span></h3>
+        <p class="small muted" data-i18n="radar.comp.sub">آخر إصدارات NewPipe وSeal وLibreTube وyt-dlp وIDM+، وإزاي نعمل أحسن.</p>
+        <div id="competitors" class="radar-list"></div>
+      </article>
+      <article class="glass d3 radar-panel">
+        <h3><span class="dot coral" aria-hidden="true"></span><span data-i18n="radar.crash">رادار الأعطال</span></h3>
+        <p class="small muted" data-i18n="radar.crash.sub">أكتر حاجة بتقع عند المستخدمين من بلاغات GitHub، مع اقتراح إصلاح.</p>
+        <div id="crashes" class="radar-list"></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="runs" class="panel-section" aria-labelledby="runs-h">
+    <div class="section-head"><h2 id="runs-h" data-i18n="runs.h">آخر الدورات</h2></div>
+    <ol id="runs-list" class="runs glass d1"></ol>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap row">
+    <span data-i18n="foot.how">الأزرار بتفتح Issue على GitHub، والورشة بتقراها في الدورة الجاية.</span>
+    <span><a href="../" data-i18n="foot.home">موقع موجة</a> · <a href="https://github.com/RX3C9/Mawja" rel="noopener">GitHub</a> · GPL-3.0</span>
+  </div>
+</footer>
+
+<noscript><p class="wrap muted">This dashboard needs JavaScript to read ideas.json. · اللوحة محتاجة JavaScript.</p></noscript>
+<script src="../assets/nile.js"></script>
+<script src="workshop.js"></script>
+</body>
+</html>

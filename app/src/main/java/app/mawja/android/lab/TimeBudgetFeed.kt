@@ -31,6 +31,23 @@ object TimeBudgetFeed {
         return plan.ids.mapNotNull { byId[it] }
     }
 
+    /** Where the "I have N minutes" plan picks from. */
+    enum class Source { FEED, WATCH_LATER }
+
+    /**
+     * The list to plan over: the ranked Home feed, or Watch Later, where the oldest saved video is the
+     * most overdue and comes first (Watch Later lists newest first).
+     */
+    fun pool(
+        source: Source,
+        feed: List<Video>,
+        watchLater: List<Video>,
+    ): List<Video> =
+        when (source) {
+            Source.FEED -> feed
+            Source.WATCH_LATER -> watchLater.filter { !it.isMusic }.asReversed()
+        }
+
     /** "Surprise me": a few videos from the lower half of the feed, to step outside the usual bubble. */
     fun surprise(
         feed: List<Video>,

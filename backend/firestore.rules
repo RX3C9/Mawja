@@ -142,6 +142,20 @@ service cloud.firestore {
         allow delete: if isAdmin()
           && getAfter(/databases/$(database)/documents/users/$(uid)).data.get('syncResetAt', null) == request.time;
       }
+      // Orbit (docs/orbit.md): sealed messages between the owner's paired devices, one doc per
+      // receiver and slot, users/{uid}/orbit/{to}_{slot}. The server sees only ciphertext; `at` is
+      // the server write time the receiver judges freshness by. Free for every signed-in tier.
+      match /orbit/{doc} {
+        allow read, delete: if isSelf(uid);
+        allow create, update: if isSelf(uid) && notBanned() && orbitMsgOk(doc, request.resource.data);
+      }
+      // Orbit pairing: an open offer (ECDH public key), one answer, one confirmation, all within
+      // ten minutes of the offer; either device deletes it afterwards.
+      match /orbitPair/{offerId} {
+        allow read, delete: if isSelf(uid);
+        allow create: if isSelf(uid) && notBanned() && orbitOfferOk(offerId, request.resource.data);
+        allow update: if isSelf(uid) && notBanned() && orbitPairStepOk(resource.data, request.resource.data);
+      }
       // Code redeem throttle: each attempt names the code hash it is about to read, at least 2 s
       // after the previous one and at most 12 per hour. Reading codes/{hash} needs a fresh attempt.
       match /meta/{doc} {
@@ -149,6 +163,38 @@ service cloud.firestore {
         allow create, update: if doc == 'redeem' && isSelf(uid) && notBanned() && attemptOk();
         allow delete: if false;
       }
+    }
+    // ---- Orbit --------------------------------------------------------------------------------
+    function orbitId(v, max) { return v is string && v.size() > 0 && v.size() <= max && v.matches('^[A-Za-z0-9_-]+$'); }
+    function orbitB64(v, max) { return v is string && v.size() > 0 && v.size() <= max && v.matches('^[A-Za-z0-9_-]+$'); }
+    function orbitName(v) { return v is string && v.size() <= 64; }
+    function orbitSlots() { return ['handoff', 'clip', 'remote', 'dl', 'bye']; }
+    function orbitMsgOk(doc, d) {
+      return d.keys().hasOnly(['from', 'to', 'slot', 'seq', 'n', 'c', 'm', 'at'])
+        && d.keys().hasAll(['from', 'to', 'slot', 'seq', 'n', 'c', 'm', 'at'])
+        && orbitId(d.from, 64) && orbitId(d.to, 64) && d.from != d.to
+        && d.slot in orbitSlots() && doc == d.to + '_' + d.slot
+        && d.seq is int && d.seq > 0
+        && orbitB64(d.n, 32) && orbitB64(d.c, 12000) && orbitB64(d.m, 64)
+        && d.at == request.time;
+    }
+    function orbitOfferOk(offerId, d) {
+      return offerId.matches('^[A-Za-z0-9_-]{16}$')
+        && d.keys().hasOnly(['state', 'fromId', 'fromName', 'pubA', 'createdAt'])
+        && d.keys().hasAll(['state', 'fromId', 'fromName', 'pubA', 'createdAt'])
+        && d.state == 'open' && orbitId(d.fromId, 64) && orbitName(d.fromName)
+        && orbitB64(d.pubA, 200) && d.createdAt == request.time;
+    }
+    function orbitPairStepOk(old, d) {
+      let changed = d.diff(old).affectedKeys();
+      return request.time < old.createdAt + duration.value(10, 'm')
+        && ((old.state == 'open' && d.state == 'answered'
+              && changed.hasOnly(['state', 'toId', 'toName', 'pubB', 'macB', 'answeredAt'])
+              && d.keys().hasAll(['toId', 'toName', 'pubB', 'macB', 'answeredAt'])
+              && orbitId(d.toId, 64) && d.toId != old.fromId && orbitName(d.toName)
+              && orbitB64(d.pubB, 200) && orbitB64(d.macB, 64) && d.answeredAt == request.time)
+          || (old.state == 'answered' && d.state == 'done'
+              && changed.hasOnly(['state', 'macA']) && orbitB64(d.macA, 64)));
     }
     // ---- Cloud sync ---------------------------------------------------------------------------
     function syncEntitled(uid) {

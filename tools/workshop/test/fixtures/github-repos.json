@@ -1,0 +1,4 @@
+{"total_count": 2, "items": [
+ {"full_name": "someone/sponsor-skip", "html_url": "https://github.com/someone/sponsor-skip", "name": "sponsor-skip", "description": "Skip sponsored segments in YouTube videos automatically using crowd-sourced timestamps", "topics": ["youtube", "sponsorblock"], "stargazers_count": 120},
+ {"full_name": "other/kotlin-weather", "html_url": "https://github.com/other/kotlin-weather", "name": "kotlin-weather", "description": "A weather app written in Kotlin", "topics": [], "stargazers_count": 3}
+]}

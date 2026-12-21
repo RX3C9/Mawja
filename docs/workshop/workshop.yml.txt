@@ -1,0 +1,109 @@
+name: Inventor Workshop
+
+# «ورشة المخترع»: every 6 hours, invent features no video/download app has, check them against
+# prior art, score them, keep them in memory and open draft prototype PRs for the best ones.
+# Free platforms only: GitHub Actions + Gemini free tier (secret GEMINI_API_KEY) + GitHub Pages.
+#
+# Memory lives on the `workshop-data` branch (main is rewritten by the snapshot sync, so it can't
+# hold run data). The dashboard (docs/) is deployed to Pages with the fresh ideas.json merged in.
+# Target another repo: set WORKSHOP_REPO below (or the "repo" input), and add a WORKSHOP_TOKEN
+# secret (fine-grained PAT with contents/pull-requests write on that repo) if it should open PRs there.
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (no branches / PRs)"
+        type: boolean
+        default: false
+      repo:
+        description: "Target repo (owner/name), empty = config default"
+        type: string
+        default: ""
+
+concurrency:
+  group: workshop
+  cancel-in-progress: false
+
+env:
+  WORKSHOP_REPO: ${{ inputs.repo }}
+
+jobs:
+  invent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 60
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Restore workshop memory (workshop-data branch)
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/data
+          if git fetch -q origin workshop-data 2>/dev/null; then
+            git show FETCH_HEAD:ideas.json > /tmp/data/ideas.json 2>/dev/null || true
+          fi
+          [ -s /tmp/data/ideas.json ] || cp docs/workshop/ideas.json /tmp/data/ideas.json
+          echo "memory: $(jq '.ideas | length' /tmp/data/ideas.json) ideas"
+
+      - name: Unit tests
+        run: cd tools/workshop && node --test
+
+      - name: Run the workshop
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.WORKSHOP_TOKEN || github.token }}
+          WORKSHOP_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: node tools/workshop/src/run.js --memory /tmp/data/ideas.json --seed docs/workshop/ideas.json
+
+      - name: Save memory to workshop-data
+        run: |
+          set -euo pipefail
+          git config user.name "Mawja Bot"
+          git config user.email "bot@mawja.app"
+          rm -rf /tmp/wd && mkdir /tmp/wd && cd /tmp/wd
+          git init -q -b workshop-data
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git fetch -q --depth 1 origin workshop-data 2>/dev/null; then git checkout -q -B workshop-data FETCH_HEAD; fi
+          cp /tmp/data/ideas.json ideas.json
+          [ -f README.md ] || printf '# Inventor Workshop memory\n\nWritten by .github/workflows/workshop.yml every run. Do not edit by hand; decide on ideas from the dashboard instead.\n' > README.md
+          git add ideas.json README.md
+          if git diff --cached --quiet; then echo "memory unchanged"; exit 0; fi
+          git commit -q -m "Workshop run $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q origin HEAD:workshop-data
+
+      - name: Build Pages site
+        run: |
+          set -euo pipefail
+          rm -rf _site && cp -r docs _site
+          cp /tmp/data/ideas.json _site/workshop/ideas.json
+          touch _site/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  pages:
+    needs: invent
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

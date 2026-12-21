@@ -204,6 +204,11 @@ internal fun SettingsDetail(
                 .LabScreen(onBack = onBack, highlight = target.highlight)
         }
 
+        SettingsDestination.ORBIT -> {
+            app.mawja.android.ui.screens.settings.orbit
+                .OrbitScreen(onBack = onBack, highlight = target.highlight)
+        }
+
         SettingsDestination.QIBLA -> {
             app.mawja.android.ui.screens.settings.islamic
                 .QiblaScreen(onBack = onBack)

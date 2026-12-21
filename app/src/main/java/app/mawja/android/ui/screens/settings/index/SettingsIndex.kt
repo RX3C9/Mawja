@@ -18,6 +18,7 @@ internal object SettingsIndex {
             AccessibilityIndex.all +
             IslamicIndex.all +
             LabIndex.all +
+            OrbitIndex.all +
             LanguageRegionIndex.all +
             PlaybackIndex.all +
             BufferIndex.all +

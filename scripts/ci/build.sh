@@ -73,6 +73,17 @@ backend="skipped"
 if [ -f backend/functions/package.json ] && command -v npm >/dev/null; then
   if (cd backend/functions && npm ci --no-audit --no-fund --loglevel=error && npm test) > backend.log 2>&1; then backend="ok"; else backend="FAILED: $(tail -20 backend.log | tr "\n" " " | cut -c1-600)"; fi
 fi
+# Inventor Workshop (tools/workshop): node:test unit tests for scoring, dedupe, novelty parsing and the
+# mocked pipeline. No network, no secrets. Reported, does not fail the APK build.
+workshop="skipped"
+if [ -f tools/workshop/package.json ] && command -v node >/dev/null; then
+  if (cd tools/workshop && timeout 5m node --test) > workshop.log 2>&1; then
+    workshop="ok ($(grep -E '^# pass ' workshop.log | awk '{print $3}') tests, node $(node -v))"
+  else
+    workshop="FAILED: $( { grep -E '^# (pass|fail) ' workshop.log; grep -E -A6 '^not ok' workshop.log; } | head -30 | tr "\n" ' ' | cut -c1-900)"
+  fi
+  cat workshop.log >> build.log
+fi
 # Firestore security rules on the emulator (membership codes etc.; needs Java, reported, does not fail the build).
 rules="skipped"
 if [ -f backend/rules-test/package.json ] && command -v npm >/dev/null && command -v java >/dev/null; then
@@ -131,6 +142,6 @@ for f in $(git ls-files --others --exclude-standard app/schemas 2>/dev/null); do
 done
 apks=$(find app/build/outputs/apk -name '*.apk' -printf '%f (%s bytes)\n' 2>/dev/null | head -14)
 logurl=$(curl -fsS -F "files[]=@build.log" https://uguu.se/upload | jq -r '.files[0].url' 2>/dev/null || echo none)
-summary=$( { echo "$status src=${SHA:0:7} run=${GITHUB_RUN_ID:-local} log=$logurl"; echo "$brand"; echo "backend: $backend"; echo "rules: $rules"; echo "admin-web: $adminweb"; echo "unit: $unit"; echo "screens: $screens"; echo "elapsed: $((SECONDS/60))m"; echo "$apks"; grep -E '^(e: |FAILURE|\* What went wrong|BUILD )' -A3 build.log | head -60; } )
+summary=$( { echo "$status src=${SHA:0:7} run=${GITHUB_RUN_ID:-local} log=$logurl"; echo "$brand"; echo "backend: $backend"; echo "workshop: $workshop"; echo "rules: $rules"; echo "admin-web: $adminweb"; echo "unit: $unit"; echo "screens: $screens"; echo "elapsed: $((SECONDS/60))m"; echo "$apks"; grep -E '^(e: |FAILURE|\* What went wrong|BUILD )' -A3 build.log | head -60; } )
 curl -fsS -H "Title: Mawja CI $status" -d "$summary" "https://ntfy.sh/$TOPIC" >/dev/null || true
 exit $code

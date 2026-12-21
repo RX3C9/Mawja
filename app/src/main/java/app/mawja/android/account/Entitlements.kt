@@ -31,6 +31,9 @@ enum class MawjaFeature {
 
     /** Gemini summaries of a video from its transcript (free quota, small daily allowance). */
     CLOUD_AI,
+
+    /** "Your year on Mawja": the year's watching told as a story, made on the phone (Pro). */
+    YEAR_STORY,
 }
 
 /** What the current user may use, derived from their [tier]. */
@@ -44,7 +47,7 @@ data class Entitlements(
 
     companion object {
         private val PLUS_FEATURES = setOf(MawjaFeature.PREMIUM_THEMES, MawjaFeature.PREMIUM_ICONS, MawjaFeature.CLOUD_SYNC, MawjaFeature.LIVE_BACKGROUNDS, MawjaFeature.CLOUD_AI)
-        private val PRO_FEATURES = PLUS_FEATURES + setOf(MawjaFeature.UI_SOUNDS, MawjaFeature.VISUALIZER)
+        private val PRO_FEATURES = PLUS_FEATURES + setOf(MawjaFeature.UI_SOUNDS, MawjaFeature.VISUALIZER, MawjaFeature.YEAR_STORY)
 
         val FREE = Entitlements(MawjaTier.FREE, emptySet())
 
