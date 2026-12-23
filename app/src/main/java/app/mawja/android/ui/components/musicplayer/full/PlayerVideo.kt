@@ -23,7 +23,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import app.mawja.android.ui.components.shared.clipToCornerRadius
-import app.mawja.android.ui.components.shared.flowPlayerViewLayout
+import app.mawja.android.ui.components.shared.mawjaPlayerViewLayout
 
 /**
  * The music video in the artwork box. It draws under the artwork, which steps aside once
@@ -43,7 +43,7 @@ internal fun PlayerVideo(
     val reportShowing by rememberUpdatedState(onShowingChange)
     val view =
         remember {
-            (LayoutInflater.from(context).inflate(flowPlayerViewLayout(), null) as PlayerView).apply {
+            (LayoutInflater.from(context).inflate(mawjaPlayerViewLayout(), null) as PlayerView).apply {
                 layoutParams = FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
                 resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
                 setShowBuffering(PlayerView.SHOW_BUFFERING_NEVER)

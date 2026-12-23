@@ -24,8 +24,8 @@ import app.mawja.android.ui.components.shared.MawjaBottomSheet
 import app.mawja.android.ui.components.shared.MawjaSegmentedGap
 import app.mawja.android.ui.components.shared.MawjaSheetHeader
 import app.mawja.android.ui.components.shared.defaultSheetExpandedHeight
-import app.mawja.android.ui.components.shared.flowSegmentShape
-import app.mawja.android.ui.components.shared.rememberFlowBottomSheetState
+import app.mawja.android.ui.components.shared.mawjaSegmentShape
+import app.mawja.android.ui.components.shared.rememberMawjaBottomSheetState
 import app.mawja.android.ui.components.shared.rememberMediaArtworkTint
 import app.mawja.android.utils.formatDurationMillis
 import kotlinx.coroutines.delay
@@ -48,7 +48,7 @@ fun MawjaChaptersBottomSheet(
     onSheetProgressChange: (Float) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
-    val sheetState = rememberFlowBottomSheetState()
+    val sheetState = rememberMawjaBottomSheetState()
     val tint = rememberMediaArtworkTint(thumbnailUrl)
     val positionChapterIndex =
         chapters
@@ -141,7 +141,7 @@ fun MawjaChaptersBottomSheet(
                     progress = progress,
                     durationSeconds = durationSeconds,
                     thumbnailUrl = chapter.previewUrl?.takeIf { it.isNotBlank() } ?: thumbnailUrl,
-                    shape = flowSegmentShape(index, chapters.size),
+                    shape = mawjaSegmentShape(index, chapters.size),
                     tint = tint,
                     onClick = {
                         pendingChapterIndex = index

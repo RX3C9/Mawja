@@ -1,16 +1,10 @@
-/*
- * Copyright (C) 2025-2026 Flow | A-EDev
- *
- * This file is part of Flow (https://github.com/Flow-Tube/Flow).
- *
- * Flow is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, version 3 of the License.
- *
- * This recommendation algorithm (MawjaNeuroEngine) is the intellectual property
- * of the Flow project. Any use of this code in other projects must
- * explicitly credit "Flow Android Client" and link back to the original repository.
- */
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2025-2026 A-EDev
+// Copyright (C) Mawja contributors. See NOTICE.md for original authors.
+//
+// This recommendation algorithm (MawjaNeuroEngine) is the intellectual property
+// of the Flow project. Any use of this code in other projects must
+// explicitly credit "Flow Android Client" and link back to the original repository.
 
 package app.mawja.android.data.recommendation
 
@@ -395,12 +389,12 @@ class MawjaNeuroEngine internal constructor(
     // ── Module Instances ──
     private val tokenizer = NeuroTokenizer()
     private val playerPreferences by lazy { PlayerPreferences(appContext) }
-    private val isLearningPaused: suspend () -> Boolean = learningPaused ?: { playerPreferences.isDeepFlowCurrentlyActive() }
+    private val isLearningPaused: suspend () -> Boolean = learningPaused ?: { playerPreferences.isDeepMawjaCurrentlyActive() }
     private val discovery by lazy {
         NeuroDiscovery(NeuroTopicCatalog.TOPIC_CATEGORIES, tokenizer)
     }
 
-    private val deepFlowBookkeeping = NeuroDeepFlowHousekeeping()
+    private val deepMawjaBookkeeping = NeuroDeepMawjaHousekeeping()
 
     // ── Concurrency ──
     private val brainMutex = Mutex()
@@ -500,7 +494,7 @@ class MawjaNeuroEngine internal constructor(
                             currentUserBrain = migrated
                             Log.i(TAG, "Migrated an earlier brain")
                         }
-                        storage.save(deepFlowBookkeeping.persistable(currentUserBrain))
+                        storage.save(deepMawjaBookkeeping.persistable(currentUserBrain))
                     }
                     storage.deleteOldBrainFiles()
 
@@ -511,7 +505,7 @@ class MawjaNeuroEngine internal constructor(
                             storage.keepCopyBeforeMigration(currentUserBrain, NeuroMaintenance.KEY_SPEC_2_SCHEMA_VERSION)
                         }
                         currentUserBrain = maintained
-                        storage.save(deepFlowBookkeeping.persistable(currentUserBrain))
+                        storage.save(deepMawjaBookkeeping.persistable(currentUserBrain))
                     }
 
                     idfWordFrequency = currentUserBrain.idfWordFrequency.toMutableMap()
@@ -591,7 +585,7 @@ class MawjaNeuroEngine internal constructor(
 
     /** The brain as its export writes it, plus the device-local stores ranking reads. */
     internal suspend fun diagnosticState(): NeuroDiagnosticState {
-        val brain = withBrainLock { deepFlowBookkeeping.persistable(currentUserBrain) }
+        val brain = withBrainLock { deepMawjaBookkeeping.persistable(currentUserBrain) }
         return NeuroDiagnosticState(
             brain = Json.encodeToJsonElement(with(storage) { brain.toSerializable() }),
             categories = categoryStore.index(),
@@ -600,11 +594,11 @@ class MawjaNeuroEngine internal constructor(
     }
 
     /** The brain as saved: during Deep Flow, without that session's bookkeeping. */
-    suspend fun getSavedBrainSnapshot(): UserBrain = withBrainLock { deepFlowBookkeeping.persistable(currentUserBrain) }
+    suspend fun getSavedBrainSnapshot(): UserBrain = withBrainLock { deepMawjaBookkeeping.persistable(currentUserBrain) }
 
     /** Lines the bookkeeping up with Deep Flow before it is written. Call under brainMutex. */
-    private fun syncBookkeeping(deepFlowActive: Boolean) {
-        currentUserBrain = deepFlowBookkeeping.beforeWrite(currentUserBrain, deepFlowActive)
+    private fun syncBookkeeping(deepMawjaActive: Boolean) {
+        currentUserBrain = deepMawjaBookkeeping.beforeWrite(currentUserBrain, deepMawjaActive)
     }
 
     private fun clustersOf(brain: UserBrain): List<NeuroClusters.TopicCluster> =
@@ -639,9 +633,9 @@ class MawjaNeuroEngine internal constructor(
             val groups = InterestChips.groups(clusters, hasEvidence, categoryOf)
             val set = InterestChips.stable(brain.interestChips, groups, now)
             if (set != brain.interestChips) {
-                val deepFlow = isLearningPaused()
+                val deepMawja = isLearningPaused()
                 withBrainLock {
-                    syncBookkeeping(deepFlow)
+                    syncBookkeeping(deepMawja)
                     currentUserBrain = currentUserBrain.copy(interestChips = set)
                     scheduleDebouncedSave(bookkeeping = true)
                 }
@@ -830,7 +824,7 @@ class MawjaNeuroEngine internal constructor(
     suspend fun resetBrain() {
         withBrainLock {
             currentUserBrain = withLanguageProfile(currentUserBrain.keepingHiddenContent().copy(languageProfile = null, keyLanguage = null))
-            deepFlowBookkeeping.forget()
+            deepMawjaBookkeeping.forget()
             featureCache.clear()
             idfWordFrequency.clear()
             idfTotalDocuments = 0
@@ -838,7 +832,7 @@ class MawjaNeuroEngine internal constructor(
             impressionCache.clear()
             watchHistory.clear()
             resetSessionInternal()
-            storage.save(deepFlowBookkeeping.persistable(currentUserBrain))
+            storage.save(deepMawjaBookkeeping.persistable(currentUserBrain))
             storage.deleteOldBrainFiles()
             storage.deleteCopiesBeforeMigration()
             contentStore.clear()
@@ -899,7 +893,7 @@ class MawjaNeuroEngine internal constructor(
         saveScope.launch {
             delay(delayMs)
             brainMutex.withLock {
-                storage.save(deepFlowBookkeeping.persistable(currentUserBrain))
+                storage.save(deepMawjaBookkeeping.persistable(currentUserBrain))
             }
             contentStore.persistIfDirty()
             categoryStore.persistIfDirty()
@@ -955,7 +949,7 @@ class MawjaNeuroEngine internal constructor(
                     timeVectors = scrubbedTimeVectors,
                     preferredTopics = cleanedPreferred,
                 )
-            storage.save(deepFlowBookkeeping.persistable(currentUserBrain))
+            storage.save(deepMawjaBookkeeping.persistable(currentUserBrain))
         }
     }
 
@@ -979,7 +973,7 @@ class MawjaNeuroEngine internal constructor(
                         currentUserBrain.blockedTopics -
                             topic.lowercase(),
                 )
-            storage.save(deepFlowBookkeeping.persistable(currentUserBrain))
+            storage.save(deepMawjaBookkeeping.persistable(currentUserBrain))
         }
     }
 
@@ -1000,7 +994,7 @@ class MawjaNeuroEngine internal constructor(
                             channelId,
                     channelScores = cleanedScores,
                 )
-            storage.save(deepFlowBookkeeping.persistable(currentUserBrain))
+            storage.save(deepMawjaBookkeeping.persistable(currentUserBrain))
         }
     }
 
@@ -1010,7 +1004,7 @@ class MawjaNeuroEngine internal constructor(
                 currentUserBrain.copy(
                     blockedChannels = currentUserBrain.blockedChannels - channelId,
                 )
-            storage.save(deepFlowBookkeeping.persistable(currentUserBrain))
+            storage.save(deepMawjaBookkeeping.persistable(currentUserBrain))
         }
     }
 
@@ -1043,7 +1037,7 @@ class MawjaNeuroEngine internal constructor(
                             topics = newTopics,
                         ),
                 )
-            storage.save(deepFlowBookkeeping.persistable(currentUserBrain))
+            storage.save(deepMawjaBookkeeping.persistable(currentUserBrain))
         }
     }
 
@@ -1084,7 +1078,7 @@ class MawjaNeuroEngine internal constructor(
                         currentUserBrain.hasCompletedOnboarding ||
                             normalizedPreferred.isNotEmpty(),
                 )
-            storage.save(deepFlowBookkeeping.persistable(currentUserBrain))
+            storage.save(deepMawjaBookkeeping.persistable(currentUserBrain))
         }
     }
 
@@ -1103,7 +1097,7 @@ class MawjaNeuroEngine internal constructor(
                             topics = newTopics,
                         ),
                 )
-            storage.save(deepFlowBookkeeping.persistable(currentUserBrain))
+            storage.save(deepMawjaBookkeeping.persistable(currentUserBrain))
         }
     }
 
@@ -1134,7 +1128,7 @@ class MawjaNeuroEngine internal constructor(
                     preferredTopics =
                         currentUserBrain.preferredTopics.filterNot { label -> label == topic || topic in tokenizer.keysOf(label) }.toSet(),
                 )
-            storage.save(deepFlowBookkeeping.persistable(currentUserBrain))
+            storage.save(deepMawjaBookkeeping.persistable(currentUserBrain))
         }
     }
 
@@ -1145,7 +1139,7 @@ class MawjaNeuroEngine internal constructor(
                     currentUserBrain.copy(
                         hasCompletedOnboarding = true,
                     )
-                storage.save(deepFlowBookkeeping.persistable(currentUserBrain))
+                storage.save(deepMawjaBookkeeping.persistable(currentUserBrain))
                 Log.i(TAG, "Onboarding completed without replacing existing topics")
                 return
             }
@@ -1174,7 +1168,7 @@ class MawjaNeuroEngine internal constructor(
                         ),
                     hasCompletedOnboarding = true,
                 )
-            storage.save(deepFlowBookkeeping.persistable(currentUserBrain))
+            storage.save(deepMawjaBookkeeping.persistable(currentUserBrain))
             Log.i(TAG, "Onboarding: ${selectedTopics.size} topics")
         }
     }
@@ -1375,7 +1369,7 @@ class MawjaNeuroEngine internal constructor(
                     hasCompletedOnboarding = true,
                 )
 
-            storage.save(deepFlowBookkeeping.persistable(currentUserBrain))
+            storage.save(deepMawjaBookkeeping.persistable(currentUserBrain))
             Log.i(
                 TAG,
                 "Bootstrap: seeded ${topicWeights.size} topics from " +
@@ -1498,7 +1492,7 @@ class MawjaNeuroEngine internal constructor(
 
             compactIdfIfNeeded()
 
-            storage.save(deepFlowBookkeeping.persistable(currentUserBrain))
+            storage.save(deepMawjaBookkeeping.persistable(currentUserBrain))
             featureCache.clear()
 
             Log.i(
@@ -1602,7 +1596,7 @@ class MawjaNeuroEngine internal constructor(
                     rejectionPatterns = updatedPatterns,
                     topicEvidence = bumpNegativeEvidence(currentUserBrain.topicEvidence, videoVector),
                 )
-            storage.save(deepFlowBookkeeping.persistable(currentUserBrain))
+            storage.save(deepMawjaBookkeeping.persistable(currentUserBrain))
         }
     }
 
@@ -1630,9 +1624,9 @@ class MawjaNeuroEngine internal constructor(
 
     suspend fun generateDiscoveryQueries(resetDepth: Boolean = false): List<String> =
         withContext(Dispatchers.Default) {
-            val deepFlow = isLearningPaused()
+            val deepMawja = isLearningPaused()
             withBrainLock {
-                syncBookkeeping(deepFlow)
+                syncBookkeeping(deepMawja)
                 val brain = currentUserBrain
                 val blocked = brain.blockedTopics
 
@@ -1791,9 +1785,9 @@ class MawjaNeuroEngine internal constructor(
                     topicScores = topicScores,
                 )
             if (selected.isNotEmpty()) {
-                val deepFlow = isLearningPaused()
+                val deepMawja = isLearningPaused()
                 withBrainLock {
-                    syncBookkeeping(deepFlow)
+                    syncBookkeeping(deepMawja)
                     val updated = currentUserBrain.recentRelatedSeeds.toMutableMap()
                     updated.entries.removeAll { it.value < seedCooldownCutoff }
                     selected.forEach { updated[it] = now }
@@ -1836,9 +1830,9 @@ class MawjaNeuroEngine internal constructor(
             }
             val selected = ShortsSeedSelector.select(candidates, maxSeeds, now, excludedChannelIds, recentSeedIds)
             if (selected.isNotEmpty()) {
-                val deepFlow = isLearningPaused()
+                val deepMawja = isLearningPaused()
                 withBrainLock {
-                    syncBookkeeping(deepFlow)
+                    syncBookkeeping(deepMawja)
                     val updated = currentUserBrain.recentShortsSeeds.toMutableMap()
                     updated.entries.removeAll { it.value < seedCooldownCutoff }
                     selected.forEach { updated[it] = now }
@@ -2003,9 +1997,9 @@ class MawjaNeuroEngine internal constructor(
         novelRatio: Double,
     ) {
         val key = queryStaleKey(query) ?: return
-        val deepFlow = isLearningPaused()
+        val deepMawja = isLearningPaused()
         withBrainLock {
-            syncBookkeeping(deepFlow)
+            syncBookkeeping(deepMawja)
             val now = System.currentTimeMillis()
             val expiryCutoff = now - NeuroScoring.STALE_QUERY_EXPIRY_HOURS * 60 * 60 * 1000L
             val updated = currentUserBrain.staleQueries.toMutableMap()
@@ -2327,10 +2321,10 @@ class MawjaNeuroEngine internal constructor(
 
     private suspend fun recordFeedImpressionsLocked(ids: List<String>) {
         val now = System.currentTimeMillis()
-        val deepFlow = isLearningPaused()
+        val deepMawja = isLearningPaused()
 
         withBrainLock {
-            syncBookkeeping(deepFlow)
+            syncBookkeeping(deepMawja)
             // Only count items not already impressed this session (avoids re-penalizing
             // content the user keeps scrolling past within one sitting).
             val fresh = ids.filter { sessionImpressed.add(it) }
@@ -3054,9 +3048,9 @@ class MawjaNeuroEngine internal constructor(
 
     suspend fun recordSeenShorts(shortIds: List<String>) {
         if (shortIds.isEmpty()) return
-        val deepFlow = isLearningPaused()
+        val deepMawja = isLearningPaused()
         withBrainLock {
-            syncBookkeeping(deepFlow)
+            syncBookkeeping(deepMawja)
             val now = System.currentTimeMillis()
             val updated = currentUserBrain.seenShortsHistory.toMutableMap()
             // Every sighting refreshes the stamp, so the seven-day window runs from the last time on screen.
@@ -3087,7 +3081,7 @@ class MawjaNeuroEngine internal constructor(
     // =================================================
 
     suspend fun exportBrainToStream(output: OutputStream): Boolean {
-        val brainCopy = withBrainLock { deepFlowBookkeeping.persistable(currentUserBrain) }
+        val brainCopy = withBrainLock { deepMawjaBookkeeping.persistable(currentUserBrain) }
         return storage.exportToStream(brainCopy, output)
     }
 
@@ -3106,7 +3100,7 @@ class MawjaNeuroEngine internal constructor(
                     // Imported brains may pre-date the current maintenance, so run it.
                     val maintained = runMaintenanceIfNeeded(withLanguageProfile(finalBrain))
                     currentUserBrain = if (afterSync) NeuroKeyMigration.afterSync(maintained, tokenizer) else maintained
-                    deepFlowBookkeeping.forget()
+                    deepMawjaBookkeeping.forget()
                     // From the maintained brain: maintenance re-keys words, and the next event saves this map over it.
                     idfWordFrequency = currentUserBrain.idfWordFrequency.toMutableMap()
                     idfTotalDocuments = currentUserBrain.idfTotalDocuments
@@ -3115,7 +3109,7 @@ class MawjaNeuroEngine internal constructor(
                     finalBrain.watchHistoryMap.forEach { (id, pct) ->
                         watchHistory[id] = WatchEntry(pct, System.currentTimeMillis())
                     }
-                    storage.save(deepFlowBookkeeping.persistable(currentUserBrain))
+                    storage.save(deepMawjaBookkeeping.persistable(currentUserBrain))
                 }
                 Log.i(
                     TAG,

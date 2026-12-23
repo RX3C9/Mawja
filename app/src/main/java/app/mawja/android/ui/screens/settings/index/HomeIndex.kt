@@ -14,46 +14,46 @@ internal object HomeIndex {
             key = "home.persona",
             title = R.string.taste_title,
             summary = R.string.taste_summary,
-            section = R.string.settings_flow_engine_header,
+            section = R.string.settings_mawja_engine_header,
             destination = home,
         )
-    val deepFlow =
+    val deepMawja =
         SettingEntry(
             key = "home.deep_flow",
-            title = R.string.deep_flow_mode_title,
-            summary = R.string.deep_flow_mode_subtitle,
-            section = R.string.settings_flow_engine_header,
+            title = R.string.deep_mawja_mode_title,
+            summary = R.string.deep_mawja_mode_subtitle,
+            section = R.string.settings_mawja_engine_header,
             destination = home,
         )
-    val deepFlowDuration =
+    val deepMawjaDuration =
         SettingEntry(
             key = "home.deep_flow_duration",
-            title = R.string.deep_flow_expire_duration_title,
-            section = R.string.settings_flow_engine_header,
+            title = R.string.deep_mawja_expire_duration_title,
+            section = R.string.settings_mawja_engine_header,
             destination = home,
         )
-    val deepFlowHistory =
+    val deepMawjaHistory =
         SettingEntry(
             key = "home.deep_flow_history",
-            title = R.string.deep_flow_save_history_title,
-            summary = R.string.deep_flow_save_history_subtitle,
-            section = R.string.settings_flow_engine_header,
+            title = R.string.deep_mawja_save_history_title,
+            summary = R.string.deep_mawja_save_history_subtitle,
+            section = R.string.settings_mawja_engine_header,
             destination = home,
         )
-    val deepFlowScrobble =
+    val deepMawjaScrobble =
         SettingEntry(
             key = "home.deep_flow_scrobble",
-            title = R.string.deep_flow_scrobble_title,
-            summary = R.string.deep_flow_scrobble_subtitle,
-            section = R.string.settings_flow_engine_header,
+            title = R.string.deep_mawja_scrobble_title,
+            summary = R.string.deep_mawja_scrobble_subtitle,
+            section = R.string.settings_mawja_engine_header,
             destination = home,
         )
-    val deepFlowOnSearch =
+    val deepMawjaOnSearch =
         SettingEntry(
             key = "home.deep_flow_on_search",
-            title = R.string.deep_flow_on_search_title,
-            summary = R.string.deep_flow_on_search_subtitle,
-            section = R.string.settings_flow_engine_header,
+            title = R.string.deep_mawja_on_search_title,
+            summary = R.string.deep_mawja_on_search_subtitle,
+            section = R.string.settings_mawja_engine_header,
             destination = home,
         )
     val checkForUpdates =
@@ -75,5 +75,5 @@ internal object HomeIndex {
         )
 
     /** The persona card is found through Your taste's own destination entry, not listed twice. */
-    val all = listOf(deepFlow, deepFlowDuration, deepFlowHistory, deepFlowScrobble, deepFlowOnSearch, checkForUpdates, support)
+    val all = listOf(deepMawja, deepMawjaDuration, deepMawjaHistory, deepMawjaScrobble, deepMawjaOnSearch, checkForUpdates, support)
 }

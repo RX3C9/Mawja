@@ -123,7 +123,7 @@ private fun SearchPill(
         )
         Spacer(GlanceModifier.width(10.dp))
         Text(
-            text = context.getString(if (compact) R.string.nav_search else R.string.search_in_flow),
+            text = context.getString(if (compact) R.string.nav_search else R.string.search_in_mawja),
             style = WidgetText.titleSmall(GlanceTheme.colors.onPrimaryContainer),
             maxLines = 1,
         )

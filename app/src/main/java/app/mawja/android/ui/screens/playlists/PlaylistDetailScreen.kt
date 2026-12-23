@@ -37,6 +37,8 @@ import app.mawja.android.ui.components.library.PlaylistDetailTopBar
 import app.mawja.android.ui.components.library.PlaylistHeader
 import app.mawja.android.ui.components.library.PlaylistHeaderActions
 import app.mawja.android.ui.components.library.PlaylistHeaderPane
+import app.mawja.android.ui.components.motion.SharedHeroKeys
+import app.mawja.android.ui.components.motion.mawjaSharedHero
 import app.mawja.android.ui.components.library.PlaylistSearchBar
 import app.mawja.android.ui.components.library.PlaylistSortChip
 import app.mawja.android.ui.components.library.PlaylistSortOrder
@@ -52,7 +54,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import app.mawja.android.ui.components.shared.MawjaSidePanes
 import app.mawja.android.ui.components.shared.quickactions.sharedQuickActionsViewModel
-import app.mawja.android.ui.components.shared.rememberFlowPaneState
+import app.mawja.android.ui.components.shared.rememberMawjaPaneState
 import app.mawja.android.ui.components.shared.rememberReorderableLazyListState
 import app.mawja.android.ui.components.shared.rememberShareLinksWithoutText
 import app.mawja.android.utils.PLAYLIST_FILE_MIME_TYPE
@@ -114,7 +116,7 @@ fun PlaylistDetailScreen(
             }
         }
     }
-    val panes = rememberFlowPaneState()
+    val panes = rememberMawjaPaneState()
     val twoPane = panes.showsSidePane
 
     val isUserCreated = uiState.isLocalPlaylist && !uiState.isSaved
@@ -180,6 +182,8 @@ fun PlaylistDetailScreen(
             isDownloaded =
                 downloadedCollection?.isComplete == true,
         )
+    // Nile shared hero: the Library shelf artwork grows into this one (FULL budget only, else a no-op).
+    val heroArtwork = Modifier.mawjaSharedHero(SharedHeroKeys.playlistArtwork(viewModel.playlistId))
     val headerActions =
         PlaylistHeaderActions(
             onPlayAll = { if (displayVideos.isNotEmpty()) onPlayPlaylist(displayVideos, 0, false, uiState.playlistName) },
@@ -311,7 +315,7 @@ fun PlaylistDetailScreen(
                         sidePane = {
                             PlaylistHeaderSurface(
                                 headerState.thumbnailUrl,
-                            ) { PlaylistHeaderPane(state = headerState, actions = headerActions) }
+                            ) { PlaylistHeaderPane(state = headerState, actions = headerActions, artworkModifier = heroArtwork) }
                         },
                         mainPane = {
                             if (twoPane || isSearching) {
@@ -320,7 +324,14 @@ fun PlaylistDetailScreen(
                                     list(null)
                                 }
                             } else {
-                                list { PlaylistHeader(state = headerState, actions = headerActions, sortChip = sortChip) }
+                                list {
+                                    PlaylistHeader(
+                                        state = headerState,
+                                        actions = headerActions,
+                                        sortChip = sortChip,
+                                        artworkModifier = heroArtwork,
+                                    )
+                                }
                             }
                         },
                     )

@@ -1,6 +1,6 @@
-# Working with Flow as an AI agent
+# Working with Mawja as an AI agent
 
-Flow (`app.mawja.android`) is an Android music/video app written in Kotlin with Jetpack Compose, Hilt, and Media3/ExoPlayer. It plays YouTube content via a native InnerTube client with a NewPipe-based fallback extraction path, supports local media playback, offline downloads, casting, lyrics, a device-to-device sync feature, and an on-device recommendation engine (FlowNeuroEngine). It follows Material 3 design guidelines closely.
+Mawja (`app.mawja.android`) is an Android music/video app written in Kotlin with Jetpack Compose, Hilt, and Media3/ExoPlayer. It plays YouTube content via a native InnerTube client with a NewPipe-based fallback extraction path, supports local media playback, offline downloads, casting, lyrics, a device-to-device sync feature, and an on-device recommendation engine (MawjaNeuroEngine). It follows Material 3 design guidelines closely.
 
 Product flavors: `github` (default, in-app updater enabled) and `foss` (no updater). Always use flavor-prefixed Gradle tasks — e.g. `assembleGithubDebug`, `compileFossDebugKotlin` — never bare `assembleDebug`/`compileDebugKotlin`.
 
@@ -49,8 +49,28 @@ departure from the glassmorphism and glow bans above, and it is narrow:
 - **Blur only on API 31+, only on static layers.** Use `Modifier.mawjaDepthBlur` (it is a no-op
   below Android 12, where the glass falls back to the near-solid `scrimAlpha`). The rule in the
   performance section still holds: never blur a node that redraws every frame.
-- **Few surfaces.** Currently the floating navigation capsule only. Adding a surface needs the same
-  gating and a line here.
+- **Real backdrop blur is Haze only.** `dev.chrisbanes.haze` (+ `haze-blur`) is the one blur
+  library. `ui/theme/GlassBackdrop.kt` owns it: `MawjaTheme` provides `LocalGlassBackdrop` (a
+  `HazeState`, non-null only when `EffectBudget.allowsBlur`), the page container in
+  `MawjaNavigationChrome` is the only `glassBackdropSource`, and chrome draws it with
+  `Modifier.glassBackdrop(state, shape)` under the `backdropTintAlpha` tint. Never add a second
+  `hazeSource`, and never put a `glassBackdrop` inside the source (it would sample itself).
+- **Few surfaces.** The floating navigation capsule, and the music mini bar while it rests collapsed
+  (it drops back to the solid card the moment it is dragged, settles or expands). Top bars live
+  inside the source, so they do not get a backdrop. Adding a surface needs the same gating and a
+  line here.
+- **Motion depth (FULL only).** `Modifier.mawjaCardTilt` (pure maths in `TiltMath`) leans video
+  thumbnails toward a resting finger; it observes the gesture and never consumes it. The cinematic
+  intro (`ui/startup/CinematicIntro.kt`, rules in the pure `IntroPolicy`) draws the wave-M glyph for
+  at most 900 ms once per process, skipped on a slow cold start, under reduce motion, or when the
+  Appearance > Style switch is off. Below `FULL` neither exists, so the default look is unchanged.
+- **Shared hero (FULL only, kept minimal).** `MawjaApp` wraps its `NavHost` in a modifier-less
+  `SharedTransitionLayout` and provides it as `LocalMawjaSharedTransitionScope`; a destination opts in
+  with `ProvideNavAnimatedScope(this)` (today only `library` and `playlist/{playlistId}`), and a node
+  becomes a hero with `Modifier.mawjaSharedHero(SharedHeroKeys...)`, a no-op below `FULL` or outside
+  both scopes. The one hero is a video playlist's Library shelf artwork (`PlaylistCard`'s
+  `artworkModifier`) growing into `PlaylistHeader` / `PlaylistHeaderPane`, keyed by playlist id. Use
+  each key at most once per screen, and add a destination or a hero only with the same gating.
 
 ## Use the platform — never hand-roll an API a dependency already provides
 
@@ -154,7 +174,7 @@ A legitimate hand-rolled component must therefore:
 
 ## Performance, battery, and thermals — non-negotiable
 
-Flow is a media player that runs for hours at a time. Jank, dropped frames, playback stutter,
+Mawja is a media player that runs for hours at a time. Jank, dropped frames, playback stutter,
 device heat, and battery drain are critical bugs, not cosmetic issues. Every rule below is
 anchored in a real shipped regression that had to be found and fixed on-device — treat them as
 hard constraints, not suggestions.
@@ -254,7 +274,7 @@ hard constraints, not suggestions.
 
 ## Dependency injection and service-locator migration
 
-Flow uses Hilt, but some legacy app-owned classes are still reached through static/companion
+Mawja uses Hilt, but some legacy app-owned classes are still reached through static/companion
 `getInstance()` calls. Treat those calls as migration debt, not as the pattern for new code. The
 goal is explicit, testable dependencies while preserving object identity, lifecycle, startup cost,
 and playback behavior.
@@ -404,8 +424,8 @@ Split by **responsibility**, never by line count. In order of preference:
 
 ### Naming conventions (already in force — match them)
 
-- `shared/` primitives with no domain meaning take the **`Flow`** prefix: `FlowFilterChip`,
-  `FlowSearchField`, `FlowEmptyState`, `FlowLoadingIndicator`.
+- `shared/` primitives with no domain meaning take the **`Mawja`** prefix: `MawjaFilterChip`,
+  `MawjaSearchField`, `MawjaEmptyState`, `MawjaLoadingIndicator`.
 - `shared/` components in the media vocabulary take the **`Media`** prefix: `MediaRow`,
   `MediaThumbnail`, `MediaBadges`, `MediaKindSelector`.
 - Feature components take the **feature** prefix: `LibraryShelf`, `MusicTrackItem`,
@@ -438,8 +458,8 @@ identical before and after, unless the task explicitly asked for a visual change
 The route composable, its state hoisting, its effects and its layout. Not: bespoke cards, bespoke
 rows, bespoke empty/error states, bespoke badges, bespoke formatters, or a second copy of a
 `shared/` component. Before writing any of those, run `graphify query` and read
-`ui/components/shared/` — the app already has `FlowEmptyState`, `FlowErrorState`, `MediaRow`,
-`MediaThumbnail`, `MediaBadges`, `FlowSearchField`, `ShimmerLoading` and `FastScrollbar`.
+`ui/components/shared/` — the app already has `MawjaEmptyState`, `MawjaErrorState`, `MediaRow`,
+`MediaThumbnail`, `MediaBadges`, `MawjaSearchField`, `ShimmerLoading` and `FastScrollbar`.
 
 ### ViewModels
 
@@ -534,7 +554,7 @@ the same files, so foss and nightly startup match github release.
 **Regenerate when:**
 
 1. Before tagging a release, if the profile has not been regenerated since the last one.
-2. After changing the cold-start path — `MainActivity.onCreate`, `FlowApp`, app-level DI graph,
+2. After changing the cold-start path — `MainActivity.onCreate`, `MawjaApp`, app-level DI graph,
    theme resolution, or player/cache initialization.
 3. After changing a journey the generator exercises (app launch, Home feed scroll), or after
    editing `BaselineProfileGenerator` itself.

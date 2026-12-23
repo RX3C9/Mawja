@@ -190,12 +190,7 @@ object LinkRules {
         url: String,
         contentDisposition: String?,
     ): String {
-        val fromHeader =
-            contentDisposition?.let { cd ->
-                Regex("""filename\*=UTF-8''([^;]+)""", RegexOption.IGNORE_CASE).find(cd)?.groupValues?.get(1)?.let {
-                    runCatching { java.net.URLDecoder.decode(it, "UTF-8") }.getOrNull()
-                } ?: Regex("""filename="?([^";]+)"?""", RegexOption.IGNORE_CASE).find(cd)?.groupValues?.get(1)
-            }
+        val fromHeader = ContentDisposition.fileName(contentDisposition)
         val fromPath =
             url
                 .substringBefore('?')

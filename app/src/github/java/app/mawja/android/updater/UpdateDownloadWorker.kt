@@ -61,7 +61,7 @@ class UpdateDownloadWorker(
                 ) {
                     return@withContext fail(UpdateFailure.CHECKSUM, part)
                 }
-                if (!isFlowPackage(part)) return@withContext fail(UpdateFailure.PACKAGE, part)
+                if (!isMawjaPackage(part)) return@withContext fail(UpdateFailure.PACKAGE, part)
                 if (!part.renameTo(UpdateFiles.apkFile(applicationContext, version))) return@withContext fail(UpdateFailure.STORAGE, part)
                 notifyReady()
                 Result.success()
@@ -113,7 +113,7 @@ class UpdateDownloadWorker(
         return digest.digest().joinToString("") { "%02x".format(it) }
     }
 
-    private fun isFlowPackage(apk: File): Boolean =
+    private fun isMawjaPackage(apk: File): Boolean =
         applicationContext.packageManager.getPackageArchiveInfo(apk.path, 0)?.packageName == applicationContext.packageName
 
     private fun fail(
@@ -189,12 +189,12 @@ internal object UpdateFiles {
     fun apkFile(
         context: Context,
         version: String,
-    ) = File(directory(context), "flow-$version.apk")
+    ) = File(directory(context), "mawja-$version.apk")
 
     fun partFile(
         context: Context,
         version: String,
-    ) = File(directory(context), "flow-$version.apk.part")
+    ) = File(directory(context), "mawja-$version.apk.part")
 
     /** Deletes every downloaded update except [keepVersion]'s. */
     fun clean(

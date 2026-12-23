@@ -28,7 +28,7 @@ import app.mawja.android.ui.components.settings.SettingsPage
 import app.mawja.android.ui.components.settings.SettingsTarget
 import app.mawja.android.ui.components.shared.MawjaAlertDialog
 import app.mawja.android.ui.components.shared.MawjaLoadingIndicator
-import app.mawja.android.ui.components.shared.deepFlowStatus
+import app.mawja.android.ui.components.shared.deepMawjaStatus
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
@@ -46,7 +46,7 @@ internal fun TasteScreen(
     viewModel: TasteViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val deepFlow by viewModel.deepFlow.collectAsStateWithLifecycle()
+    val deepMawja by viewModel.deepMawja.collectAsStateWithLifecycle()
     val operation by viewModel.operation.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -91,7 +91,7 @@ internal fun TasteScreen(
             ?.takeIf { it.isNotEmpty() }
             ?.let { stringResource(R.string.taste_starter_searches_detail, it.joinToString(", ")) }
     val pausedLabel = stringResource(R.string.taste_learning_paused)
-    val pausedStatus = deepFlowStatus(deepFlow)
+    val pausedStatus = deepMawjaStatus(deepMawja)
 
     val actions =
         remember(viewModel) {
@@ -105,10 +105,10 @@ internal fun TasteScreen(
                 onOpenFavouriteArtists = { onNavigate(SettingsTarget(SettingsDestination.FAVOURITE_ARTISTS)) },
                 onOpenDiscoverChannels = { onNavigate(SettingsTarget(SettingsDestination.DISCOVER_CHANNELS)) },
                 onOpenRecap = onOpenRecap,
-                onExportVideo = { exportVideo.launch("flow_video_profile_${LocalDate.now()}.json") },
+                onExportVideo = { exportVideo.launch("mawja_video_profile_${LocalDate.now()}.json") },
                 onImportVideo = { importVideo.launch(arrayOf(JSON)) },
                 onResetVideo = { confirmReset = ResetKind.VIDEO },
-                onExportMusic = { exportMusic.launch("flow_music_profile_${LocalDate.now()}.json") },
+                onExportMusic = { exportMusic.launch("mawja_music_profile_${LocalDate.now()}.json") },
                 onImportMusic = { importMusic.launch(arrayOf(JSON)) },
                 onResetMusic = { confirmReset = ResetKind.MUSIC },
             )

@@ -461,7 +461,7 @@ class ShortsViewModel
                 runCatching {
                     MawjaNeuroEngine.onVideoInteraction(video.copy(isShort = true), signal.interaction, percentWatched = signal.percent)
                     MawjaNeuroEngine.recordSeenShorts(listOf(video.id))
-                }.onFailure { e -> Log.w(TAG, "Failed to record abandoned short in FlowNeuro", e) }
+                }.onFailure { e -> Log.w(TAG, "Failed to record abandoned short in MawjaNeuro", e) }
             }
         }
 
@@ -479,7 +479,7 @@ class ShortsViewModel
                 runCatching {
                     MawjaNeuroEngine.onVideoInteraction(video.copy(isShort = true), signal.interaction, percentWatched = signal.percent)
                     MawjaNeuroEngine.recordSeenShorts(listOf(video.id))
-                }.onFailure { e -> Log.w(TAG, "Failed to record watched short in FlowNeuro", e) }
+                }.onFailure { e -> Log.w(TAG, "Failed to record watched short in MawjaNeuro", e) }
             }
         }
 

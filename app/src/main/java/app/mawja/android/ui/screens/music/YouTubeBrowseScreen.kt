@@ -29,7 +29,7 @@ import app.mawja.android.innertube.models.ArtistItem
 import app.mawja.android.innertube.models.PlaylistItem
 import app.mawja.android.innertube.models.SongItem
 import app.mawja.android.ui.components.currentGridThumbnailHeight
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.layout.topbar.MawjaTopBar
 import app.mawja.android.ui.components.music.item.MusicCollectionCard
 import app.mawja.android.ui.components.music.item.MusicItemDensity
@@ -41,8 +41,8 @@ import app.mawja.android.ui.components.shared.MawjaErrorState
 import app.mawja.android.ui.components.shared.ShimmerGridItem
 import app.mawja.android.ui.components.shared.ShimmerHost
 import app.mawja.android.ui.components.shared.ShimmerSectionTitle
-import app.mawja.android.ui.components.shared.flowArtistShape
-import app.mawja.android.ui.components.shared.flowLaneItemWidth
+import app.mawja.android.ui.components.shared.mawjaArtistShape
+import app.mawja.android.ui.components.shared.mawjaLaneItemWidth
 
 private val BrowseRowMaxWidth = 360.dp
 private val BrowseRowPeek = 48.dp
@@ -81,7 +81,7 @@ fun YouTubeBrowseScreen(
                 uiState.isLoading -> {
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(bottom = flowBottomContentPadding()),
+                        contentPadding = PaddingValues(bottom = mawjaBottomContentPadding()),
                     ) {
                         item {
                             ShimmerHost {
@@ -118,7 +118,7 @@ fun YouTubeBrowseScreen(
                 else -> {
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(bottom = flowBottomContentPadding()),
+                        contentPadding = PaddingValues(bottom = mawjaBottomContentPadding()),
                     ) {
                         uiState.sections.forEachIndexed { index, section ->
                             if (section.items.isEmpty()) return@forEachIndexed
@@ -126,7 +126,7 @@ fun YouTubeBrowseScreen(
 
                             if (section.items.all { it is SongItem }) {
                                 item(key = "songs_$sectionKey") {
-                                    val rowWidth = flowLaneItemWidth(maxWidth = BrowseRowMaxWidth, peek = BrowseRowPeek)
+                                    val rowWidth = mawjaLaneItemWidth(maxWidth = BrowseRowMaxWidth, peek = BrowseRowPeek)
                                     MusicTrackShelf(
                                         title = section.title,
                                         items = section.items.filterIsInstance<SongItem>(),
@@ -145,7 +145,7 @@ fun YouTubeBrowseScreen(
                                 }
                             } else {
                                 item(key = "items_$sectionKey") {
-                                    val artistShape = flowArtistShape()
+                                    val artistShape = mawjaArtistShape()
                                     val thumbnailHeight = currentGridThumbnailHeight()
                                     MusicShelf(
                                         title = section.title,

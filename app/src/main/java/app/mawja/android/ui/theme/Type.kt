@@ -143,7 +143,7 @@ private fun TextStyle.emphasized(weight: FontWeight = FontWeight.Bold): TextStyl
 
 /** The app's type scale, every role (and its emphasized form) set in [family]. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
-fun flowTypography(family: FontFamily): Typography {
+fun mawjaTypography(family: FontFamily): Typography {
     val base = baseTypography(family)
     return base.copy(
         displayLargeEmphasized = base.displayLarge.emphasized(FontWeight.ExtraBold),
@@ -165,4 +165,4 @@ fun flowTypography(family: FontFamily): Typography {
 }
 
 /** The type scale in the system font, for surfaces that cannot take the user's font (widgets). */
-val Typography: Typography = flowTypography(MawjaSansFontFamily)
+val Typography: Typography = mawjaTypography(MawjaSansFontFamily)

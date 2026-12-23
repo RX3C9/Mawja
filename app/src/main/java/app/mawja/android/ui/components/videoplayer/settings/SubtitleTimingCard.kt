@@ -22,7 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.mawja.android.R
 import app.mawja.android.ui.components.shared.MawjaRowGroup
-import app.mawja.android.ui.components.shared.flowRowGroupShape
+import app.mawja.android.ui.components.shared.mawjaRowGroupShape
 import java.text.DecimalFormat
 import kotlin.math.abs
 
@@ -40,7 +40,7 @@ internal fun SubtitleTimingCard(
     val haptics = LocalHapticFeedback.current
     MawjaRowGroup(modifier = modifier) {
         Surface(
-            shape = flowRowGroupShape(0, 1),
+            shape = mawjaRowGroupShape(0, 1),
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
             modifier = Modifier.fillMaxWidth(),
         ) {

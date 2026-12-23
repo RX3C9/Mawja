@@ -18,9 +18,9 @@ import app.mawja.android.data.local.SearchHistoryItem
 import app.mawja.android.data.local.SearchHistoryRepository
 import app.mawja.android.data.local.SearchHistoryScope
 import app.mawja.android.innertube.pages.search.SearchSuggestion
-import app.mawja.android.player.DeepFlowManager
+import app.mawja.android.player.DeepMawjaManager
 import app.mawja.android.ui.components.search.matchingTyped
-import app.mawja.android.ui.components.shared.DeepFlowState
+import app.mawja.android.ui.components.shared.DeepMawjaState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.combine
@@ -47,8 +47,8 @@ class SearchScreenState(
     private val gridModeState: State<Boolean>,
     private val shortsEnabledState: State<Boolean>,
     private val feedColumnsState: State<HomeFeedColumns>,
-    private val deepFlowState: State<DeepFlowState>,
-    private val setDeepFlow: suspend (Boolean) -> Unit,
+    private val deepMawjaState: State<DeepMawjaState>,
+    private val setDeepMawja: suspend (Boolean) -> Unit,
     private val fetchSuggestions: suspend (String) -> List<SearchSuggestion>,
     private val onHistoryCleared: () -> Unit = {},
 ) {
@@ -62,7 +62,7 @@ class SearchScreenState(
     val isGridMode: Boolean get() = gridModeState.value
     val shortsContentEnabled: Boolean get() = shortsEnabledState.value
     val feedColumns: HomeFeedColumns get() = feedColumnsState.value
-    val deepFlow: DeepFlowState get() = deepFlowState.value
+    val deepMawja: DeepMawjaState get() = deepMawjaState.value
 
     val query: String
         get() = textFieldState.text.toString()
@@ -100,8 +100,8 @@ class SearchScreenState(
     }
 
     /** The same switch as Home's long-press: the snackbar, the timer and the video pause come with it. */
-    fun setDeepFlowEnabled(enabled: Boolean) {
-        scope.launch { setDeepFlow(enabled) }
+    fun setDeepMawjaEnabled(enabled: Boolean) {
+        scope.launch { setDeepMawja(enabled) }
     }
 
     fun toggleGridMode() {
@@ -135,17 +135,17 @@ fun rememberSearchState(viewModel: SearchViewModel): SearchScreenState {
     val gridMode = preferences.searchIsGridMode.collectAsStateWithLifecycle(false)
     val shortsEnabled = preferences.shortsContentEnabled.collectAsStateWithLifecycle(true)
     val feedColumns = preferences.homeFeedColumns.collectAsStateWithLifecycle(HomeFeedColumns.AUTO)
-    val deepFlow =
+    val deepMawja =
         remember(preferences) {
             combine(
-                preferences.deepFlowOnSearch,
-                preferences.deepFlowActive,
-                preferences.deepFlowActivatedAt,
-                preferences.deepFlowExpireHours,
+                preferences.deepMawjaOnSearch,
+                preferences.deepMawjaActive,
+                preferences.deepMawjaActivatedAt,
+                preferences.deepMawjaExpireHours,
             ) { onSearch, active, activatedAt, expireHours ->
-                DeepFlowState(active = active, activatedAt = activatedAt, expireHours = expireHours, showOnSearch = onSearch)
+                DeepMawjaState(active = active, activatedAt = activatedAt, expireHours = expireHours, showOnSearch = onSearch)
             }
-        }.collectAsStateWithLifecycle(DeepFlowState())
+        }.collectAsStateWithLifecycle(DeepMawjaState())
 
     // Coming back from a result recreates this composable while the ViewModel keeps the query, so the
     // field and the typing mode are seeded from it rather than starting empty.
@@ -167,8 +167,8 @@ fun rememberSearchState(viewModel: SearchViewModel): SearchScreenState {
                 gridModeState = gridMode,
                 shortsEnabledState = shortsEnabled,
                 feedColumnsState = feedColumns,
-                deepFlowState = deepFlow,
-                setDeepFlow = { DeepFlowManager.setEnabled(context, it) },
+                deepMawjaState = deepMawja,
+                setDeepMawja = { DeepMawjaManager.setEnabled(context, it) },
                 fetchSuggestions = viewModel::getSearchSuggestions,
                 onHistoryCleared = viewModel::onSearchHistoryCleared,
             )

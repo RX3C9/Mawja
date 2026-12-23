@@ -31,7 +31,7 @@ import app.mawja.android.ui.components.music.item.MusicItemDensity
 import app.mawja.android.ui.components.music.item.MusicTrackItem
 import app.mawja.android.ui.components.shared.MawjaSearchField
 import app.mawja.android.ui.components.shared.MawjaSegmentedGap
-import app.mawja.android.ui.components.shared.flowSegmentShape
+import app.mawja.android.ui.components.shared.mawjaSegmentShape
 import app.mawja.android.ui.theme.Dimensions
 
 private val ResultsMinHeight = 240.dp
@@ -90,7 +90,7 @@ internal fun MusicAddSongsSheet(
                                 onClick = { onPreview(track) },
                                 modifier = Modifier.padding(horizontal = Dimensions.ContentPaddingHorizontal),
                                 density = MusicItemDensity.Compact,
-                                shape = flowSegmentShape(index = index, count = search.results.size),
+                                shape = mawjaSegmentShape(index = index, count = search.results.size),
                                 containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                                 showMenu = false,
                                 trailingContent = {

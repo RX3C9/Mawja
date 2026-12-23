@@ -35,7 +35,7 @@ import app.mawja.android.data.local.entity.DownloadWithItems
 import app.mawja.android.data.music.DownloadedTrack
 import app.mawja.android.data.video.DownloadProgressUpdate
 import app.mawja.android.data.video.DownloadedVideo
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.shared.MawjaEmptyState
 import app.mawja.android.ui.components.shared.MawjaPullToRefreshBox
 import app.mawja.android.ui.components.shared.MediaKind
@@ -54,7 +54,7 @@ private fun listPadding(side: Dp) =
         start = side,
         end = side,
         top = 4.dp,
-        bottom = flowBottomContentPadding(),
+        bottom = mawjaBottomContentPadding(),
     )
 
 /** Which items are selected and how a tap changes that; tapping plays when [active] is false. */

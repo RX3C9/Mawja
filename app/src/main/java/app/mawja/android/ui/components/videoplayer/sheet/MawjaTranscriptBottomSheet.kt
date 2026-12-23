@@ -75,7 +75,7 @@ import app.mawja.android.ui.components.shared.MawjaSearchField
 import app.mawja.android.ui.components.shared.MawjaSheetHeader
 import app.mawja.android.ui.components.shared.MediaArtworkTint
 import app.mawja.android.ui.components.shared.defaultSheetExpandedHeight
-import app.mawja.android.ui.components.shared.rememberFlowBottomSheetState
+import app.mawja.android.ui.components.shared.rememberMawjaBottomSheetState
 import app.mawja.android.ui.components.shared.rememberMediaArtworkTint
 import app.mawja.android.utils.formatDurationMillis
 
@@ -129,7 +129,7 @@ fun MawjaTranscriptBottomSheet(
     onSheetProgressChange: (Float) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
-    val sheetState = rememberFlowBottomSheetState()
+    val sheetState = rememberMawjaBottomSheetState()
     val listState = rememberLazyListState()
     val tint = rememberMediaArtworkTint(artworkUrl)
     var query by remember { mutableStateOf("") }

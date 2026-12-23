@@ -39,7 +39,7 @@ import app.mawja.android.notification.BackgroundWorkPolicy
 import app.mawja.android.ui.components.shared.MawjaNavRow
 import app.mawja.android.ui.components.shared.MawjaSegmentedGap
 import app.mawja.android.ui.components.shared.MawjaSwitchRow
-import app.mawja.android.ui.components.shared.flowRowGroupShape
+import app.mawja.android.ui.components.shared.mawjaRowGroupShape
 
 private val FootnotePadding = 16.dp
 
@@ -85,7 +85,7 @@ internal fun AlertsStep(
                             },
                         leadingIcon = Icons.Outlined.Notifications,
                         showChevron = !notificationsAllowed,
-                        shape = flowRowGroupShape(0, rowCount),
+                        shape = mawjaRowGroupShape(0, rowCount),
                         onClick = {
                             when {
                                 notificationsAllowed -> Unit
@@ -101,14 +101,14 @@ internal fun AlertsStep(
                     leadingIcon = Icons.Outlined.NewReleases,
                     checked = newVideoAlerts,
                     onCheckedChange = onNewVideoAlertsChange,
-                    shape = flowRowGroupShape(offset, rowCount),
+                    shape = mawjaRowGroupShape(offset, rowCount),
                 )
                 MawjaNavRow(
                     title = stringResource(R.string.onboarding_alerts_background),
                     supportingText = if (backgroundAllowed) allowedText else stringResource(R.string.onboarding_alerts_background_summary),
                     leadingIcon = Icons.Outlined.BatterySaver,
                     showChevron = !backgroundAllowed,
-                    shape = flowRowGroupShape(offset + 1, rowCount),
+                    shape = mawjaRowGroupShape(offset + 1, rowCount),
                     onClick = { if (!backgroundAllowed) BackgroundWorkPolicy.requestUnrestrictedBackgroundWork(context) },
                 )
             }

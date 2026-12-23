@@ -45,7 +45,7 @@ import app.mawja.android.data.local.PlayerPreferences
 import app.mawja.android.player.SleepTimerManager
 import app.mawja.android.ui.components.shared.MawjaBottomSheet
 import app.mawja.android.ui.components.shared.MawjaSheetHeader
-import app.mawja.android.ui.components.shared.rememberFlowBottomSheetState
+import app.mawja.android.ui.components.shared.rememberMawjaBottomSheetState
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -246,7 +246,7 @@ private fun MawjaSleepTimerBottomSheet(
     body: @Composable (Modifier) -> Unit,
     actions: @Composable (Modifier) -> Unit,
 ) {
-    val sheetState = rememberFlowBottomSheetState()
+    val sheetState = rememberMawjaBottomSheetState()
     MawjaBottomSheet(
         onDismiss = onDismiss,
         modifier = modifier,

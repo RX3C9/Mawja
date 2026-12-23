@@ -65,6 +65,19 @@ class EffectBudgetTest {
     }
 
     @Test
+    fun `a real backdrop lightens the tint only where blur is allowed`() {
+        val depth = MawjaDepth.Default
+        assertThat(depth.backdropContainerAlpha(EffectLevel.FULL, 34, present = true)).isEqualTo(depth.backdropTintAlpha)
+        // No backdrop, an old Android or a smaller budget: exactly the plain glass rule.
+        assertThat(depth.backdropContainerAlpha(EffectLevel.FULL, 34, present = false)).isEqualTo(depth.glassAlpha)
+        assertThat(depth.backdropContainerAlpha(EffectLevel.FULL, 30, present = true)).isEqualTo(depth.scrimAlpha)
+        assertThat(depth.backdropContainerAlpha(EffectLevel.REDUCED, 34, present = true)).isEqualTo(1f)
+        assertThat(depth.backdropContainerAlpha(EffectLevel.OFF, 34, present = true)).isEqualTo(1f)
+        assertThat(depth.backdropTintAlpha).isLessThan(depth.glassAlpha)
+        assertThat(depth.glassColor(Color.White, EffectLevel.OFF, 34, backdrop = true)).isEqualTo(Color.White)
+    }
+
+    @Test
     fun `elevation tokens are ordered and step down with the budget`() {
         val depth = MawjaDepth.Default
         assertThat(depth.level1.value).isLessThan(depth.level2.value)

@@ -13,10 +13,10 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.mawja.android.R
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.shared.MawjaNavRow
 import app.mawja.android.ui.components.shared.MawjaSegmentedGap
-import app.mawja.android.ui.components.shared.flowRowGroupShape
+import app.mawja.android.ui.components.shared.mawjaRowGroupShape
 
 /** A folder on the settings row kit: its name, how many files and how much space, selected when open. */
 @Composable
@@ -42,7 +42,7 @@ internal fun LocalFolderRow(
         leadingIcon = Icons.Outlined.Folder,
         onClick = onClick,
         selected = selected,
-        shape = flowRowGroupShape(index, count),
+        shape = mawjaRowGroupShape(index, count),
     )
 }
 
@@ -54,7 +54,7 @@ internal fun LocalFolderList(
     onOpenFolder: (String) -> Unit,
 ) {
     LazyColumn(
-        contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 8.dp, bottom = flowBottomContentPadding()),
+        contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 8.dp, bottom = mawjaBottomContentPadding()),
         verticalArrangement = Arrangement.spacedBy(MawjaSegmentedGap),
     ) {
         itemsIndexed(state.folders, key = { _, folder -> folder.id }) { index, folder ->

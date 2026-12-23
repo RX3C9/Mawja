@@ -33,7 +33,7 @@ import app.mawja.android.ui.components.shared.MediaPlaybackSpeedPicker
 import app.mawja.android.ui.components.shared.MediaQualitySelectorContent
 import app.mawja.android.ui.components.shared.MediaQualitySelectorOption
 import app.mawja.android.ui.components.shared.audioTrackFallbackLabel
-import app.mawja.android.ui.components.shared.flowRowGroupShape
+import app.mawja.android.ui.components.shared.mawjaRowGroupShape
 
 @Composable
 internal fun PlayerSettingsQualityPage(
@@ -117,7 +117,7 @@ internal fun PlayerSettingsAudioPage(
                 label = audioTrackDisplayLabel(track, index),
                 supportingText = track.language.takeIf { it.isNotBlank() },
                 selected = index == currentAudioTrack,
-                shape = flowRowGroupShape(index, availableAudioTracks.size),
+                shape = mawjaRowGroupShape(index, availableAudioTracks.size),
                 onClick = { onTrackSelected(index) },
             )
         }
@@ -141,7 +141,7 @@ internal fun PlayerSettingsSubtitlesPage(
         MawjaSelectionRow(
             title = stringResource(R.string.off),
             selected = !subtitlesEnabled,
-            shape = flowRowGroupShape(0, rowCount),
+            shape = mawjaRowGroupShape(0, rowCount),
             onClick = onDisableSubtitles,
         )
         availableSubtitles.forEachIndexed { index, subtitle ->
@@ -163,7 +163,7 @@ internal fun PlayerSettingsSubtitlesPage(
                         }
                     },
                 selected = subtitle.url == selectedSubtitleUrl && subtitlesEnabled,
-                shape = flowRowGroupShape(index + 1, rowCount),
+                shape = mawjaRowGroupShape(index + 1, rowCount),
                 onClick = { onSubtitleSelected(index) },
             )
         }
@@ -187,14 +187,14 @@ internal fun PlayerSettingsSubtitlesPage(
             MawjaNavRow(
                 title = stringResource(R.string.subtitle_add_file),
                 leadingIcon = Icons.Filled.FileOpen,
-                shape = flowRowGroupShape(0, navRows),
+                shape = mawjaRowGroupShape(0, navRows),
                 onClick = onAddSubtitleFile,
             )
         }
         MawjaNavRow(
             title = stringResource(R.string.subtitle_style),
             leadingIcon = Icons.Filled.Tune,
-            shape = flowRowGroupShape(navRows - 1, navRows),
+            shape = mawjaRowGroupShape(navRows - 1, navRows),
             onClick = onShowStyleCustomizer,
         )
     }
@@ -235,7 +235,7 @@ private fun SecondSubtitleRows(primaryLanguage: String?) {
                         null
                     },
                 selected = if (code == DualSubtitles.OFF) saved == DualSubtitles.OFF else DualSubtitles.sameLanguage(code, saved),
-                shape = flowRowGroupShape(index, choices.size),
+                shape = mawjaRowGroupShape(index, choices.size),
                 onClick = { scope.launch { preferences.setSecondarySubtitleLanguage(code) } },
             )
         }

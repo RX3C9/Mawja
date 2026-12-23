@@ -315,7 +315,7 @@ class LocalDataManager
             }
 
         suspend fun addToWatchHistory(video: Video) {
-            if (PlayerPreferences(context).isDeepFlowCurrentlyActive()) return
+            if (PlayerPreferences(context).isDeepMawjaCurrentlyActive()) return
 
             context.dataStore.edit { prefs ->
                 val current: List<Video> =

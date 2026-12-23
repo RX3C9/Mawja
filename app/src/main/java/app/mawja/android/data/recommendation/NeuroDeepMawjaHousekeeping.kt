@@ -6,15 +6,15 @@ package app.mawja.android.data.recommendation
  * saves write the state from before Deep Flow and that state comes back once Deep Flow ends.
  * Call everything under the engine's brain lock.
  */
-internal class NeuroDeepFlowHousekeeping {
+internal class NeuroDeepMawjaHousekeeping {
     private var held: Fields? = null
 
     /** Call before a bookkeeping write; returns the brain the write should start from. */
     fun beforeWrite(
         brain: UserBrain,
-        deepFlowActive: Boolean,
+        deepMawjaActive: Boolean,
     ): UserBrain {
-        if (deepFlowActive) {
+        if (deepMawjaActive) {
             if (held == null) held = Fields.of(brain)
             return brain
         }

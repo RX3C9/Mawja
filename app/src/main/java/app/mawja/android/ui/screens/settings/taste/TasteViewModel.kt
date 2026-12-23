@@ -20,7 +20,7 @@ import app.mawja.android.data.recommendation.UserBrain
 import app.mawja.android.data.recommendation.music.MusicBrainEngine
 import app.mawja.android.data.recommendation.snapshot.HomeSnapshotStore
 import app.mawja.android.data.stats.VideoStatsRecorder
-import app.mawja.android.ui.components.shared.DeepFlowState
+import app.mawja.android.ui.components.shared.DeepMawjaState
 import app.mawja.android.ui.screens.settings.SettingsViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -147,14 +147,14 @@ class TasteViewModel
         val state: StateFlow<TasteState> = _state.asStateFlow()
 
         /** Whether Deep Flow has learning paused, shown as a status; it is switched in Settings only. */
-        val deepFlow: StateFlow<DeepFlowState> =
+        val deepMawja: StateFlow<DeepMawjaState> =
             combine(
-                preferences.deepFlowActive,
-                preferences.deepFlowActivatedAt,
-                preferences.deepFlowExpireHours,
+                preferences.deepMawjaActive,
+                preferences.deepMawjaActivatedAt,
+                preferences.deepMawjaExpireHours,
             ) { active, activatedAt, expireHours ->
-                DeepFlowState(active = active, activatedAt = activatedAt, expireHours = expireHours)
-            }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), DeepFlowState())
+                DeepMawjaState(active = active, activatedAt = activatedAt, expireHours = expireHours)
+            }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), DeepMawjaState())
         val operation = backup.operation
 
         init {

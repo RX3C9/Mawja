@@ -188,15 +188,15 @@ internal enum class RecapEntry {
     ;
 
     fun allows(
-        deepFlowActive: Boolean,
+        deepMawjaActive: Boolean,
         watchHistoryPaused: Boolean,
     ): Boolean =
         when (this) {
-            VIEW -> !deepFlowActive && !watchHistoryPaused
-            ACTIVITY -> !deepFlowActive
+            VIEW -> !deepMawjaActive && !watchHistoryPaused
+            ACTIVITY -> !deepMawjaActive
             FORGET -> true
         }
 
     suspend fun allowed(gate: PrivacyGate): Boolean =
-        this == FORGET || allows(gate.isDeepFlowActive(), this == VIEW && gate.isWatchHistoryPaused())
+        this == FORGET || allows(gate.isDeepMawjaActive(), this == VIEW && gate.isWatchHistoryPaused())
 }

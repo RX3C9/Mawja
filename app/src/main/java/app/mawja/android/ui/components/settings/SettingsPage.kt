@@ -26,9 +26,9 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import app.mawja.android.ui.components.layout.LocalFlowBottomInsets
+import app.mawja.android.ui.components.layout.LocalMawjaBottomInsets
 import app.mawja.android.ui.components.layout.floatAboveBottomChrome
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.layout.topbar.MawjaGlobalActionsMode
 import app.mawja.android.ui.components.layout.topbar.MawjaTopBar
 import app.mawja.android.ui.components.shared.MawjaMaxContentWidth
@@ -89,7 +89,7 @@ fun SettingsPage(
             )
         },
         snackbarHost = {
-            snackbarHostState?.let { SnackbarHost(it, Modifier.floatAboveBottomChrome(LocalFlowBottomInsets.current)) }
+            snackbarHostState?.let { SnackbarHost(it, Modifier.floatAboveBottomChrome(LocalMawjaBottomInsets.current)) }
         },
     ) { padding ->
         Column(
@@ -108,7 +108,7 @@ fun SettingsPage(
                     modifier = Modifier.fillMaxSize(),
                     verticalArrangement = Arrangement.spacedBy(SettingsRowGap),
                     contentPadding =
-                        PaddingValues(bottom = flowBottomContentPadding(SettingsBottomSpacing)),
+                        PaddingValues(bottom = mawjaBottomContentPadding(SettingsBottomSpacing)),
                 ) {
                     keys.reset()
                     SettingsListScope(this, keys, onTv = onTv).content()

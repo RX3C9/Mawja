@@ -26,7 +26,7 @@ import app.mawja.android.ui.components.music.common.ProvideMusicPlaybackState
 import app.mawja.android.ui.components.music.sheet.LocalMusicMenus
 import app.mawja.android.ui.components.music.sheet.MusicMenuSheets
 import app.mawja.android.ui.components.music.sheet.rememberMusicMenus
-import app.mawja.android.ui.components.shared.LocalFlowSheetPresenter
+import app.mawja.android.ui.components.shared.LocalMawjaSheetPresenter
 import app.mawja.android.ui.screens.home.HomeViewModel
 import app.mawja.android.ui.screens.music.MusicPlayerViewModel
 import app.mawja.android.ui.screens.music.MusicViewModel
@@ -133,7 +133,7 @@ fun MawjaTvApp(
     MawjaTvTheme {
         CompositionLocalProvider(
             LocalMediaNavigator provides mediaNavigator,
-            LocalFlowSheetPresenter provides TvSheetPresenter,
+            LocalMawjaSheetPresenter provides TvSheetPresenter,
             LocalMusicMenus provides musicMenus,
         ) {
             ProvideMusicPlaybackState(surfacesVisible = !musicExpanded && activeVideo == null) {

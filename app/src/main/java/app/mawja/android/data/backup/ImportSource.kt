@@ -14,11 +14,11 @@ enum class ImportSource(
     @DrawableRes val iconRes: Int?,
     val kinds: List<ImportKind>,
 ) {
-    FLOW(
-        R.string.settings_backup_restore_flow,
-        R.string.onboarding_import_source_flow,
-        R.drawable.ic_flow_logo,
-        listOf(ImportKind.FLOW_BACKUP, ImportKind.MASTER, ImportKind.ENGINE, ImportKind.MUSIC_BRAIN),
+    MAWJA(
+        R.string.settings_backup_restore_mawja,
+        R.string.onboarding_import_source_mawja,
+        R.drawable.ic_mawja_logo,
+        listOf(ImportKind.MAWJA_BACKUP, ImportKind.MASTER, ImportKind.ENGINE, ImportKind.MUSIC_BRAIN),
     ),
     YOUTUBE(
         R.string.settings_backup_source_youtube,

@@ -22,7 +22,7 @@ import app.mawja.android.R
 import app.mawja.android.data.model.PlaylistInfo
 import app.mawja.android.ui.components.PlaylistCard
 import app.mawja.android.ui.components.PlaylistCardLayout
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.library.MusicPlaylistLibraryCard
 import app.mawja.android.ui.components.library.libraryGridLayoutFor
 import app.mawja.android.ui.components.shared.MawjaEmptyState
@@ -74,7 +74,7 @@ internal fun PlaylistsGrid(
                     start = sidePadding,
                     top = GridTopPadding,
                     end = sidePadding,
-                    bottom = flowBottomContentPadding(),
+                    bottom = mawjaBottomContentPadding(),
                 ),
             verticalArrangement = Arrangement.spacedBy(if (compact) 0.dp else GridSpacing),
             horizontalArrangement = Arrangement.spacedBy(if (videoCards) videoGrid.spacing else GridSpacing),

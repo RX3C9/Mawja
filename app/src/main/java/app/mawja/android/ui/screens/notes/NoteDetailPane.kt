@@ -55,7 +55,7 @@ import app.mawja.android.data.notes.NoteKind
 import app.mawja.android.data.notes.NoteMoments
 import app.mawja.android.data.ratings.RatingKind
 import app.mawja.android.data.ratings.RatingSubject
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.shared.ChannelAvatarImage
 import app.mawja.android.ui.components.shared.DurationBadge
 import app.mawja.android.ui.components.shared.MawjaActionButtonPair
@@ -64,7 +64,7 @@ import app.mawja.android.ui.components.shared.MawjaPairAction
 import app.mawja.android.ui.components.shared.MawjaRowGroup
 import app.mawja.android.ui.components.shared.MawjaSectionHeader
 import app.mawja.android.ui.components.shared.VideoThumbnailImage
-import app.mawja.android.ui.components.shared.flowRowGroupShape
+import app.mawja.android.ui.components.shared.mawjaRowGroupShape
 import app.mawja.android.ui.components.shared.rememberNoteText
 import app.mawja.android.ui.components.shared.rating.RatingBar
 import app.mawja.android.ui.components.shared.rating.sharedRatingsViewModel
@@ -98,7 +98,7 @@ internal fun NoteDetailPane(
         val padded =
             Modifier
                 .verticalScroll(scroll)
-                .padding(start = 4.dp, end = 4.dp, top = 8.dp, bottom = flowBottomContentPadding())
+                .padding(start = 4.dp, end = 4.dp, top = 8.dp, bottom = mawjaBottomContentPadding())
         if (twoColumns) {
             Row(modifier = padded, horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                 Column(modifier = Modifier.weight(1f)) {
@@ -308,7 +308,7 @@ private fun ColumnScope.NoteBody(
                 MawjaNavRow(
                     title = moment.label.ifBlank { time },
                     onClick = { onPlay(moment.positionMs) },
-                    shape = flowRowGroupShape(index, moments.size),
+                    shape = mawjaRowGroupShape(index, moments.size),
                     leadingContent = { MomentTime(time) },
                     trailingContent = {
                         Icon(

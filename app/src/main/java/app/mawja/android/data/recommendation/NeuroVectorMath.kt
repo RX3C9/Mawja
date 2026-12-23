@@ -1,16 +1,10 @@
-/*
- * Copyright (C) 2025-2026 Flow | A-EDev
- *
- * This file is part of Flow (https://github.com/Flow-Tube/Flow).
- *
- * Flow is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, version 3 of the License.
- *
- * This recommendation algorithm (MawjaNeuroEngine) is the intellectual property
- * of the Flow project. Any use of this code in other projects must
- * explicitly credit "Flow Android Client" and link back to the original repository.
- */
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2025-2026 A-EDev
+// Copyright (C) Mawja contributors. See NOTICE.md for original authors.
+//
+// This recommendation algorithm (MawjaNeuroEngine) is the intellectual property
+// of the Flow project. Any use of this code in other projects must
+// explicitly credit "Flow Android Client" and link back to the original repository.
 
 package app.mawja.android.data.recommendation
 

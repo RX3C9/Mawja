@@ -31,7 +31,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.mawja.android.R
 import app.mawja.android.data.stats.RecapPeriod
 import app.mawja.android.data.stats.RecapSummary
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.layout.topbar.MawjaTopBar
 import app.mawja.android.ui.components.shared.MawjaConnectedToggleGroup
 import app.mawja.android.ui.components.shared.MawjaEmptyState
@@ -79,7 +79,7 @@ internal fun RecapScreen(
                     start = GridPadding,
                     top = GridPadding,
                     end = GridPadding,
-                    bottom = flowBottomContentPadding(GridPadding),
+                    bottom = mawjaBottomContentPadding(GridPadding),
                 ),
             verticalItemSpacing = GridSpacing,
             horizontalArrangement = Arrangement.spacedBy(GridSpacing),

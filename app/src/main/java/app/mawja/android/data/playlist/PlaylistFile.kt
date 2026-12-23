@@ -7,6 +7,7 @@ import kotlinx.serialization.json.Json
 
 private const val FORMAT = "flow-playlist"
 private const val VERSION = 1
+private const val FALLBACK_FILE_NAME = "mawja-playlist"
 private const val MAX_FILE_NAME_LENGTH = 80
 private val VideoIdPattern = Regex("^[A-Za-z0-9_-]{11}$")
 private val UnsafeFileNameChars = Regex("""[\\/:*?"<>|\p{Cntrl}]""")
@@ -141,6 +142,6 @@ object PlaylistFileCodec {
                 .trim()
                 .take(MAX_FILE_NAME_LENGTH)
                 .trim()
-        return "${base.ifEmpty { FORMAT }}.json"
+        return "${base.ifEmpty { FALLBACK_FILE_NAME }}.json"
     }
 }

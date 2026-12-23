@@ -1,8 +1,6 @@
-/*
- * Copyright (C) 2025-2026 Flow | A-EDev
- *
- * This file is part of Flow (https://github.com/Flow-Tube/Flow).
- */
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2025-2026 A-EDev
+// Copyright (C) Mawja contributors. See NOTICE.md for original authors.
 
 package app.mawja.android.ui.components.shared
 
@@ -18,11 +16,11 @@ import androidx.compose.ui.graphics.Shape
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun flowArtistShape(): Shape = MaterialShapes.Cookie9Sided.toShape()
+fun mawjaArtistShape(): Shape = MaterialShapes.Cookie9Sided.toShape()
 
 /**
  * The shape behind a shuffle or radio action, distinct from both artists and collections.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun flowActionShape(): Shape = MaterialShapes.Cookie12Sided.toShape()
+fun mawjaActionShape(): Shape = MaterialShapes.Cookie12Sided.toShape()

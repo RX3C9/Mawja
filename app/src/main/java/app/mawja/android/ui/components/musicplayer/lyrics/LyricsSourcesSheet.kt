@@ -35,7 +35,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.mawja.android.R
 import app.mawja.android.data.lyrics.LyricsCandidate
-import app.mawja.android.ui.components.shared.rememberFlowSheetState
+import app.mawja.android.ui.components.shared.rememberMawjaSheetState
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -48,7 +48,7 @@ internal fun LyricsSourcesSheet(
 ) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberFlowSheetState(),
+        sheetState = rememberMawjaSheetState(),
     ) {
         Column(
             modifier =

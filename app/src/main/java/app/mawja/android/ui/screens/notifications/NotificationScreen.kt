@@ -44,16 +44,16 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.mawja.android.R
 import app.mawja.android.data.local.entity.NotificationEntity
-import app.mawja.android.ui.components.layout.LocalFlowBottomInsets
+import app.mawja.android.ui.components.layout.LocalMawjaBottomInsets
 import app.mawja.android.ui.components.layout.floatAboveBottomChrome
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.layout.topbar.MawjaTopBar
 import app.mawja.android.ui.components.shared.MawjaAlertDialog
 import app.mawja.android.ui.components.shared.MawjaEmptyState
 import app.mawja.android.ui.components.shared.MawjaMaxContentWidth
 import app.mawja.android.ui.components.shared.MawjaSectionHeader
 import app.mawja.android.ui.components.shared.MawjaSegmentedGap
-import app.mawja.android.ui.components.shared.flowSegmentShape
+import app.mawja.android.ui.components.shared.mawjaSegmentShape
 import kotlinx.coroutines.launch
 import java.time.ZoneId
 
@@ -93,7 +93,7 @@ fun NotificationScreen(
         containerColor = MaterialTheme.colorScheme.background,
         contentWindowInsets = WindowInsets(0.dp),
         snackbarHost = {
-            SnackbarHost(snackbarHostState, Modifier.floatAboveBottomChrome(LocalFlowBottomInsets.current))
+            SnackbarHost(snackbarHostState, Modifier.floatAboveBottomChrome(LocalMawjaBottomInsets.current))
         },
         topBar = {
             MawjaTopBar(
@@ -123,7 +123,7 @@ fun NotificationScreen(
                     PaddingValues(
                         start = GroupPadding,
                         end = GroupPadding,
-                        bottom = flowBottomContentPadding(ListBottomPadding),
+                        bottom = mawjaBottomContentPadding(ListBottomPadding),
                     ),
             ) {
                 sections.forEach { section ->
@@ -135,7 +135,7 @@ fun NotificationScreen(
                             notification = item,
                             isNew = section.bucket == NotificationBucket.NEW,
                             time = notificationTime(item.timestamp, today, zone).label(),
-                            shape = flowSegmentShape(index, section.items.size),
+                            shape = mawjaSegmentShape(index, section.items.size),
                             onClick = { onNotificationClick(item.videoId) },
                             onDismiss = { remove(item) },
                             modifier = Modifier.animateItem().padding(bottom = MawjaSegmentedGap),

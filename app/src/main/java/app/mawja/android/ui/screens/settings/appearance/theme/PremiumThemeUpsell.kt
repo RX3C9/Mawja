@@ -31,7 +31,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.mawja.android.R
 import app.mawja.android.ui.components.shared.MawjaSheetHeader
-import app.mawja.android.ui.components.shared.rememberFlowSheetState
+import app.mawja.android.ui.components.shared.rememberMawjaSheetState
 
 /** The small "Plus" lock pill on a premium palette the user does not have yet. */
 @Composable
@@ -69,7 +69,7 @@ internal fun PremiumThemeUpsellSheet(
 ) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberFlowSheetState(),
+        sheetState = rememberMawjaSheetState(),
         containerColor = MaterialTheme.colorScheme.surface,
     ) {
         MawjaSheetHeader(

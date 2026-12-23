@@ -19,7 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.mawja.android.R
 import app.mawja.android.data.model.Video
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.library.PlaylistVideoRow
 import app.mawja.android.ui.components.library.libraryListThumbnailWidth
 import app.mawja.android.ui.components.shared.MawjaEmptyState
@@ -54,7 +54,7 @@ internal fun PlaylistDetailList(
     onRemove: (Video) -> Unit,
     modifier: Modifier = Modifier,
     onLongPress: ((Video) -> Unit)? = null,
-    contentPadding: PaddingValues = PaddingValues(bottom = flowBottomContentPadding()),
+    contentPadding: PaddingValues = PaddingValues(bottom = mawjaBottomContentPadding()),
     header: (@Composable () -> Unit)? = null,
 ) {
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {

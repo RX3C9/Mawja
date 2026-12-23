@@ -68,11 +68,11 @@ internal fun destinationIcon(destination: SettingsDestination): ImageVector =
     }
 
 internal object HomeRowIcons {
-    val DeepFlow: ImageVector = Icons.Outlined.VisibilityOff
-    val DeepFlowDuration: ImageVector = Icons.Outlined.Timer
-    val DeepFlowHistory: ImageVector = Icons.Outlined.WorkHistory
-    val DeepFlowScrobble: ImageVector = Icons.Outlined.CloudUpload
-    val DeepFlowOnSearch: ImageVector = Icons.AutoMirrored.Outlined.ManageSearch
+    val DeepMawja: ImageVector = Icons.Outlined.VisibilityOff
+    val DeepMawjaDuration: ImageVector = Icons.Outlined.Timer
+    val DeepMawjaHistory: ImageVector = Icons.Outlined.WorkHistory
+    val DeepMawjaScrobble: ImageVector = Icons.Outlined.CloudUpload
+    val DeepMawjaOnSearch: ImageVector = Icons.AutoMirrored.Outlined.ManageSearch
     val Updates: ImageVector = Icons.Outlined.Update
     val Support: ImageVector = Icons.Outlined.VolunteerActivism
 }

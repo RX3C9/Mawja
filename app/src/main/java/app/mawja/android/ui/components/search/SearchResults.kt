@@ -21,7 +21,7 @@ import app.mawja.android.data.paging.SearchShelfKind
 import app.mawja.android.ui.components.FeedGridLayout
 import app.mawja.android.ui.components.PlaylistCard
 import app.mawja.android.ui.components.PlaylistCardLayout
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.shared.FeedGridTopPadding
 import app.mawja.android.ui.components.shared.FeedPagingFooter
 import app.mawja.android.ui.components.shared.MediaShortCard
@@ -68,7 +68,7 @@ fun SearchResults(
         columns = plan.cells,
         state = gridState,
         modifier = modifier.fillMaxSize().dismissKeyboardOnPress(actions.dismissKeyboard),
-        contentPadding = plan.contentPadding(top = FeedGridTopPadding, bottom = flowBottomContentPadding()),
+        contentPadding = plan.contentPadding(top = FeedGridTopPadding, bottom = mawjaBottomContentPadding()),
         verticalArrangement = Arrangement.spacedBy(plan.rowSpacing),
     ) {
         items(
@@ -154,7 +154,7 @@ fun SearchShortsGrid(
                 start = sidePadding,
                 end = sidePadding,
                 top = FeedGridTopPadding,
-                bottom = flowBottomContentPadding(),
+                bottom = mawjaBottomContentPadding(),
             ),
         horizontalArrangement = Arrangement.spacedBy(ShortCardDefaults.Spacing),
         verticalArrangement = Arrangement.spacedBy(ShortCardDefaults.Spacing),

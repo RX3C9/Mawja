@@ -68,7 +68,7 @@ class MawjaNavigationScrollState internal constructor(
  * @param locked keeps the bar where it is, for surfaces that page vertically themselves.
  */
 @Composable
-fun rememberFlowNavigationScrollState(
+fun rememberMawjaNavigationScrollState(
     hideOnScroll: Boolean,
     routeKey: String,
     locked: Boolean,

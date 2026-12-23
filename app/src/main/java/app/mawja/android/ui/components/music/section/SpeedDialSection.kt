@@ -43,8 +43,8 @@ import app.mawja.android.ui.components.music.common.isTrackPlaying
 import app.mawja.android.ui.components.music.common.rememberMusicArtworkColors
 import app.mawja.android.ui.components.music.header.MusicSectionHeader
 import app.mawja.android.ui.components.shared.DownloadedBadge
-import app.mawja.android.ui.components.shared.flowGridCellWidth
-import app.mawja.android.ui.components.shared.flowGridColumns
+import app.mawja.android.ui.components.shared.mawjaGridCellWidth
+import app.mawja.android.ui.components.shared.mawjaGridColumns
 import app.mawja.android.ui.components.shared.titleMarquee
 import app.mawja.android.ui.theme.Dimensions
 
@@ -69,8 +69,8 @@ fun SpeedDialSection(
     if (speedDialTracks.isEmpty()) return
 
     val tiles = remember(speedDialTracks) { speedDialTracks.distinctBy { it.videoId }.take(SPEED_DIAL_MAX_TRACKS) }
-    val columns = flowGridColumns(compact = 2, medium = 3, expanded = 4)
-    val cellWidth = flowGridCellWidth(columns = columns, gap = SpeedDialGap)
+    val columns = mawjaGridColumns(compact = 2, medium = 3, expanded = 4)
+    val cellWidth = mawjaGridCellWidth(columns = columns, gap = SpeedDialGap)
 
     Column(modifier = modifier.fillMaxWidth()) {
         MusicSectionHeader(title = stringResource(R.string.section_speed_dial))

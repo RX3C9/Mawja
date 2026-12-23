@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.dp
 import app.mawja.android.R
 import app.mawja.android.data.music.model.MusicPlaylist
 import app.mawja.android.data.music.model.MusicTrack
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.music.item.MusicItemDensity
 import app.mawja.android.ui.components.music.item.MusicTrackItem
 import app.mawja.android.ui.components.music.section.MusicCollectionShelf
@@ -41,7 +41,7 @@ import app.mawja.android.ui.components.shared.MawjaEmptyState
 import app.mawja.android.ui.components.shared.MawjaSegmentedGap
 import app.mawja.android.ui.components.shared.ReorderHandle
 import app.mawja.android.ui.components.shared.ReorderableLazyListState
-import app.mawja.android.ui.components.shared.flowSegmentShape
+import app.mawja.android.ui.components.shared.mawjaSegmentShape
 import app.mawja.android.ui.theme.Dimensions
 
 // Room for the selection toolbar to float over the last row.
@@ -93,7 +93,7 @@ internal fun MusicCollectionList(
     LazyColumn(
         state = listState,
         modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(bottom = flowBottomContentPadding(ListEndPadding)),
+        contentPadding = PaddingValues(bottom = mawjaBottomContentPadding(ListEndPadding)),
         verticalArrangement = Arrangement.spacedBy(MawjaSegmentedGap),
     ) {
         if (header != null) item(key = "collection-header", contentType = "header") { header() }
@@ -120,7 +120,7 @@ internal fun MusicCollectionList(
                         .then(if (mode.canReorder) reorderState.itemModifier(index) else Modifier),
                 density = MusicItemDensity.Compact,
                 index = mode.positions[key] ?: (index + 1),
-                shape = flowSegmentShape(index = index, count = tracks.size),
+                shape = mawjaSegmentShape(index = index, count = tracks.size),
                 containerColor = if (selected) MaterialTheme.colorScheme.secondaryContainer else rowColor,
                 leadingContent =
                     when {

@@ -34,12 +34,12 @@ import app.mawja.android.R
 /**
  * The Notifications and Settings actions every root destination gets.
  *
- * Renders nothing when the shell has not provided [LocalFlowGlobalActions] — the case in previews
+ * Renders nothing when the shell has not provided [LocalMawjaGlobalActions] — the case in previews
  * and in isolated Compose tests.
  */
 @Composable
 internal fun MawjaGlobalActionsRow() {
-    val actions = LocalFlowGlobalActions.current ?: return
+    val actions = LocalMawjaGlobalActions.current ?: return
     val unreadCount by actions.unreadNotifications.collectAsStateWithLifecycle()
 
     MawjaNotificationsAction(

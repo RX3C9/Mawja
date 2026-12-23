@@ -29,14 +29,14 @@ data class MawjaGlobalActions(
  * Static because the provided value is remembered for the lifetime of the shell and never changes;
  * reading it must never invalidate a screen.
  */
-val LocalFlowGlobalActions = staticCompositionLocalOf<MawjaGlobalActions?> { null }
+val LocalMawjaGlobalActions = staticCompositionLocalOf<MawjaGlobalActions?> { null }
 
 /**
  * Publishes the shell's global actions to every [MawjaTopBar] below it. Call once, around the
  * `NavHost`.
  */
 @Composable
-fun ProvideFlowGlobalActions(
+fun ProvideMawjaGlobalActions(
     unreadNotifications: StateFlow<Int>,
     onOpenNotifications: () -> Unit,
     onOpenSettings: () -> Unit,
@@ -50,5 +50,5 @@ fun ProvideFlowGlobalActions(
                 onOpenSettings = onOpenSettings,
             )
         }
-    CompositionLocalProvider(LocalFlowGlobalActions provides actions, content = content)
+    CompositionLocalProvider(LocalMawjaGlobalActions provides actions, content = content)
 }

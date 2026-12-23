@@ -14,7 +14,7 @@ import androidx.compose.runtime.remember
  */
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
-fun rememberFlowPaneScaffoldDirective(): PaneScaffoldDirective {
+fun rememberMawjaPaneScaffoldDirective(): PaneScaffoldDirective {
     val defaults = calculatePaneScaffoldDirective(currentWindowAdaptiveInfoV2())
     return remember(defaults) {
         PaneScaffoldDirective(

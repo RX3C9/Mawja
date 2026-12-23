@@ -1,8 +1,6 @@
-/*
- * Copyright (C) 2025-2026 Flow | A-EDev
- *
- * This file is part of Flow (https://github.com/Flow-Tube/Flow).
- */
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2025-2026 A-EDev
+// Copyright (C) Mawja contributors. See NOTICE.md for original authors.
 
 package app.mawja.android.ui.screens.home
 
@@ -14,7 +12,7 @@ import app.mawja.android.data.recommendation.GraphSeedSource
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 
-/** Coverage for the feed assembly pipeline that used to be inline in `loadFlowFeed`. */
+/** Coverage for the feed assembly pipeline that used to be inline in `loadMawjaFeed`. */
 class HomeFeedAssemblyTest {
     private val now = 1_000_000_000L
     private val hour = 60L * 60L * 1000L

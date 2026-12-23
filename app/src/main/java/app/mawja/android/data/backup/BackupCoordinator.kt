@@ -151,13 +151,13 @@ class BackupCoordinator
             }
         }
 
-        fun importFlowBackup(uri: Uri) =
-            run(context.getString(R.string.import_flow_backup_item_title)) {
+        fun importMawjaBackup(uri: Uri) =
+            run(context.getString(R.string.import_mawja_backup_item_title)) {
                 val result = repository.importData(uri)
                 if (result.isSuccess) syncLedger.reset()
                 result.fold(
-                    onSuccess = { BackupOperation.Succeeded(context.getString(R.string.import_flow_backup_success)) },
-                    onFailure = { failed(R.string.import_flow_backup_failed_template, it) },
+                    onSuccess = { BackupOperation.Succeeded(context.getString(R.string.import_mawja_backup_success)) },
+                    onFailure = { failed(R.string.import_mawja_backup_failed_template, it) },
                 )
             }
 

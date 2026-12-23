@@ -33,7 +33,7 @@ import app.mawja.android.accessibility.MawjaAccessibility
 import app.mawja.android.ui.components.shared.MawjaRowGroup
 import app.mawja.android.ui.components.shared.MawjaSectionHeader
 import app.mawja.android.ui.components.shared.MawjaSelectionRow
-import app.mawja.android.ui.components.shared.flowRowGroupShape
+import app.mawja.android.ui.components.shared.mawjaRowGroupShape
 import kotlin.math.PI
 import kotlin.math.sin
 
@@ -71,7 +71,7 @@ fun DubbingRows() {
                         else -> stringResource(R.string.dubbing_on)
                     },
                 selected = option == mode,
-                shape = flowRowGroupShape(index, options.size),
+                shape = mawjaRowGroupShape(index, options.size),
                 onClick = { ArabicDubbing.setMode(option) },
             )
         }

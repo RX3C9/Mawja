@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.serializer
 
-/** FLOW-SYNC/1 frame type bytes */
+/** MAWJA-SYNC/1 frame type bytes */
 object FrameType {
     const val HELLO: Byte = 0x01
     const val HELLO_ACK: Byte = 0x02
@@ -44,7 +44,7 @@ object SyncCollection {
     const val PLAYLISTS = "playlists"
     const val LIKES = "likes"
     const val SETTINGS = "settings"
-    const val FLOW_NEURO_BRAIN = "flow_neuro_brain"
+    const val NEURO_BRAIN = "flow_neuro_brain"
     const val MUSIC_BRAIN = "music_brain"
 
     /** The user's own notes on channels and videos. */
@@ -65,7 +65,7 @@ object SyncCollection {
             PLAYLISTS,
             LIKES,
             SETTINGS,
-            FLOW_NEURO_BRAIN,
+            NEURO_BRAIN,
             MUSIC_BRAIN,
             SUBSCRIBED_CHANNELS,
             SUBSCRIPTIONS,

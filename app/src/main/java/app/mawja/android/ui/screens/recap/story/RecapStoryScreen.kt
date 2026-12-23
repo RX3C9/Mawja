@@ -60,7 +60,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.mawja.android.R
 import app.mawja.android.data.stats.RecapPeriod
 import app.mawja.android.data.stats.RecapSummary
-import app.mawja.android.ui.components.layout.LocalFlowBottomInsets
+import app.mawja.android.ui.components.layout.LocalMawjaBottomInsets
 import app.mawja.android.ui.components.shared.MawjaLoadingIndicator
 import app.mawja.android.ui.components.shared.drawSegmentedProgress
 import app.mawja.android.ui.components.stats.spentTimeLabel
@@ -126,7 +126,7 @@ private fun StoryPager(
         label = "storyChrome",
     )
     // The music mini player floats over the story; the pages and controls stay above it.
-    val chromeAboveSystem = LocalFlowBottomInsets.current.chromeAboveSystem
+    val chromeAboveSystem = LocalMawjaBottomInsets.current.chromeAboveSystem
     val step: (
         Int,
     ) -> Unit = { delta -> scope.launch { pager.animateScrollToPage((pager.currentPage + delta).coerceIn(0, pages.lastIndex)) } }

@@ -57,7 +57,11 @@ import app.mawja.android.ui.components.shared.MediaMiniBarBounds
 import app.mawja.android.ui.components.shared.MediaMiniBarDefaults
 import app.mawja.android.ui.components.shared.mediaMiniBarSwipe
 import app.mawja.android.ui.components.shared.rememberMediaMiniBarSwipeHandler
+import app.mawja.android.ui.theme.LocalEffectLevel
+import app.mawja.android.ui.theme.LocalGlassBackdrop
+import app.mawja.android.ui.theme.LocalMawjaDepth
 import app.mawja.android.ui.theme.LocalReduceMotion
+import app.mawja.android.ui.theme.glassBackdrop
 import app.mawja.android.ui.utils.LocalWindowSizeClass
 import app.mawja.android.ui.utils.isMediumWidth
 import kotlinx.coroutines.flow.first
@@ -266,7 +270,23 @@ internal fun UnifiedMusicPlayerSheet(
         colorScheme = playerScheme,
         motionScheme = MotionScheme.expressive(),
     ) {
-        val cardColor = MaterialTheme.colorScheme.surfaceContainerHigh
+        // Nile Glass: while the bar rests collapsed, a premium theme at full budget on Android 12+
+        // blurs the page behind it (Haze) under a lighter tint. Dragging, settling or expanding
+        // returns to the solid card at once, so the full player never sits on a translucent sheet.
+        val glassState = LocalGlassBackdrop.current
+        val effectLevel = LocalEffectLevel.current
+        val depth = LocalMawjaDepth.current
+        val miniGlass by remember(state, glassState) {
+            derivedStateOf {
+                glassState != null &&
+                    state.isCollapsed &&
+                    !isDragging &&
+                    !state.expansionFraction.isRunning &&
+                    state.expansionFraction.value <= 0.01f
+            }
+        }
+        val solidCardColor = MaterialTheme.colorScheme.surfaceContainerHigh
+        val cardColor = if (miniGlass) depth.glassColor(solidCardColor, effectLevel, backdrop = true) else solidCardColor
 
         Box(
             modifier =
@@ -338,7 +358,8 @@ internal fun UnifiedMusicPlayerSheet(
                             elevation = cardShadowElevation,
                             shape = cardShape,
                             clip = false,
-                        ).background(cardColor, cardShape)
+                        ).glassBackdrop(glassState.takeIf { miniGlass }, cardShape)
+                        .background(cardColor, cardShape)
                         .clip(cardShape)
                         .layout { measurable, constraints ->
                             val fullHeightPx = containerHeightPx.roundToInt()

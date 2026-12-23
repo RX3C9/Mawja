@@ -1,8 +1,6 @@
-/*
- * Copyright (C) 2025-2026 Flow | A-EDev
- *
- * This file is part of Flow (https://github.com/Flow-Tube/Flow).
- */
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2025-2026 A-EDev
+// Copyright (C) Mawja contributors. See NOTICE.md for original authors.
 
 package app.mawja.android.ui.components.shared
 
@@ -17,32 +15,32 @@ import org.junit.Test
 class AdaptiveLayoutTest {
     @Test
     fun laneItemsFillAPhoneWithTheNextItemPeeking() {
-        val width = flowLaneItemWidthFor(windowWidth = 360.dp, maxWidth = 360.dp, peek = 48.dp)
+        val width = mawjaLaneItemWidthFor(windowWidth = 360.dp, maxWidth = 360.dp, peek = 48.dp)
         assertThat(width).isEqualTo(360.dp - 24.dp - 48.dp)
     }
 
     @Test
     fun laneItemsStopGrowingOnWideWindows() {
-        val width = flowLaneItemWidthFor(windowWidth = 1200.dp, maxWidth = 360.dp, peek = 48.dp)
+        val width = mawjaLaneItemWidthFor(windowWidth = 1200.dp, maxWidth = 360.dp, peek = 48.dp)
         assertThat(width).isEqualTo(360.dp)
     }
 
     @Test
     fun laneItemsNeverCollapseInANarrowWindow() {
-        val width = flowLaneItemWidthFor(windowWidth = 240.dp, maxWidth = 360.dp, peek = 48.dp)
+        val width = mawjaLaneItemWidthFor(windowWidth = 240.dp, maxWidth = 360.dp, peek = 48.dp)
         assertThat(width).isEqualTo(240.dp)
     }
 
     @Test
     fun gridCellsShareTheWindowMinusPaddingAndGaps() {
-        val width = flowGridCellWidthFor(windowWidth = 400.dp, columns = 2, gap = 8.dp)
+        val width = mawjaGridCellWidthFor(windowWidth = 400.dp, columns = 2, gap = 8.dp)
         assertThat(width).isEqualTo((400.dp - 24.dp - 8.dp) / 2)
     }
 
     @Test
     fun heroArtworkIsCappedOnTablets() {
-        assertThat(flowHeroArtworkSizeFor(360.dp)).isEqualTo(198.dp)
-        assertThat(flowHeroArtworkSizeFor(1200.dp)).isEqualTo(240.dp)
-        assertThat(flowHeroArtworkSizeFor(300.dp)).isEqualTo(180.dp)
+        assertThat(mawjaHeroArtworkSizeFor(360.dp)).isEqualTo(198.dp)
+        assertThat(mawjaHeroArtworkSizeFor(1200.dp)).isEqualTo(240.dp)
+        assertThat(mawjaHeroArtworkSizeFor(300.dp)).isEqualTo(180.dp)
     }
 }

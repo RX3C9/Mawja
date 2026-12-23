@@ -68,7 +68,7 @@ data class NavigationVisibility(
  * The tabs to show, in the user's order. Subscriptions and Library cannot be hidden: every root
  * destination carries Notifications and Settings in its top bar, so one must always exist.
  */
-fun visibleFlowTabs(
+fun visibleMawjaTabs(
     order: List<Int>,
     visibility: NavigationVisibility,
 ): List<MawjaTab> {
@@ -88,11 +88,11 @@ fun visibleFlowTabs(
         .filter(enabled::contains)
 }
 
-fun resolveDefaultFlowTab(
+fun resolveDefaultMawjaTab(
     preferredId: Int,
     order: List<Int>,
     visibility: NavigationVisibility,
 ): MawjaTab {
-    val visible = visibleFlowTabs(order, visibility)
+    val visible = visibleMawjaTabs(order, visibility)
     return visible.firstOrNull { it.id == preferredId } ?: visible.first()
 }

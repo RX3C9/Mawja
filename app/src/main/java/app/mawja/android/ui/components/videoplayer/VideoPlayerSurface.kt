@@ -40,7 +40,7 @@ import app.mawja.android.player.EnhancedPlayerManager
 import app.mawja.android.player.PictureInPictureHelper
 import app.mawja.android.player.toDisplayAspectRatioOrNull
 import app.mawja.android.ui.components.shared.clipToCornerRadius
-import app.mawja.android.ui.components.shared.flowPlayerViewLayout
+import app.mawja.android.ui.components.shared.mawjaPlayerViewLayout
 import app.mawja.android.ui.components.videoplayer.ambient.VideoAmbientBackground
 import app.mawja.android.ui.components.videoplayer.ambient.rememberAmbientFrame
 
@@ -73,7 +73,7 @@ fun VideoPlayerSurface(
     val playerView =
         remember {
             Log.d("EnhancedVideoPlayer", "Creating shared PlayerView (sdk=${Build.VERSION.SDK_INT})")
-            (LayoutInflater.from(context).inflate(flowPlayerViewLayout(), null) as PlayerView).apply {
+            (LayoutInflater.from(context).inflate(mawjaPlayerViewLayout(), null) as PlayerView).apply {
                 layoutParams =
                     FrameLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT,

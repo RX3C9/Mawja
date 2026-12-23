@@ -11,8 +11,8 @@ import app.mawja.android.data.recommendation.MawjaNeuroEngine
 import app.mawja.android.data.recommendation.MawjaPersona
 import app.mawja.android.data.update.AppRelease
 import app.mawja.android.data.update.UpdateRepository
-import app.mawja.android.player.DeepFlowManager
-import app.mawja.android.ui.components.shared.DeepFlowState
+import app.mawja.android.player.DeepMawjaManager
+import app.mawja.android.ui.components.shared.DeepMawjaState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -46,18 +46,18 @@ class SettingsHomeViewModel
         private val playerPreferences: PlayerPreferences,
         private val updates: UpdateRepository,
     ) : ViewModel() {
-        val deepFlow: StateFlow<DeepFlowState> =
+        val deepMawja: StateFlow<DeepMawjaState> =
             combine(
-                playerPreferences.deepFlowActive,
-                playerPreferences.deepFlowActivatedAt,
-                playerPreferences.deepFlowExpireHours,
-                playerPreferences.deepFlowSaveToHistory,
-                playerPreferences.deepFlowScrobble,
+                playerPreferences.deepMawjaActive,
+                playerPreferences.deepMawjaActivatedAt,
+                playerPreferences.deepMawjaExpireHours,
+                playerPreferences.deepMawjaSaveToHistory,
+                playerPreferences.deepMawjaScrobble,
             ) { active, activatedAt, expireHours, saveToHistory, scrobble ->
-                DeepFlowState(active, activatedAt, expireHours, saveToHistory, scrobble)
-            }.combine(playerPreferences.deepFlowOnSearch) { state, onSearch ->
+                DeepMawjaState(active, activatedAt, expireHours, saveToHistory, scrobble)
+            }.combine(playerPreferences.deepMawjaOnSearch) { state, onSearch ->
                 state.copy(showOnSearch = onSearch)
-            }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), DeepFlowState())
+            }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), DeepMawjaState())
 
         private val _persona = MutableStateFlow<MawjaPersona?>(null)
         val persona: StateFlow<MawjaPersona?> = _persona.asStateFlow()
@@ -76,24 +76,24 @@ class SettingsHomeViewModel
             }
         }
 
-        fun setDeepFlowEnabled(enabled: Boolean) {
-            viewModelScope.launch { DeepFlowManager.setEnabled(context, enabled) }
+        fun setDeepMawjaEnabled(enabled: Boolean) {
+            viewModelScope.launch { DeepMawjaManager.setEnabled(context, enabled) }
         }
 
-        fun setDeepFlowExpireHours(hours: Int) {
-            viewModelScope.launch { playerPreferences.setDeepFlowExpireHours(hours) }
+        fun setDeepMawjaExpireHours(hours: Int) {
+            viewModelScope.launch { playerPreferences.setDeepMawjaExpireHours(hours) }
         }
 
-        fun setDeepFlowSaveToHistory(enabled: Boolean) {
-            viewModelScope.launch { playerPreferences.setDeepFlowSaveToHistory(enabled) }
+        fun setDeepMawjaSaveToHistory(enabled: Boolean) {
+            viewModelScope.launch { playerPreferences.setDeepMawjaSaveToHistory(enabled) }
         }
 
-        fun setDeepFlowScrobble(enabled: Boolean) {
-            viewModelScope.launch { playerPreferences.setDeepFlowScrobble(enabled) }
+        fun setDeepMawjaScrobble(enabled: Boolean) {
+            viewModelScope.launch { playerPreferences.setDeepMawjaScrobble(enabled) }
         }
 
-        fun setDeepFlowOnSearch(enabled: Boolean) {
-            viewModelScope.launch { playerPreferences.setDeepFlowOnSearch(enabled) }
+        fun setDeepMawjaOnSearch(enabled: Boolean) {
+            viewModelScope.launch { playerPreferences.setDeepMawjaOnSearch(enabled) }
         }
 
         fun checkForUpdates() {

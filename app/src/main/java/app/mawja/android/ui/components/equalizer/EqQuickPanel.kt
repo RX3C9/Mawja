@@ -38,7 +38,7 @@ import app.mawja.android.ui.components.shared.MawjaFilterChip
 import app.mawja.android.ui.components.shared.MawjaNavRow
 import app.mawja.android.ui.components.shared.MawjaRowGroup
 import app.mawja.android.ui.components.shared.MawjaSwitchRow
-import app.mawja.android.ui.components.shared.flowRowGroupShape
+import app.mawja.android.ui.components.shared.mawjaRowGroupShape
 import app.mawja.android.ui.screens.equalizer.EqualizerViewModel
 import kotlinx.coroutines.flow.StateFlow
 import kotlin.math.roundToInt
@@ -66,9 +66,9 @@ internal fun EqQuickPanel(
             checked = state.enabled,
             onCheckedChange = viewModel::setEnabled,
             leadingIcon = Icons.Rounded.GraphicEq,
-            shape = flowRowGroupShape(0, ROWS),
+            shape = mawjaRowGroupShape(0, ROWS),
         )
-        PanelRow(shape = flowRowGroupShape(1, ROWS), onClick = onEdit) {
+        PanelRow(shape = mawjaRowGroupShape(1, ROWS), onClick = onEdit) {
             EqResponseGraph(
                 bands = state.active.curve.bands,
                 bassBoost = state.bassBoost,
@@ -77,7 +77,7 @@ internal fun EqQuickPanel(
                 modifier = Modifier.fillMaxWidth().height(PreviewHeight).padding(PreviewPadding),
             )
         }
-        PanelRow(shape = flowRowGroupShape(2, ROWS)) {
+        PanelRow(shape = mawjaRowGroupShape(2, ROWS)) {
             LazyRow(
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -98,14 +98,14 @@ internal fun EqQuickPanel(
                 }
             }
         }
-        PanelRow(shape = flowRowGroupShape(3, ROWS)) {
+        PanelRow(shape = mawjaRowGroupShape(3, ROWS)) {
             EqBassBoostSlider(value = state.bassBoost, onValueChange = viewModel::setBassBoost, modifier = Modifier.padding(RowPadding))
         }
         MawjaNavRow(
             title = stringResource(R.string.eq_edit),
             onClick = onEdit,
             leadingIcon = Icons.Rounded.Tune,
-            shape = flowRowGroupShape(4, ROWS),
+            shape = mawjaRowGroupShape(4, ROWS),
         )
     }
 }

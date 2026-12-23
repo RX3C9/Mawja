@@ -105,7 +105,7 @@
     <string name="pinned_by_creator">Закріплено автором</string>
     <string name="new_update_available">Нове оновлення доступне</string>
     <string name="release_notes">ПРИМІТКИ ДО ВИПУСКУ</string>
-    <string name="update_flow">Оновити Mawja</string>
+    <string name="update_mawja">Оновити Mawja</string>
     <string name="maybe_later">Можливо пізніше</string>
     <string name="nav_music">Музика</string>
     <string name="nav_library">Бібліотека</string>
@@ -196,7 +196,7 @@
     <string name="time_today">Сьогодні</string>
     <string name="time_yesterday">Вчора</string>
     <string name="time_earlier">Раніше</string>
-    <string name="icon_name_flow_red">Червоний Mawja</string>
+    <string name="icon_name_mawja_red">Червоний Mawja</string>
     <string name="icon_name_amoled">Темний AMOLED</string>
     <string name="icon_name_monochrome">Монохром</string>
     <string name="icon_name_ghost">Привид</string>
@@ -213,7 +213,7 @@
     <string name="dismiss">Відхилити</string>
     <string name="peace_and_quiet">Мир і тиша</string>
     <string name="settings_title">Налаштування</string>
-    <string name="settings_flow_engine_header">Рушій Mawja</string>
+    <string name="settings_mawja_engine_header">Рушій Mawja</string>
     <string name="settings_active_learning">АКТИВНЕ НАВЧАННЯ</string>
     <string name="settings_reset_everything">Скинути все</string>
     <string name="settings_view_analytics">Переглянути аналітику</string>
@@ -361,8 +361,8 @@
     <string name="settings_item_export_data_subtitle">Резервне копіювання даних</string>
     <string name="settings_item_import_data">Імпорт даних</string>
     <string name="settings_item_import_data_subtitle">Відновити з резервної копії або імпортувати з інших застосунків</string>
-    <string name="settings_item_about_flow">Про Mawja</string>
-    <string name="settings_item_about_flow_subtitle">Версія, ліцензія, автори</string>
+    <string name="settings_item_about_mawja">Про Mawja</string>
+    <string name="settings_item_about_mawja_subtitle">Версія, ліцензія, автори</string>
     <string name="settings_item_support">Підтримка та пожертви</string>
     <string name="settings_item_support_subtitle">Підтримайте розробку Mawja</string>
     <string name="settings_region_dialog_title">Вибрати регіон</string>
@@ -383,9 +383,9 @@
     <string name="channel_search_open">Пошук в каналі</string>
     <string name="channel_search_close">Закрити пошук</string>
     <string name="channel_search_no_results">Результати пошуку відсутні для %1$s</string>
-    <string name="deep_flow_mode_title">Режим Deep Mawja</string>
-    <string name="deep_flow_mode_subtitle">Призупинити навчання, поки переглядаєте вебсторінки</string>
-    <string name="deep_flow_learning_paused">НАВЧАННЯ ПРИЗУПИНЕНЕ</string>
+    <string name="deep_mawja_mode_title">Режим Deep Mawja</string>
+    <string name="deep_mawja_mode_subtitle">Призупинити навчання, поки переглядаєте вебсторінки</string>
+    <string name="deep_mawja_learning_paused">НАВЧАННЯ ПРИЗУПИНЕНЕ</string>
     <string name="settings_item_proxy_subtitle">Спрямувати віддалений трафік через HTTP або SOCKS5</string>
     <string name="settings_item_app_language">Мова застосунку</string>
     <string name="settings_item_app_language_subtitle">Використати мову пристрою або вибрати вручну</string>
@@ -570,20 +570,20 @@
     <string name="buffer_profile_custom_desc">Налаштувати розміри буферів вручну</string>
     <string name="buffer_custom_mode_desc">Більші буфери рідше зависають, але довше запускаються.</string>
     <string name="saved">Збережено</string>
-    <string name="deep_flow_dialog_title">Тривалість зупинки</string>
-    <string name="deep_flow_dialog_body">На який час потрібно зупинити навчання?</string>
-    <string name="deep_flow_enabled_message">Deep Mawja увімкнено</string>
-    <string name="deep_flow_disabled_message">Deep Mawja вимкнено</string>
-    <string name="deep_flow_expired_message">Таймер Deep Mawja закінчився</string>
-    <string name="deep_flow_active_until_disabled">Deep Mawja буде активним доки ви його не вимкнете</string>
-    <string name="deep_flow_duration_never">Ніколи</string>
-    <string name="deep_flow_duration_1h">1 година</string>
-    <string name="deep_flow_duration_2h">2 години</string>
-    <string name="deep_flow_duration_4h">4 години</string>
-    <string name="deep_flow_duration_6h">6 годин</string>
-    <string name="deep_flow_duration_8h">8 годин</string>
-    <string name="deep_flow_duration_12h">12 годин</string>
-    <string name="deep_flow_duration_24h">24 години</string>
+    <string name="deep_mawja_dialog_title">Тривалість зупинки</string>
+    <string name="deep_mawja_dialog_body">На який час потрібно зупинити навчання?</string>
+    <string name="deep_mawja_enabled_message">Deep Mawja увімкнено</string>
+    <string name="deep_mawja_disabled_message">Deep Mawja вимкнено</string>
+    <string name="deep_mawja_expired_message">Таймер Deep Mawja закінчився</string>
+    <string name="deep_mawja_active_until_disabled">Deep Mawja буде активним доки ви його не вимкнете</string>
+    <string name="deep_mawja_duration_never">Ніколи</string>
+    <string name="deep_mawja_duration_1h">1 година</string>
+    <string name="deep_mawja_duration_2h">2 години</string>
+    <string name="deep_mawja_duration_4h">4 години</string>
+    <string name="deep_mawja_duration_6h">6 годин</string>
+    <string name="deep_mawja_duration_8h">8 годин</string>
+    <string name="deep_mawja_duration_12h">12 годин</string>
+    <string name="deep_mawja_duration_24h">24 години</string>
     <string name="settings_item_proxy">Налаштування проксі сервера</string>
     <string name="settings_language_system_default">Мова системи</string>
     <string name="appearance_customize_theme">Редагуйте тему</string>
@@ -603,9 +603,9 @@
     <string name="filter_top">Найпопулярніше</string>
     <string name="no_groups_yet">Групи відсутні. Створіть, щоб фільтрувати вашу стрічку</string>
     <string name="music_history">Історія прослуховувань</string>
-    <string name="deep_flow_expires_in">Термін дії закінчується через %s</string>
-    <string name="deep_flow_expire_duration_title">Автовимкнення через</string>
-    <string name="deep_flow_expire_duration_subtitle">Навчання автоматично відновиться після %s</string>
+    <string name="deep_mawja_expires_in">Термін дії закінчується через %s</string>
+    <string name="deep_mawja_expire_duration_title">Автовимкнення через</string>
+    <string name="deep_mawja_expire_duration_subtitle">Навчання автоматично відновиться після %s</string>
     <string name="notif_type_general_subtitle">Інші сповіщення та анонси</string>
     <string name="appearance_customizer_subtitle">Налаштовуйте кожну колірну роль Material 3 та миттєво переглядайте зміни</string>
     <string name="appearance_customizer_format_hint">Формат HEX: #RRGGBB або #AARRGGBB</string>
@@ -858,12 +858,12 @@
     <string name="period_six_months">6 місяців</string>
     <string name="period_one_year">1 рік</string>
     <string name="import_data_title">Імпортувати дані</string>
-    <string name="import_flow_backup_success">Резервна копію Mawja успішно імпортована</string>
-    <string name="import_flow_backup_failed_template">Не вдалось імпортувтаи резервну копію Mawja: %1$s</string>
+    <string name="import_mawja_backup_success">Резервна копію Mawja успішно імпортована</string>
+    <string name="import_mawja_backup_failed_template">Не вдалось імпортувтаи резервну копію Mawja: %1$s</string>
     <string name="import_newpipe_failed_template">Не вдалось імпортувати резервну копію NewPipe: %1$s</string>
     <string name="import_youtube_failed_template">Не вдалось імпортувати резервну копію YouTube: %1$s</string>
-    <string name="import_flow_backup_item_title">Імпортувати резервну копію Mawja</string>
-    <string name="import_flow_backup_desc">Відновіть історію, налаштування та підписки з файлу резервної копії Mawja.</string>
+    <string name="import_mawja_backup_item_title">Імпортувати резервну копію Mawja</string>
+    <string name="import_mawja_backup_desc">Відновіть історію, налаштування та підписки з файлу резервної копії Mawja.</string>
     <string name="import_from_newpipe">Імпорт з NewPipe</string>
     <string name="import_from_newpipe_desc">Імпортувати підписки з файлу експорту NewPipe (JSON).</string>
     <string name="import_from_libretube">Імпорт з LibreTube</string>
@@ -943,7 +943,7 @@
     <string name="newpipe_extractor_subtitle">Основна бібліотека витягування</string>
     <string name="about_license">Ліцензія</string>
     <string name="about_changelog">Список змін</string>
-    <string name="whats_new_in_flow">Що нового у Mawja</string>
+    <string name="whats_new_in_mawja">Що нового у Mawja</string>
     <string name="about_device_info">Інформація про пристрій</string>
     <string name="gnu_license_full_title">GNU General Public License</string>
     <string name="loading_ellipsis">Завантаження...</string>
@@ -984,7 +984,7 @@
     <string name="playlist_empty_desc">Додавайте відео прямо з програвача,\nщоб створити свій список відтворення</string>
     <string name="delete_playlist_dialog_title">Видалити список відтворення?</string>
     <string name="delete_playlist_dialog_text">Це назавжди видалить «%1$s» і всі його відео.</string>
-    <string name="welcome_to_flow">Вітаємо у Mawja</string>
+    <string name="welcome_to_mawja">Вітаємо у Mawja</string>
     <string name="onboarding_subtitle">Розкажіть нам, що вас цікавить</string>
     <string name="onboarding_instructions">Оберіть принаймні 3 теми, щоб персоналізувати досвід</string>
     <string name="btn_skip_for_now">Пропустити</string>
@@ -1001,7 +1001,7 @@
     <string name="category_creative">Творчість</string>
     <string name="category_science_nature">Наука і природа</string>
     <string name="category_news_current_events">Новини та події</string>
-    <string name="flow_control_center">Центр керування Mawja</string>
+    <string name="mawja_control_center">Центр керування Mawja</string>
     <string name="action_refresh">Оновити</string>
     <string name="loading_neural_matrix">Завантаження нейронної матриці...</string>
     <string name="neural_interest_map_subtitle">Ваша нейронна карта інтересів</string>
@@ -1025,7 +1025,7 @@
     <string name="stats_topics">Теми</string>
     <string name="empty_bubble_cloud_message">Перегляньте кілька відео, щоб сформувати ваш профіль інтересів!</string>
     <string name="export_profile_data">Експортувати дані профілю</string>
-    <string name="flow_neural_profile_export_subject">Експорт нейронного профілю Mawja</string>
+    <string name="mawja_neural_profile_export_subject">Експорт нейронного профілю Mawja</string>
     <string name="screen_title_music_library">Музична бібліотека</string>
     <string name="header_your_collection">Ваша колекція</string>
     <string name="subtitle_liked_music">Вподобані пісні</string>
@@ -1188,7 +1188,7 @@
     <string name="check_for_updates">Перевірити оновлення</string>
     <string name="check_for_updates_subtitle">Натисніть для перевірки оновлень</string>
     <string name="checking_for_updates">Перевірка оновлень…</string>
-    <string name="flow_is_up_to_date">Mawja оновлено!</string>
+    <string name="mawja_is_up_to_date">Mawja оновлено!</string>
     <string name="update_check_failed">Не вдалося перевірити оновлення. Перевірте з’єднання.</string>
     <string name="export_engine_data">Експортувати профіль рушія</string>
     <string name="export_engine_data_subtitle">Резервна копія особистості та даних навчання ШІ</string>
@@ -1238,7 +1238,7 @@
     <string name="appearance_system_defaults_subtitle">Виберіть тему, яка використовуватиметься під час перемикання пристрою між світлим і темним режимами.</string>
     <string name="appearance_system_light_theme">Світла тема</string>
     <string name="appearance_system_dark_theme">Темна тема</string>
-    <string name="icon_name_flow_light">Світлий Mawja</string>
+    <string name="icon_name_mawja_light">Світлий Mawja</string>
     <string name="icon_name_material_sky">Material Sky</string>
     <string name="icon_name_material_mint">Material Mint</string>
     <string name="player_adaptive_size_subtitle">Збільшити відеопрогравач для вертикальних відео. Якщо вимкнути цей параметр, формат залишиться 16:9.</string>
@@ -1620,9 +1620,9 @@
     <string name="share_link_only_template">https://youtube.com/watch?v=%1$s</string>
     <string name="content_settings_share_without_text_title">Поділитися посиланням без тексту</string>
     <string name="content_settings_share_without_text_subtitle">Поділіться лише посиланням на відео, без повідомлення «Подивись це відео»</string>
-    <string name="deep_flow_save_history_title">Зберегти в історію переглядів</string>
-    <string name="deep_flow_save_history_subtitle">Зберігати історію переглядів без рекомендацій на основі навчання</string>
-    <string name="icon_name_flow_play">Mawja Play</string>
+    <string name="deep_mawja_save_history_title">Зберегти в історію переглядів</string>
+    <string name="deep_mawja_save_history_subtitle">Зберігати історію переглядів без рекомендацій на основі навчання</string>
+    <string name="icon_name_mawja_play">Mawja Play</string>
     <string name="player_appearance_controls_while_loading_title">Керування під час завантаження</string>
     <string name="player_appearance_controls_while_loading_subtitle">Показувати елементи керування до завершення завантаження відео</string>
     <string name="player_settings_autoplay_countdown_title">Затримка автовідтворення</string>
@@ -1651,7 +1651,7 @@
     <string name="no_match_found">Збігів не знайдено</string>
     <string name="recognition_error">Не вдалося розпізнати</string>
     <string name="try_again">Спробувати ще раз</string>
-    <string name="search_in_flow">Знайти у Mawja</string>
+    <string name="search_in_mawja">Знайти у Mawja</string>
     <string name="recognition_search_history">Пошук розпізнаних пісень</string>
     <string name="recognition_history_empty">Розпізнані пісні з’являться тут</string>
     <string name="recognition_clear_history">Очистити історію?</string>
@@ -1724,7 +1724,7 @@
     <string name="sync_error_peer_also_receive">Інший пристрій також налаштовано на отримання. Переведіть його в режим надсилання та спробуйте знову.</string>
     <string name="sync_error_qr_expired">Термін дії цього коду минув. Попросіть інший пристрій створити новий код. Якщо термін дії кодів постійно закінчується майже одразу, перевірте, чи правильно встановлено дату й час на обох пристроях.</string>
     <string name="sync_error_qr_wrong_version">Версія програми на іншому пристрої несумісна.</string>
-    <string name="sync_error_qr_not_flow">Це не схоже на коректні дані з’єднання Mawja.</string>
+    <string name="sync_error_qr_not_mawja">Це не схоже на коректні дані з’єднання Mawja.</string>
     <string name="sync_error_qr_bad_address">У даних з\'єднання відсутня дійсна мережева адреса.</string>
     <string name="player_settings_overlay_comments">Кнопка коментарів</string>
     <string name="player_settings_overlay_comments_subtitle">Відкривати коментарі на бічній панелі на весь екран</string>
@@ -1943,7 +1943,7 @@
     <string name="discord_presence_privacy_body">Mawja показує назву, автора, обкладинку та прогрес того, що ви відтворюєте. По стандарту вимкнено. Ваш токен Discord зашифровано й ніколи не записується в журнали.</string>
     <string name="discord_presence_risk_dialog_title">Приймати ризик для облікового запису Discord?</string>
     <string name="discord_presence_risk_accept">Я розумію, під\'єднати</string>
-    <string name="discord_error_open_flow">Відкрийте Mawja перед з\'єднанням з Discord.</string>
+    <string name="discord_error_open_mawja">Відкрийте Mawja перед з\'єднанням з Discord.</string>
     <string name="interface_mode_tv">ТВ</string>
     <string name="discord_account_fallback">Користувач Discord</string>
     <string name="settings_item_interface_mode">Режим інтерфейсу</string>
@@ -1969,7 +1969,7 @@
     <string name="ui_queued_for_download">В черзі завантажень</string>
     <string name="ui_downloading">Завантаження</string>
     <string name="ui_in_library">В бібліотеці</string>
-    <string name="ui_flow_logo">Логотип Mawja</string>
+    <string name="ui_mawja_logo">Логотип Mawja</string>
     <string name="about_creator_name">Omar Mahmoud</string>
     <string name="about_website_address">rx3c9.github.io/Mawja</string>
     <string name="about_reddit">Reddit</string>
@@ -2027,7 +2027,7 @@
     <string name="tv_music_no_lyrics">Текст не знацдео</string>
     <string name="tv_music_radio">Радіо</string>
     <string name="tv_settings_appearance">Вигляд</string>
-    <string name="tv_settings_flow_engine">Mawja Engine</string>
+    <string name="tv_settings_mawja_engine">Mawja Engine</string>
     <string name="tv_settings_sync">Синхронізувати пристрої</string>
     <string name="tv_guide_navigation_title">Навігація</string>
     <string name="tv_guide_playback_title">Відтворення</string>
@@ -2389,7 +2389,7 @@
     <string name="lyrics_adjust_sync">Налаштувати зміщення синхронізації</string>
     <string name="lyrics_sync_offset_value">%1$s с</string>
     <string name="import_success">%1$s успішно імпортовано</string>
-    <plurals name="deep_flow_duration_hours">
+    <plurals name="deep_mawja_duration_hours">
         <item quantity="one">%1$d година</item>
         <item quantity="few">%1$d години</item>
         <item quantity="many">%1$d годин</item>
@@ -2964,7 +2964,7 @@
     <string name="theme_desc_caffeine">Кавові відтінки, збалансовані вершками та еспресо.</string>
     <string name="theme_desc_claude">Теплі глиняні акценти на поверхнях, що нагадують папір.</string>
     <string name="onboarding_channels_results_header">Канали</string>
-    <string name="onboarding_import_source_flow">Резервна копія Mawja</string>
+    <string name="onboarding_import_source_mawja">Резервна копія Mawja</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">Тут усе необов’язкове. У налаштуваннях такий самий список імпортів.</string>
     <string name="onboarding_import_done">Імпортовано</string>
@@ -3553,7 +3553,7 @@
     <string name="settings_backup_tab_auto">Автоматично</string>
     <string name="settings_backup_full">Повна резервна копія</string>
     <string name="settings_backup_individual">Індивідуальні експорти</string>
-    <string name="settings_backup_restore_flow">Відновити з Mawja</string>
+    <string name="settings_backup_restore_mawja">Відновити з Mawja</string>
     <string name="settings_backup_source_youtube">YouTube і Google Takeout</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>
@@ -4211,9 +4211,9 @@
     <string name="discover_channels_title">Відкрийте для себе канали</string>
     <string name="discover_channels_summary">Знайдіть канали та підпишіться, як під час налаштування</string>
     <string name="discover_channels_suggested_footer">Канали, які ви переглядали кілька разів, не підписуючись на них.</string>
-    <string name="deep_flow_scrobble_title">Скроблити під час Deep Mawja</string>
+    <string name="deep_mawja_scrobble_title">Скроблити під час Deep Mawja</string>
     <string name="taste_learning_paused">Deep Mawja увімкнено, навчання призупинено</string>
-    <string name="deep_flow_scrobble_subtitle">Продовжувати надсилати прослуховування до Last.fm, Libre.fm і ListenBrainz</string>
+    <string name="deep_mawja_scrobble_subtitle">Продовжувати надсилати прослуховування до Last.fm, Libre.fm і ListenBrainz</string>
     <string name="mini_player_show">Показати меніпрогравач</string>
     <string name="player_settings_double_tap_seek_off">Вимк</string>
     <string name="player_settings_seek_zone_width">Ширина зони пошуку</string>
@@ -4262,7 +4262,7 @@
     <string name="font_import_unreadable">Не вдалося прочитати цей файл як шрифт</string>
     <string name="mark_as_unwatched">Позначити як не переглянуте</string>
     <string name="downloads_recover_title">Знайти завантаження з попереднього встановлення</string>
-    <string name="downloads_recover_body">Flow зберігає завантаження в Download/Flow і Music/Flow. Щоб переглянути файли, збережені там під час попереднього встановлення, надайте доступ до відео й аудіо.</string>
+    <string name="downloads_recover_body">Попередні версії зберігали завантаження в Download/Flow і Music/Flow. Щоб переглянути файли, збережені там попереднім встановленням, надайте доступ до відео й аудіо.</string>
     <string name="downloads_recover_allow">Надати дозвіл</string>
     <string name="downloads_recover_dismiss">Не зараз</string>
     <plurals name="downloads_recovered_count">
@@ -4366,6 +4366,6 @@
     <plurals name="search_watch_empty_unwatched">
         <item quantity="one">Тут немає непереглянутих відео</item>
     </plurals>
-    <string name="deep_flow_on_search_title">Показати у результатах пошуку</string>
-    <string name="deep_flow_on_search_subtitle">Перемикач «Deep Mawja» над останніми пошуковими запитами</string>
+    <string name="deep_mawja_on_search_title">Показати у результатах пошуку</string>
+    <string name="deep_mawja_on_search_subtitle">Перемикач «Deep Mawja» над останніми пошуковими запитами</string>
 </resources>

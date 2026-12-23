@@ -29,7 +29,7 @@ import app.mawja.android.ui.components.shared.MawjaSectionHeader
 import app.mawja.android.ui.components.shared.MawjaSegmentedGap
 import app.mawja.android.ui.components.shared.MediaArtistToggleRow
 import app.mawja.android.ui.components.shared.dismissKeyboardOnPress
-import app.mawja.android.ui.components.shared.flowSegmentShape
+import app.mawja.android.ui.components.shared.mawjaSegmentShape
 
 private val SectionTopPadding = 16.dp
 
@@ -95,7 +95,7 @@ private fun LazyListScope.artistSection(
             name = artist.name,
             thumbnailUrl = artist.thumbnailUrl,
             picked = artist.id in pickedIds,
-            shape = flowSegmentShape(index, artists.size),
+            shape = mawjaSegmentShape(index, artists.size),
             onToggle = { onToggle(artist, it) },
             modifier = Modifier.animateItem().padding(bottom = MawjaSegmentedGap),
         )

@@ -28,7 +28,7 @@ class MawjaTopBarTest {
     ) {
         composeRule.setContent {
             MaterialTheme {
-                ProvideFlowGlobalActions(
+                ProvideMawjaGlobalActions(
                     unreadNotifications = MutableStateFlow(unread),
                     onOpenNotifications = {},
                     onOpenSettings = {},

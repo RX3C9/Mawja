@@ -10,22 +10,22 @@ import javax.inject.Singleton
  */
 @Singleton
 class PrivacyGate internal constructor(
-    private val deepFlowActive: suspend () -> Boolean,
+    private val deepMawjaActive: suspend () -> Boolean,
     private val watchHistoryPaused: suspend () -> Boolean,
-    private val scrobbleDuringDeepFlow: suspend () -> Boolean,
+    private val scrobbleDuringDeepMawja: suspend () -> Boolean,
 ) {
     @Inject
     constructor(preferences: PlayerPreferences) : this(
-        deepFlowActive = preferences::isDeepFlowCurrentlyActive,
+        deepMawjaActive = preferences::isDeepMawjaCurrentlyActive,
         watchHistoryPaused = { preferences.watchHistoryPaused.first() },
-        scrobbleDuringDeepFlow = { preferences.deepFlowScrobble.first() },
+        scrobbleDuringDeepMawja = { preferences.deepMawjaScrobble.first() },
     )
 
     /** Deep Flow is on and its timer has not run out. */
-    suspend fun isDeepFlowActive(): Boolean = deepFlowActive()
+    suspend fun isDeepMawjaActive(): Boolean = deepMawjaActive()
 
     suspend fun isWatchHistoryPaused(): Boolean = watchHistoryPaused()
 
     /** Listens go to scrobbling services unless Deep Flow is on and the user kept them private. */
-    suspend fun allowsScrobbling(): Boolean = !deepFlowActive() || scrobbleDuringDeepFlow()
+    suspend fun allowsScrobbling(): Boolean = !deepMawjaActive() || scrobbleDuringDeepMawja()
 }

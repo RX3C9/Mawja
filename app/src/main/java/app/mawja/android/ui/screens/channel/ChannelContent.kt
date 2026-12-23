@@ -66,7 +66,7 @@ import app.mawja.android.ui.components.channel.ChannelTabItems
 import app.mawja.android.ui.components.channel.ChannelTabRow
 import app.mawja.android.ui.components.channel.CommunityPostCard
 import app.mawja.android.ui.components.channel.PostsPaneMaxWidth
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.shared.FeedShelfActions
 import app.mawja.android.ui.components.shared.FeedShelfSections
 import app.mawja.android.ui.components.shared.FeedShelfSlots
@@ -281,7 +281,7 @@ internal fun ChannelContent(
             // Off on a D-pad, which also stops focus at a row's edge from paging to the next tab.
             userScrollEnabled = !dpad,
         ) { page ->
-            val listPadding = PaddingValues(top = contentTopInset, bottom = flowBottomContentPadding())
+            val listPadding = PaddingValues(top = contentTopInset, bottom = mawjaBottomContentPadding())
             val tab = visibleTabs.getOrElse(page) { visibleTabs.first() }
 
             when {

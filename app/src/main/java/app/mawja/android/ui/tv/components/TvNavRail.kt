@@ -191,13 +191,13 @@ private fun TvRailItem(
 private fun TvRailLogo() {
     Box(modifier = Modifier.padding(start = 20.dp, top = 8.dp, bottom = 8.dp)) {
         Icon(
-            painter = painterResource(R.drawable.ic_flow_badge_shape),
+            painter = painterResource(R.drawable.ic_mawja_badge_shape),
             contentDescription = stringResource(R.string.app_name),
             tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.size(width = 40.dp, height = 30.dp),
         )
         Icon(
-            painter = painterResource(R.drawable.ic_flow_badge_glyph),
+            painter = painterResource(R.drawable.ic_mawja_badge_glyph),
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onPrimary,
             modifier = Modifier.size(width = 40.dp, height = 30.dp),

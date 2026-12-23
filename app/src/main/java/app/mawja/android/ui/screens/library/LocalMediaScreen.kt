@@ -58,10 +58,10 @@ import app.mawja.android.ui.components.shared.MawjaSelectionToolbar
 import app.mawja.android.ui.components.shared.MawjaSidePanes
 import app.mawja.android.ui.components.shared.MediaKind
 import app.mawja.android.ui.components.shared.dismissKeyboardOnPress
-import app.mawja.android.ui.components.shared.flowGridColumns
+import app.mawja.android.ui.components.shared.mawjaGridColumns
 import app.mawja.android.ui.components.shared.quickactions.QuickActionUndo
 import app.mawja.android.ui.components.shared.quickactions.sharedQuickActionsViewModel
-import app.mawja.android.ui.components.shared.rememberFlowPaneState
+import app.mawja.android.ui.components.shared.rememberMawjaPaneState
 import app.mawja.android.ui.components.shared.shareMediaFiles
 import app.mawja.android.ui.screens.music.sharedMusicPlayerViewModel
 
@@ -183,7 +183,7 @@ fun LocalMediaScreen(
         if (selectionMode) exitSelection() else viewModel.openFolder(null)
     }
 
-    val panes = rememberFlowPaneState()
+    val panes = rememberMawjaPaneState()
     val twoPaneFolders = state.selection.view == LocalView.FOLDERS && panes.showsSidePane
     val searching =
         state.selection.filters.query
@@ -196,7 +196,7 @@ fun LocalMediaScreen(
             openFolder == null -> state.folders.firstOrNull()?.let { viewModel.openFolder(it.id) }
         }
     }
-    val wideWindow = flowGridColumns(compact = 1, medium = 2, expanded = 2) > 1
+    val wideWindow = mawjaGridColumns(compact = 1, medium = 2, expanded = 2) > 1
     val asGrid = isVideos && (state.settings.videosAsGrid ?: wideWindow)
     val selection =
         LibrarySelection(selectionMode, selectedIds) { id ->

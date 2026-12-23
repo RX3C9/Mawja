@@ -9,7 +9,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 /**
- * The shared FLOW-SYNC/1 golden vectors (addendum §11), mirrored in
+ * The shared MAWJA-SYNC/1 golden vectors (addendum §11), mirrored in
  * `notes/sync/fixtures/golden_vectors.json`. Any drift in Android's HKDF, SAS, AES-GCM byte layout,
  * or canonical-JSON key ordering fails here; the desktop (Rust) asserts the **same** fixture, so the
  * union is the cross-platform anti-drift gate. Update only with a protocol version bump.

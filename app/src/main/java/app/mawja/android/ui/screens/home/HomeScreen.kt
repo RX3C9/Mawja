@@ -46,8 +46,8 @@ import app.mawja.android.data.local.PlayerPreferences
 import app.mawja.android.data.local.VideoHistoryEntry
 import app.mawja.android.data.model.Video
 import app.mawja.android.data.shorts.queue.ShortsQueueSource
-import app.mawja.android.player.DeepFlowManager
-import app.mawja.android.ui.components.layout.LocalFlowBottomInsets
+import app.mawja.android.player.DeepMawjaManager
+import app.mawja.android.ui.components.layout.LocalMawjaBottomInsets
 import app.mawja.android.ui.components.layout.floatAboveBottomChrome
 import app.mawja.android.ui.components.layout.topbar.MawjaTopBar
 import app.mawja.android.ui.components.rememberFeedGridLayout
@@ -78,7 +78,7 @@ fun HomeScreen(
     val homeFeedEnabled by preferences.homeFeedEnabled.collectAsStateWithLifecycle(initialValue = true)
     val refreshHomeOnReselect by preferences.refreshHomeOnReselect.collectAsStateWithLifecycle(initialValue = true)
     val showAppLogoIcon by preferences.showAppLogoIcon.collectAsStateWithLifecycle(initialValue = true)
-    val deepFlowActive by preferences.deepFlowActive.collectAsStateWithLifecycle(initialValue = false)
+    val deepMawjaActive by preferences.deepMawjaActive.collectAsStateWithLifecycle(initialValue = false)
 
     val gridStates = rememberHomeGridStates()
     val coroutineScope = rememberCoroutineScope()
@@ -106,24 +106,24 @@ fun HomeScreen(
     )
 
     val haptic = LocalHapticFeedback.current
-    val deepFlowLabel = stringResource(R.string.deep_flow_mode_title)
-    val toggleDeepFlow: () -> Unit = {
+    val deepMawjaLabel = stringResource(R.string.deep_mawja_mode_title)
+    val toggleDeepMawja: () -> Unit = {
         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-        coroutineScope.launch { DeepFlowManager.toggle(context) }
+        coroutineScope.launch { DeepMawjaManager.toggle(context) }
     }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
         contentWindowInsets = WindowInsets(0.dp),
         snackbarHost = {
-            SnackbarHost(snackbarHostState, Modifier.floatAboveBottomChrome(LocalFlowBottomInsets.current))
+            SnackbarHost(snackbarHostState, Modifier.floatAboveBottomChrome(LocalMawjaBottomInsets.current))
         },
         topBar = {
             MawjaTopBar(
                 title = {
                     Text(
                         stringResource(R.string.app_name_uppercase),
-                        modifier = Modifier.deepFlowLongPress(deepFlowLabel, toggleDeepFlow),
+                        modifier = Modifier.deepMawjaLongPress(deepMawjaLabel, toggleDeepMawja),
                         style =
                             MaterialTheme.typography.titleLarge.copy(
                                 fontWeight = FontWeight.ExtraBold,
@@ -135,8 +135,8 @@ fun HomeScreen(
                     if (showAppLogoIcon) {
                         {
                             MawjaHeaderLogoIcon(
-                                isDeepFlowActive = deepFlowActive,
-                                modifier = Modifier.size(32.dp).deepFlowLongPress(deepFlowLabel, toggleDeepFlow),
+                                isDeepMawjaActive = deepMawjaActive,
+                                modifier = Modifier.size(32.dp).deepMawjaLongPress(deepMawjaLabel, toggleDeepMawja),
                             )
                         }
                     } else {

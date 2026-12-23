@@ -368,7 +368,7 @@ dependencies {
     implementation(libs.ktor.serialization.kotlinx.json)
     implementation(libs.ktor.client.encoding)
 
-    // --- Device Sync (FLOW-SYNC/1) ---
+    // --- Device Sync (MAWJA-SYNC/1) ---
     implementation(libs.ktor.server.core) {
         exclude(group = "org.fusesource.jansi", module = "jansi")
     }
@@ -412,6 +412,10 @@ dependencies {
     implementation(libs.androidx.glance.appwidget)
     implementation(libs.androidx.glance.material3)
     implementation(libs.androidx.graphics.shapes)
+
+    // --- Nile Glass backdrop blur (premium themes, full effect budget, API 31+) ---
+    implementation(libs.haze)
+    implementation(libs.haze.blur)
 
     // --- Async & Utils ---
     implementation(libs.kotlinx.coroutines.android)

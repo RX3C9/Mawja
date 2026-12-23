@@ -26,7 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import app.mawja.android.ui.components.layout.rememberFlowPaneScaffoldDirective
+import app.mawja.android.ui.components.layout.rememberMawjaPaneScaffoldDirective
 import app.mawja.android.ui.components.settings.SettingsDestination
 import app.mawja.android.ui.components.settings.SettingsTarget
 import app.mawja.android.ui.components.shared.LocalDpadNavigation
@@ -52,7 +52,7 @@ fun SettingsHost(
     onOpenUpdate: () -> Unit,
     options: SettingsHostOptions = SettingsHostOptions(),
 ) {
-    val navigator = rememberListDetailPaneScaffoldNavigator<String>(scaffoldDirective = rememberFlowPaneScaffoldDirective())
+    val navigator = rememberListDetailPaneScaffoldNavigator<String>(scaffoldDirective = rememberMawjaPaneScaffoldDirective())
     val scope = rememberCoroutineScope()
     var stack by rememberSaveable { mutableStateOf(emptyList<String>()) }
     var startConsumed by rememberSaveable { mutableStateOf(false) }

@@ -33,7 +33,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.mawja.android.R
 import app.mawja.android.sync.SyncState
 import app.mawja.android.sync.protocol.SyncRole
-import app.mawja.android.ui.components.layout.LocalFlowBottomInsets
+import app.mawja.android.ui.components.layout.LocalMawjaBottomInsets
 import app.mawja.android.ui.components.layout.topbar.MawjaGlobalActionsMode
 import app.mawja.android.ui.components.layout.topbar.MawjaTopBar
 import app.mawja.android.ui.components.shared.dpadFocusOnEnter
@@ -175,7 +175,7 @@ fun SyncScreen(
                     .imePadding()
                     .verticalScroll(scrollState)
                     .padding(horizontal = 16.dp, vertical = 16.dp)
-                    .padding(bottom = LocalFlowBottomInsets.current.contentBottom),
+                    .padding(bottom = LocalMawjaBottomInsets.current.contentBottom),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             // Keyed on which step is showing, not on the state itself: `Transferring` changes on

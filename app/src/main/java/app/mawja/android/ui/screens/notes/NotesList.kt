@@ -37,7 +37,7 @@ import app.mawja.android.R
 import app.mawja.android.data.notes.Note
 import app.mawja.android.data.notes.NoteKind
 import app.mawja.android.data.notes.NoteMoments
-import app.mawja.android.ui.components.layout.flowContentPadding
+import app.mawja.android.ui.components.layout.mawjaContentPadding
 import app.mawja.android.ui.components.shared.ChannelAvatarImage
 import app.mawja.android.ui.components.shared.MawjaConnectedToggleGroup
 import app.mawja.android.ui.components.shared.MawjaEmptyState
@@ -120,7 +120,7 @@ internal fun NotesListPane(
             else -> {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = flowContentPadding(horizontal = 12.dp, top = 4.dp),
+                    contentPadding = mawjaContentPadding(horizontal = 12.dp, top = 4.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     items(state.visible, key = { it.key }) { note ->

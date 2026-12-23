@@ -18,8 +18,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.mawja.android.R
-import app.mawja.android.ui.components.layout.navigation.resolveDefaultFlowTab
-import app.mawja.android.ui.components.layout.navigation.visibleFlowTabs
+import app.mawja.android.ui.components.layout.navigation.resolveDefaultMawjaTab
+import app.mawja.android.ui.components.layout.navigation.visibleMawjaTabs
 import app.mawja.android.ui.components.settings.SettingsPage
 import app.mawja.android.ui.components.settings.switch
 import app.mawja.android.ui.screens.settings.index.NavigationBarIndex
@@ -38,8 +38,8 @@ internal fun NavigationBarScreen(
     val defaultIndex by viewModel.defaultNavTabIndex.collectAsStateWithLifecycle()
 
     val effectiveVisibility = visibility.copy(shorts = visibility.shorts && shortsContent)
-    val visibleTabs = visibleFlowTabs(order, effectiveVisibility)
-    val defaultTab = resolveDefaultFlowTab(defaultIndex, order, effectiveVisibility)
+    val visibleTabs = visibleMawjaTabs(order, effectiveVisibility)
+    val defaultTab = resolveDefaultMawjaTab(defaultIndex, order, effectiveVisibility)
     val shortsHiddenSummary = stringResource(R.string.settings_shorts_tab_disabled_summary)
 
     SettingsPage(

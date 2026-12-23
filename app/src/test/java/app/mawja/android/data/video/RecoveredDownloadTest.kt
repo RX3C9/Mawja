@@ -9,7 +9,7 @@ import app.mawja.android.data.video.downloader.tags.DownloadTags
 import org.junit.Test
 
 class RecoveredDownloadTest {
-    private val song = FoundFile("/Music/Flow/Artist - Album/05 - Song.m4a", "05 - Song.m4a", 4_000, 215_000, 42)
+    private val song = FoundFile("/Music/Mawja/Artist - Album/05 - Song.m4a", "05 - Song.m4a", 4_000, 215_000, 42)
     private val tags =
         DownloadTags(
             kind = DownloadKind.MUSIC,
@@ -45,7 +45,7 @@ class RecoveredDownloadTest {
 
     @Test
     fun `an untagged file gets a stable id from its path and its own title`() {
-        val file = FoundFile("/Download/Flow/clip.webm", "clip.webm", 1, 0, 0)
+        val file = FoundFile("/Download/Mawja/clip.webm", "clip.webm", 1, 0, 0)
 
         val (download, item) = RecoveredDownload.rows(file, null, title = null, artist = null, coverPath = null)
 

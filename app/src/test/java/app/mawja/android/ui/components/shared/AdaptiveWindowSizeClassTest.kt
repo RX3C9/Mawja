@@ -1,8 +1,6 @@
-/*
- * Copyright (C) 2025-2026 Flow | A-EDev
- *
- * This file is part of Flow (https://github.com/Flow-Tube/Flow).
- */
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2025-2026 A-EDev
+// Copyright (C) Mawja contributors. See NOTICE.md for original authors.
 
 package app.mawja.android.ui.components.shared
 
@@ -52,7 +50,7 @@ class AdaptiveWindowSizeClassTest {
             ) {
                 ProvideWindowSizeClass {
                     sizeClass = LocalWindowSizeClass.current
-                    gridColumns = flowGridColumns(compact = 2, medium = 3, expanded = 4)
+                    gridColumns = mawjaGridColumns(compact = 2, medium = 3, expanded = 4)
                 }
             }
         }

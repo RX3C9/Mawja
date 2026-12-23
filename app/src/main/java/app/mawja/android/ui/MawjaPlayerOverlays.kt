@@ -34,7 +34,7 @@ import app.mawja.android.player.EnhancedPlayerManager
 import app.mawja.android.player.GlobalPlayerState
 import app.mawja.android.ui.components.equalizer.LocalEqualizerState
 import app.mawja.android.ui.components.layout.MawjaBottomInsets
-import app.mawja.android.ui.components.layout.LocalFlowBottomInsets
+import app.mawja.android.ui.components.layout.LocalMawjaBottomInsets
 import app.mawja.android.ui.components.music.sheet.LocalMusicMenus
 import app.mawja.android.ui.components.music.sheet.MusicMenuSheets
 import app.mawja.android.ui.components.music.sheet.MusicMenus
@@ -230,7 +230,7 @@ internal fun MawjaPlayerOverlays(
         LocalMediaOpenOrigins provides openOrigins,
         LocalMusicMenus provides musicMenus,
         LocalEqualizerState provides equalizerState,
-        LocalFlowBottomInsets provides bottomInsets,
+        LocalMawjaBottomInsets provides bottomInsets,
     ) {
         VideoPlayerHost(
             video = activeVideo,

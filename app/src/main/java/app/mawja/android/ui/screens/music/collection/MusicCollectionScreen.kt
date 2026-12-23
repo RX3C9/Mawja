@@ -42,7 +42,7 @@ import app.mawja.android.ui.components.shared.MawjaSelectionToolbar
 import app.mawja.android.ui.components.shared.MawjaSidePanes
 import app.mawja.android.ui.components.shared.MawjaSortChip
 import app.mawja.android.ui.components.shared.quickactions.sharedQuickActionsViewModel
-import app.mawja.android.ui.components.shared.rememberFlowPaneState
+import app.mawja.android.ui.components.shared.rememberMawjaPaneState
 import app.mawja.android.ui.components.shared.rememberReorderableLazyListState
 import app.mawja.android.ui.components.shared.rememberShareLinksWithoutText
 import app.mawja.android.utils.PLAYLIST_FILE_MIME_TYPE
@@ -134,7 +134,7 @@ private fun CollectionContent(
     var selectedKeys by rememberSaveable { mutableStateOf<Set<String>?>(null) }
     val isSearching = searchQuery != null
     val listState = rememberLazyListState()
-    val panes = rememberFlowPaneState()
+    val panes = rememberMawjaPaneState()
     val twoPane = panes.showsSidePane
 
     val sorted =

@@ -33,7 +33,7 @@ import app.mawja.android.data.music.model.MusicTrack
 import app.mawja.android.data.stats.RecapPeriod
 import app.mawja.android.data.video.DownloadedVideo
 import app.mawja.android.ui.OnTabReselected
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.layout.navigation.MawjaTab
 import app.mawja.android.ui.components.layout.topbar.MawjaTopBar
 import app.mawja.android.ui.components.library.LibraryNavigationRow
@@ -114,7 +114,7 @@ fun LibraryScreen(
                     .fillMaxSize()
                     .padding(padding)
                     .background(MaterialTheme.colorScheme.background),
-            contentPadding = PaddingValues(top = ListVerticalPadding, bottom = flowBottomContentPadding(ListVerticalPadding)),
+            contentPadding = PaddingValues(top = ListVerticalPadding, bottom = mawjaBottomContentPadding(ListVerticalPadding)),
             verticalArrangement = Arrangement.spacedBy(ShelfSpacing),
         ) {
             item(key = "recap", contentType = "recap") {

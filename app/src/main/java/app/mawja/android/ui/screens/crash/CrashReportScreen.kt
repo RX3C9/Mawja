@@ -51,7 +51,7 @@ import androidx.compose.ui.unit.dp
 import app.mawja.android.R
 import app.mawja.android.ui.components.shared.MawjaActionButton
 import app.mawja.android.ui.components.shared.MawjaMaxContentWidth
-import app.mawja.android.ui.components.shared.flowActionShape
+import app.mawja.android.ui.components.shared.mawjaActionShape
 import kotlinx.coroutines.launch
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -63,7 +63,7 @@ private val Spacing = 12.dp
 private val CardPadding = 16.dp
 private val LabelWidth = 88.dp
 private val BarPadding = 20.dp
-private const val CLIP_LABEL = "Flow crash report"
+private const val CLIP_LABEL = "Mawja crash report"
 
 /**
  * Shown instead of the app after a crash: what happened in plain terms first, the full report
@@ -154,7 +154,7 @@ fun CrashReportScreen(
 @Composable
 private fun CrashHeader() {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing)) {
-        Surface(shape = flowActionShape(), color = MaterialTheme.colorScheme.errorContainer, modifier = Modifier.size(IconContainerSize)) {
+        Surface(shape = mawjaActionShape(), color = MaterialTheme.colorScheme.errorContainer, modifier = Modifier.size(IconContainerSize)) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(
                     Icons.Outlined.BugReport,

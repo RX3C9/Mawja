@@ -74,7 +74,7 @@ import app.mawja.android.ui.components.shared.MawjaSelectionToolbar
 import app.mawja.android.ui.components.shared.MawjaSortChip
 import app.mawja.android.ui.components.shared.MediaKind
 import app.mawja.android.ui.components.shared.dismissKeyboardOnPress
-import app.mawja.android.ui.components.shared.flowGridColumns
+import app.mawja.android.ui.components.shared.mawjaGridColumns
 
 @Composable
 fun DownloadsScreen(
@@ -262,7 +262,7 @@ fun DownloadsScreen(
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                     )
                 }
-                val musicColumns = flowGridColumns(compact = 1, medium = 1, expanded = 2)
+                val musicColumns = mawjaGridColumns(compact = 1, medium = 1, expanded = 2)
                 Crossfade(
                     targetState = selectedKind,
                     animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),

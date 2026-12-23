@@ -50,10 +50,10 @@ import app.mawja.android.ui.components.shared.MawjaRowGroup
 import app.mawja.android.ui.components.shared.MawjaSectionHeader
 import app.mawja.android.ui.components.shared.MawjaSheetHeader
 import app.mawja.android.ui.components.shared.MawjaSheetPresenter
-import app.mawja.android.ui.components.shared.LocalFlowSheetPresenter
+import app.mawja.android.ui.components.shared.LocalMawjaSheetPresenter
 import app.mawja.android.ui.components.shared.connectedButtonShapes
-import app.mawja.android.ui.components.shared.flowRowGroupShape
-import app.mawja.android.ui.components.shared.rememberFlowSheetState
+import app.mawja.android.ui.components.shared.mawjaRowGroupShape
+import app.mawja.android.ui.components.shared.rememberMawjaSheetState
 import kotlinx.coroutines.launch
 
 /** The values every quick actions sheet shares. */
@@ -94,7 +94,7 @@ class QuickActionsSheetController internal constructor(
  * A media item's menu: an M3 modal sheet that opens half way when its content is taller than half
  * the screen and expands as it is dragged or scrolled up. Every way out animates the sheet away.
  * [page] names the page on show, so switching pages keeps one sheet and resets its scroll; on a page
- * ([onBack] set) back returns to the menu instead of closing it. A [LocalFlowSheetPresenter] shows
+ * ([onBack] set) back returns to the menu instead of closing it. A [LocalMawjaSheetPresenter] shows
  * the same content its own way instead.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -105,12 +105,12 @@ fun QuickActionsSheet(
     onBack: (() -> Unit)? = null,
     content: @Composable ColumnScope.(QuickActionsSheetController) -> Unit,
 ) {
-    val presenter = LocalFlowSheetPresenter.current
+    val presenter = LocalMawjaSheetPresenter.current
     if (presenter != null) {
         PresentedQuickActionsSheet(presenter, onDismiss, page, onBack, content)
         return
     }
-    val sheetState = rememberFlowSheetState(skipPartiallyExpanded = false)
+    val sheetState = rememberMawjaSheetState(skipPartiallyExpanded = false)
     val scope = rememberCoroutineScope()
     val latestOnDismiss by rememberUpdatedState(onDismiss)
     val controller =
@@ -328,7 +328,7 @@ fun QuickActionsGroup(
     if (title != null) MawjaSectionHeader(text = title)
     MawjaRowGroup {
         rows.forEachIndexed { index, row ->
-            key(row.key) { row.content(flowRowGroupShape(index = index, count = rows.size)) }
+            key(row.key) { row.content(mawjaRowGroupShape(index = index, count = rows.size)) }
         }
     }
 }

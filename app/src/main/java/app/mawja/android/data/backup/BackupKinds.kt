@@ -21,16 +21,16 @@ enum class ExportKind(
     private val extension: String,
     private val timestamped: Boolean = true,
 ) {
-    MASTER(R.string.master_backup_title, R.string.master_backup_subtitle, ZIP, "flow_master_backup", "zip"),
-    APP_DATA(R.string.export_app_data_title, R.string.export_app_data_desc, JSON, "flow_backup", "json"),
-    ENGINE(R.string.export_engine_data, R.string.export_engine_data_subtitle, JSON, "flow_engine", "json"),
-    MUSIC_BRAIN(R.string.export_music_brain_title, R.string.export_music_brain_desc, JSON, "flow_music_brain", "json"),
+    MASTER(R.string.master_backup_title, R.string.master_backup_subtitle, ZIP, "mawja_master_backup", "zip"),
+    APP_DATA(R.string.export_app_data_title, R.string.export_app_data_desc, JSON, "mawja_backup", "json"),
+    ENGINE(R.string.export_engine_data, R.string.export_engine_data_subtitle, JSON, "mawja_engine", "json"),
+    MUSIC_BRAIN(R.string.export_music_brain_title, R.string.export_music_brain_desc, JSON, "mawja_music_brain", "json"),
     NEWPIPE_SUBSCRIPTIONS(R.string.export_newpipe_subs_title, R.string.export_newpipe_subs_desc, JSON, "newpipe_subscriptions", "json"),
     WATCH_HISTORY(
         R.string.export_watch_history_title,
         R.string.export_watch_history_desc,
         JSON,
-        "flow-watch-history",
+        "mawja-watch-history",
         "json",
         timestamped = false,
     ),
@@ -62,7 +62,7 @@ enum class ImportKind(
     val mimeTypes: Array<String>,
     val takesSeveralFiles: Boolean = false,
 ) {
-    FLOW_BACKUP(R.string.import_flow_backup_item_title, R.string.import_flow_backup_desc, arrayOf(JSON)),
+    MAWJA_BACKUP(R.string.import_mawja_backup_item_title, R.string.import_mawja_backup_desc, arrayOf(JSON)),
     MASTER(R.string.import_master_backup_title, R.string.import_master_backup_desc, arrayOf(ZIP, BINARY)),
     ENGINE(R.string.import_engine_data, R.string.import_engine_data_desc, arrayOf(JSON)),
     MUSIC_BRAIN(R.string.import_music_brain_title, R.string.import_music_brain_desc, arrayOf(JSON)),
@@ -105,7 +105,7 @@ enum class ImportKind(
         coordinator: BackupCoordinator,
         uri: Uri,
     ) = when (this) {
-        FLOW_BACKUP -> coordinator.importFlowBackup(uri)
+        MAWJA_BACKUP -> coordinator.importMawjaBackup(uri)
         MASTER -> coordinator.importMaster(uri)
         ENGINE -> coordinator.importEngine(uri)
         MUSIC_BRAIN -> coordinator.importMusicBrain(uri)

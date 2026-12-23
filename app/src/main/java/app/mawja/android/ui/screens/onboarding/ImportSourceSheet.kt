@@ -17,8 +17,8 @@ import app.mawja.android.data.backup.ImportSource
 import app.mawja.android.ui.components.shared.MawjaNavRow
 import app.mawja.android.ui.components.shared.MawjaRowGroup
 import app.mawja.android.ui.components.shared.MawjaSheetHeader
-import app.mawja.android.ui.components.shared.flowRowGroupShape
-import app.mawja.android.ui.components.shared.rememberFlowSheetState
+import app.mawja.android.ui.components.shared.mawjaRowGroupShape
+import app.mawja.android.ui.components.shared.rememberMawjaSheetState
 
 private val SheetBottomPadding = 16.dp
 
@@ -32,7 +32,7 @@ internal fun ImportSourceSheet(
 ) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberFlowSheetState(),
+        sheetState = rememberMawjaSheetState(),
         containerColor = MaterialTheme.colorScheme.surface,
     ) {
         MawjaSheetHeader(
@@ -47,7 +47,7 @@ internal fun ImportSourceSheet(
                     supportingText = stringResource(kind.descriptionRes),
                     leadingIcon = Icons.Outlined.FileOpen,
                     showChevron = false,
-                    shape = flowRowGroupShape(index, source.kinds.size),
+                    shape = mawjaRowGroupShape(index, source.kinds.size),
                     onClick = { onImport(kind) },
                 )
             }

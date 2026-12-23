@@ -1,9 +1,7 @@
-/*
- * Copyright (C) 2025-2026 Flow | A-EDev
- *
- * This file is part of Flow (https://github.com/Flow-Tube/Flow).
- * Test-source-set only — never shipped in the APK.
- */
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2025-2026 A-EDev
+// Copyright (C) Mawja contributors. See NOTICE.md for original authors.
+// Test-source-set only — never shipped in the APK.
 
 package app.mawja.android.data.recommendation.eval
 

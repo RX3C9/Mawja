@@ -18,7 +18,7 @@ import app.mawja.android.data.music.model.MusicTrack
 import app.mawja.android.ui.components.music.header.MusicSectionAction
 import app.mawja.android.ui.components.music.header.MusicSectionHeader
 import app.mawja.android.ui.components.music.item.MusicTrackItem
-import app.mawja.android.ui.components.shared.flowLaneItemWidth
+import app.mawja.android.ui.components.shared.mawjaLaneItemWidth
 import app.mawja.android.ui.theme.Dimensions
 
 private val MediaRowMaxWidth = 380.dp
@@ -37,7 +37,7 @@ fun MediaTrackListSection(
     modifier: Modifier = Modifier,
     downloadedTrackIds: Set<String> = emptySet(),
 ) {
-    val rowWidth = flowLaneItemWidth(maxWidth = MediaRowMaxWidth, peek = MediaRowPeek)
+    val rowWidth = mawjaLaneItemWidth(maxWidth = MediaRowMaxWidth, peek = MediaRowPeek)
 
     Column(modifier = modifier.fillMaxWidth()) {
         MusicSectionHeader(title = title, action = MusicSectionAction.PlayAll(onPlayAll))

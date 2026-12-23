@@ -35,9 +35,9 @@ import app.mawja.android.data.music.model.MusicTrack
 import app.mawja.android.data.music.model.audioMusicOnly
 import app.mawja.android.innertube.pages.MoodAndGenres
 import app.mawja.android.ui.TabScrollEventBus
-import app.mawja.android.ui.components.layout.LocalFlowBottomInsets
+import app.mawja.android.ui.components.layout.LocalMawjaBottomInsets
 import app.mawja.android.ui.components.layout.floatAboveBottomChrome
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.layout.topbar.MawjaTopBar
 import app.mawja.android.ui.components.music.section.HomeSectionType
 import app.mawja.android.ui.components.music.section.MusicHomeLibrary
@@ -147,7 +147,7 @@ fun EnhancedMusicScreen(
     }
     val musicMenus = LocalMusicMenus.current
 
-    val bottomInsets = LocalFlowBottomInsets.current
+    val bottomInsets = LocalMawjaBottomInsets.current
 
     Scaffold(
         topBar = {
@@ -225,7 +225,7 @@ fun EnhancedMusicScreen(
                         LazyColumn(
                             state = musicListState,
                             modifier = Modifier.fillMaxSize(),
-                            contentPadding = PaddingValues(bottom = flowBottomContentPadding(FeedBottomClearance)),
+                            contentPadding = PaddingValues(bottom = mawjaBottomContentPadding(FeedBottomClearance)),
                         ) {
                             musicHomeFeed(
                                 uiState = uiState,

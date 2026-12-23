@@ -37,6 +37,16 @@ internal object AppearanceIndex {
             destination = page,
             availability = SettingAvailability.NotOnTv,
         )
+    val cinematicIntro =
+        SettingEntry(
+            key = "appearance.cinematic_intro",
+            title = R.string.settings_item_cinematic_intro,
+            summary = R.string.settings_item_cinematic_intro_subtitle,
+            keywords = R.string.settings_keywords_cinematic_intro,
+            section = R.string.settings_section_style,
+            destination = page,
+            availability = SettingAvailability.NotOnTv,
+        )
     val interfaceMode =
         SettingEntry(
             key = "appearance.interface_mode",
@@ -132,6 +142,7 @@ internal object AppearanceIndex {
             appIcon,
             uiSounds,
             uiSoundPack,
+            cinematicIntro,
             interfaceMode,
             homeViewMode,
             homeColumns,

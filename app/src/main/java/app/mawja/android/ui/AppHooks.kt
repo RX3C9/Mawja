@@ -42,7 +42,7 @@ fun HandlePendingRoute(
         pendingRoute?.let { route ->
             navController.awaitGraph()
             onBeforeNavigate()
-            val tab = flowTabForRoute(route)
+            val tab = mawjaTabForRoute(route)
             when {
                 tab != null -> navController.navigateToTab(tab, startRoute)
                 navController.currentBackStackEntry?.destination?.route != route -> navController.navigate(route)

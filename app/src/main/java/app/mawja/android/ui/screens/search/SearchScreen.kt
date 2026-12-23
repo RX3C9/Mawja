@@ -161,8 +161,8 @@ fun SearchScreen(
                     onFill = state.textFieldState::setTextAndPlaceCursorAtEnd,
                     onDeleteHistoryItem = state::deleteHistoryItem,
                     onClearHistory = state::clearHistory,
-                    deepFlow = state.deepFlow,
-                    onDeepFlowChange = state::setDeepFlowEnabled,
+                    deepMawja = state.deepMawja,
+                    onDeepMawjaChange = state::setDeepMawjaEnabled,
                 )
                 return@Column
             }

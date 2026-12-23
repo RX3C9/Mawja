@@ -7,7 +7,7 @@ import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.SecretKeySpec
 
 /**
- * FLOW-SYNC/1 cryptography. Implements the byte-exact scheme so that frames sealed by the Rust desktop
+ * MAWJA-SYNC/1 cryptography. Implements the byte-exact scheme so that frames sealed by the Rust desktop
  * (RustCrypto `aes-gcm` / `hkdf` / `hmac`) open here and vice-versa.
  *
  * Primitives (all standard JCE, hardware-accelerated where available):
@@ -24,7 +24,10 @@ object SyncCrypto {
     const val TAG_LEN = 16
     const val GCM_TAG_BITS = 128
 
-    /** HKDF info labels — exact ASCII bytes */
+    /**
+     * HKDF info labels — exact ASCII bytes. They are frozen wire constants shared with every peer that
+     * speaks MAWJA-SYNC/1 (older builds and the desktop app); changing a byte breaks pairing.
+     */
     private val INFO_H2C = "flow-sync/1 host->client".toByteArray(Charsets.US_ASCII)
     private val INFO_C2H = "flow-sync/1 client->host".toByteArray(Charsets.US_ASCII)
     private val LABEL_SAS = "flow-sync/1 sas".toByteArray(Charsets.US_ASCII)

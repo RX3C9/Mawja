@@ -19,10 +19,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.mawja.android.R
+import app.mawja.android.ui.components.motion.mawjaCardTilt
 import app.mawja.android.ui.components.shared.MediaIconBadge
 import app.mawja.android.ui.components.shared.MediaThumbnail
 import app.mawja.android.ui.components.shared.MediaThumbnailDefaults
 import app.mawja.android.ui.components.shared.VideoStatusBadge
+import app.mawja.android.ui.theme.EffectLevel
+import app.mawja.android.ui.theme.LocalEffectLevel
 
 /**
  * A card's thumbnail: the shared [MediaThumbnail] with the status, reminder and DeArrow badges on it.
@@ -48,9 +51,10 @@ internal fun VideoCardThumbnail(
         shape = shape,
         showWatchProgress = LocalVideoCardPreferences.current.showWatchProgress,
         onModelLoaded = state.deArrowFrameUrl?.let { frame -> { loaded -> deArrowFrameShown = loaded == frame } },
-        // Mawja look: thumbnails float on a soft layered shadow tinted with the theme accent.
+        // Mawja look: thumbnails float on a soft layered shadow tinted with the theme accent. At the full
+        // effect budget a resting finger also tilts the card (the layer sits before the shadow so both lean).
         modifier =
-            modifier.shadow(
+            modifier.mawjaCardTilt(enabled = LocalEffectLevel.current == EffectLevel.FULL).shadow(
                 elevation = ThumbnailElevation,
                 shape = shape,
                 ambientColor = Color.Black.copy(alpha = 0.28f),

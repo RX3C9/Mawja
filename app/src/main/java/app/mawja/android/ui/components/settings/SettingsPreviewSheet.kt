@@ -25,7 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import app.mawja.android.ui.components.shared.MawjaSheetHeader
-import app.mawja.android.ui.components.shared.rememberFlowSheetState
+import app.mawja.android.ui.components.shared.rememberMawjaSheetState
 
 private val OptionHorizontalPadding = 24.dp
 private val OptionVerticalPadding = 12.dp
@@ -50,7 +50,7 @@ fun <T> SettingsPreviewSheet(
 ) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberFlowSheetState(),
+        sheetState = rememberMawjaSheetState(),
         containerColor = MaterialTheme.colorScheme.surface,
     ) {
         MawjaSheetHeader(title = title, subtitle = subtitle, onClose = onDismiss, showDragHandle = false)

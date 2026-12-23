@@ -11,7 +11,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.mawja.android.ui.components.shared.MawjaSectionHeader
 import app.mawja.android.ui.components.shared.MawjaSegmentedGap
-import app.mawja.android.ui.components.shared.flowRowGroupShape
+import app.mawja.android.ui.components.shared.mawjaRowGroupShape
 
 internal val SettingsRowGap = MawjaSegmentedGap
 private val GroupHeaderTopPadding = 8.dp
@@ -78,7 +78,7 @@ class SettingsListScope internal constructor(
         if (header != null) header(key = key, text = header)
         built.forEachIndexed { index, row ->
             lazy.item(key = keys.add(row.key)) {
-                val shape = flowRowGroupShape(index = index, count = built.size)
+                val shape = mawjaRowGroupShape(index = index, count = built.size)
                 SettingsColumnFrame(Modifier.padding(horizontal = SettingsHorizontalPadding)) {
                     SettingsHighlightFrame(key = row.key, shape = shape) { row.content(shape) }
                 }

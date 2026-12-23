@@ -28,22 +28,23 @@ import androidx.navigation.compose.rememberNavController
 import app.mawja.android.MainActivity
 import app.mawja.android.data.local.PlayerPreferences
 import app.mawja.android.data.recommendation.MawjaNeuroEngine
-import app.mawja.android.player.DeepFlowManager
+import app.mawja.android.player.DeepMawjaManager
 import app.mawja.android.player.EnhancedMusicPlayerManager
 import app.mawja.android.player.EnhancedPlayerManager
 import app.mawja.android.player.GlobalPlayerState
 import app.mawja.android.player.SleepTimerManager
 import app.mawja.android.ui.components.equalizer.LocalEqualizerState
 import app.mawja.android.ui.components.layout.MawjaBottomInsets
-import app.mawja.android.ui.components.layout.LocalFlowBottomInsets
+import app.mawja.android.ui.components.layout.LocalMawjaBottomInsets
 import app.mawja.android.ui.components.layout.navigation.MawjaNavigationChrome
 import app.mawja.android.ui.components.layout.navigation.MawjaNavigationDefaults
 import app.mawja.android.ui.components.layout.navigation.NavigationVisibility
-import app.mawja.android.ui.components.layout.navigation.flowUsesNavigationRail
-import app.mawja.android.ui.components.layout.navigation.rememberFlowNavigationScrollState
-import app.mawja.android.ui.components.layout.navigation.resolveDefaultFlowTab
-import app.mawja.android.ui.components.layout.navigation.visibleFlowTabs
-import app.mawja.android.ui.components.layout.topbar.ProvideFlowGlobalActions
+import app.mawja.android.ui.components.layout.navigation.mawjaUsesNavigationRail
+import app.mawja.android.ui.components.layout.navigation.rememberMawjaNavigationScrollState
+import app.mawja.android.ui.components.layout.navigation.resolveDefaultMawjaTab
+import app.mawja.android.ui.components.layout.navigation.visibleMawjaTabs
+import app.mawja.android.ui.components.layout.topbar.ProvideMawjaGlobalActions
+import app.mawja.android.ui.components.motion.LocalMawjaSharedTransitionScope
 import app.mawja.android.ui.components.music.common.ProvideMusicPlaybackState
 import app.mawja.android.ui.components.music.sheet.LocalMusicMenus
 import app.mawja.android.ui.components.music.sheet.rememberMusicMenus
@@ -122,8 +123,8 @@ fun MawjaApp(
             search = isSearchNavigationEnabled,
             categories = isCategoriesNavigationEnabled,
         )
-    val navigationTabs = remember(navTabOrder, navigationVisibility) { visibleFlowTabs(navTabOrder, navigationVisibility) }
-    val defaultTab = resolveDefaultFlowTab(defaultNavTabIndex, navTabOrder, navigationVisibility)
+    val navigationTabs = remember(navTabOrder, navigationVisibility) { visibleMawjaTabs(navTabOrder, navigationVisibility) }
+    val defaultTab = resolveDefaultMawjaTab(defaultNavTabIndex, navTabOrder, navigationVisibility)
     val defaultStartRoute = defaultTab.route
 
     // Mini Player Customizations
@@ -141,7 +142,7 @@ fun MawjaApp(
     var needsOnboarding by remember { mutableStateOf<Boolean?>(null) }
 
     LaunchedEffect(Unit) {
-        DeepFlowManager.initialize(context)
+        DeepMawjaManager.initialize(context)
         val bypass = activity?.intent?.getBooleanExtra(MainActivity.EXTRA_BENCHMARK_BYPASS_ONBOARDING, false) == true
         // A viewer who is past onboarding never waits for the engine here; everyone else asks it (#1301).
         needsOnboarding =
@@ -188,9 +189,9 @@ fun MawjaApp(
         app.mawja.android.resume.InstantResume.recordPage(entry.destination.route, args)
     }
     val statusBarHero = remember { StatusBarHeroState() }
-    val currentTab = currentEntry?.flowTab()
-    val selectedTab by rememberSelectedFlowTab(navController, defaultTab)
-    val usesNavigationRail = flowUsesNavigationRail()
+    val currentTab = currentEntry?.mawjaTab()
+    val selectedTab by rememberSelectedMawjaTab(navController, defaultTab)
+    val usesNavigationRail = mawjaUsesNavigationRail()
     var navigationRailWidth by remember { mutableStateOf(0.dp) }
     var navigationBarHeight by remember { mutableStateOf(MawjaNavigationDefaults.BarHeight) }
 
@@ -203,7 +204,7 @@ fun MawjaApp(
     )
 
     val navScrollState =
-        rememberFlowNavigationScrollState(
+        rememberMawjaNavigationScrollState(
             hideOnScroll = bottomNavHideOnScroll,
             routeKey = currentRoute.value,
             locked = currentRoute.value == SHORTS_ROUTE_KEY,
@@ -468,7 +469,7 @@ fun MawjaApp(
                         } else {
                             androidx.compose.material3.MaterialTheme.colorScheme.background
                         },
-                    // Pages run under the bottom chrome and clear it themselves through LocalFlowBottomInsets.
+                    // Pages run under the bottom chrome and clear it themselves through LocalMawjaBottomInsets.
                     contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
                 ) { paddingValues ->
                     val layoutDirection = LocalLayoutDirection.current
@@ -497,7 +498,7 @@ fun MawjaApp(
                                 homeViewModel.initialize(context.applicationContext)
                             }
 
-                            ProvideFlowGlobalActions(
+                            ProvideMawjaGlobalActions(
                                 unreadNotifications = notificationViewModel.unreadCount,
                                 onOpenNotifications = { navController.navigate("notifications") },
                                 onOpenSettings = { navController.navigate("settings") },
@@ -507,33 +508,39 @@ fun MawjaApp(
                                     LocalMediaOpenOrigins provides mediaOpenOrigins,
                                     LocalMusicMenus provides musicMenus,
                                     LocalEqualizerState provides equalizerViewModel.state,
-                                    LocalFlowBottomInsets provides bottomInsets,
+                                    LocalMawjaBottomInsets provides bottomInsets,
                                     LocalStatusBarHero provides statusBarHero,
                                 ) {
-                                    NavHost(
-                                        navController = navController,
-                                        startDestination = if (needsOnboarding == true) "onboarding" else defaultStartRoute,
-                                        enterTransition = MawjaNavTransitions.enter,
-                                        exitTransition = MawjaNavTransitions.exit,
-                                        popEnterTransition = MawjaNavTransitions.popEnter,
-                                        popExitTransition = MawjaNavTransitions.popExit,
-                                        predictivePopEnterTransition = MawjaNavTransitions.predictivePopEnter,
-                                        predictivePopExitTransition = MawjaNavTransitions.predictivePopExit,
-                                    ) {
-                                        flowAppGraph(
-                                            navController = navController,
-                                            mediaNavigator = mediaNavigator,
-                                            currentRoute = currentRoute,
-                                            playerSheetState = playerSheetState,
-                                            musicPlayerSheetState = musicPlayerSheetState,
-                                            homeViewModel = homeViewModel,
-                                            playerViewModel = playerViewModel,
-                                            playerUiStateResult = playerUiStateResult,
-                                            playerVisibleState = playerVisibleState,
-                                            disableShortsPlayer = disableShortsPlayer,
-                                            defaultStartRoute = defaultStartRoute,
-                                            onMusicStarted = onMusicStarted,
-                                        )
+                                    // Nile shared hero (FULL only, see motion/SharedHero.kt): no modifier, so it
+                                    // lays the NavHost out exactly as before.
+                                    SharedTransitionLayout {
+                                        CompositionLocalProvider(LocalMawjaSharedTransitionScope provides this) {
+                                            NavHost(
+                                                navController = navController,
+                                                startDestination = if (needsOnboarding == true) "onboarding" else defaultStartRoute,
+                                                enterTransition = MawjaNavTransitions.enter,
+                                                exitTransition = MawjaNavTransitions.exit,
+                                                popEnterTransition = MawjaNavTransitions.popEnter,
+                                                popExitTransition = MawjaNavTransitions.popExit,
+                                                predictivePopEnterTransition = MawjaNavTransitions.predictivePopEnter,
+                                                predictivePopExitTransition = MawjaNavTransitions.predictivePopExit,
+                                            ) {
+                                                mawjaAppGraph(
+                                                    navController = navController,
+                                                    mediaNavigator = mediaNavigator,
+                                                    currentRoute = currentRoute,
+                                                    playerSheetState = playerSheetState,
+                                                    musicPlayerSheetState = musicPlayerSheetState,
+                                                    homeViewModel = homeViewModel,
+                                                    playerViewModel = playerViewModel,
+                                                    playerUiStateResult = playerUiStateResult,
+                                                    playerVisibleState = playerVisibleState,
+                                                    disableShortsPlayer = disableShortsPlayer,
+                                                    defaultStartRoute = defaultStartRoute,
+                                                    onMusicStarted = onMusicStarted,
+                                                )
+                                            }
+                                        }
                                     }
                                 }
                             }

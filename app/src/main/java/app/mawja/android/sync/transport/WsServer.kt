@@ -1,5 +1,6 @@
 package app.mawja.android.sync.transport
 
+import app.mawja.android.sync.qr.SyncPaths
 import io.ktor.server.application.install
 import io.ktor.server.cio.CIO
 import io.ktor.server.engine.EmbeddedServer
@@ -34,16 +35,19 @@ class WsServer {
                     timeoutMillis = PING_TIMEOUT_MS
                 }
                 routing {
-                    webSocket(QrPath.PATH) {
-                        val conn = KtorServerConnection(this)
-                        if (!connectionDeferred.isCompleted) connectionDeferred.complete(conn)
-                        try {
-                            for (frame in incoming) {
-                                if (frame is Frame.Binary) conn.deliver(frame.readBytes())
+                    // Older builds and the desktop dial the legacy path, so the host answers both.
+                    SyncPaths.ALL.forEach { path ->
+                        webSocket(path) {
+                            val conn = KtorServerConnection(this)
+                            if (!connectionDeferred.isCompleted) connectionDeferred.complete(conn)
+                            try {
+                                for (frame in incoming) {
+                                    if (frame is Frame.Binary) conn.deliver(frame.readBytes())
+                                }
+                            } catch (_: Throwable) {
+                            } finally {
+                                conn.onClosed()
                             }
-                        } catch (_: Throwable) {
-                        } finally {
-                            conn.onClosed()
                         }
                     }
                 }
@@ -62,10 +66,6 @@ class WsServer {
     fun stop() {
         runCatching { server?.stop(0, 0) }
         server = null
-    }
-
-    private object QrPath {
-        const val PATH = "/flow-sync"
     }
 
     private companion object {

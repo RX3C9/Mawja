@@ -38,7 +38,7 @@ import app.mawja.android.data.model.Video
 import app.mawja.android.data.shorts.queue.ShortsQueueSource
 import app.mawja.android.ui.components.FEED_MAX_AUTO_COLUMNS
 import app.mawja.android.ui.components.FeedCardMinWidth
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.rememberFeedGridLayout
 import app.mawja.android.ui.components.shared.MawjaFilterChip
 import app.mawja.android.ui.components.shared.MawjaPullToRefreshBox
@@ -113,7 +113,7 @@ internal fun SubscriptionsFeedContent(
                 columns = plan.cells,
                 state = gridState,
                 modifier = Modifier.fillMaxSize().dpadFocusGroup(),
-                contentPadding = plan.contentPadding(top = FeedTopPadding, bottom = flowBottomContentPadding()),
+                contentPadding = plan.contentPadding(top = FeedTopPadding, bottom = mawjaBottomContentPadding()),
                 verticalArrangement = Arrangement.spacedBy(plan.rowSpacing),
             ) {
                 item(span = { GridItemSpan(maxLineSpan) }) {

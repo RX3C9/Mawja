@@ -27,7 +27,7 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import app.mawja.android.R
 import app.mawja.android.data.model.PlaylistInfo
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.shared.ReorderHandle
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
@@ -71,7 +71,7 @@ internal fun PlaylistsReorderList(
     LazyColumn(
         state = listState,
         modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(bottom = flowBottomContentPadding()),
+        contentPadding = PaddingValues(bottom = mawjaBottomContentPadding()),
     ) {
         itemsIndexed(ordered, key = { _, playlist -> playlist.id }) { index, playlist ->
             ReorderableItem(reorderState, key = playlist.id) { isDragging ->

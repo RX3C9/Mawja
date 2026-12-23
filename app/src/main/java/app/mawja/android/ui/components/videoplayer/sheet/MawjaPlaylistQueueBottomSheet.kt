@@ -33,7 +33,7 @@ import app.mawja.android.ui.components.shared.MawjaBottomSheet
 import app.mawja.android.ui.components.shared.MawjaSheetHeader
 import app.mawja.android.ui.components.shared.defaultSheetExpandedHeight
 import app.mawja.android.ui.components.shared.mediaLengthLabel
-import app.mawja.android.ui.components.shared.rememberFlowBottomSheetState
+import app.mawja.android.ui.components.shared.rememberMawjaBottomSheetState
 import app.mawja.android.ui.components.shared.rememberReorderableLazyListState
 
 private class QueueDisplayItem(
@@ -61,7 +61,7 @@ fun MawjaPlaylistQueueBottomSheet(
     modifier: Modifier = Modifier,
     footer: (@Composable () -> Unit)? = null,
 ) {
-    val sheetState = rememberFlowBottomSheetState()
+    val sheetState = rememberMawjaBottomSheetState()
     val listState = rememberLazyListState()
     val displayItems =
         remember(queueVideos) {

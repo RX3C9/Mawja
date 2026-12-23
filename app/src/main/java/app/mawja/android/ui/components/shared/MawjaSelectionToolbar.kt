@@ -15,7 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
-import app.mawja.android.ui.components.layout.LocalFlowBottomInsets
+import app.mawja.android.ui.components.layout.LocalMawjaBottomInsets
 import app.mawja.android.ui.components.layout.floatAboveBottomChrome
 
 /** One button in a select mode's toolbar. */
@@ -37,7 +37,7 @@ fun MawjaSelectionToolbar(
     actions: List<MawjaSelectionAction>,
     modifier: Modifier = Modifier,
 ) {
-    val bottomInsets = LocalFlowBottomInsets.current
+    val bottomInsets = LocalMawjaBottomInsets.current
     AnimatedVisibility(
         visible = visible,
         modifier = modifier,

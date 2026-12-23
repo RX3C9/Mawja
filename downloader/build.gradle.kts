@@ -108,5 +108,9 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.okhttp)
     implementation(libs.androidx.work.runtime.ktx)
+    // «مدّ» tools (trim, extract audio, compress) run on the device's own codecs through Media3 Transformer.
+    implementation(libs.androidx.media3.common)
+    implementation(libs.androidx.media3.transformer)
+    implementation(libs.androidx.media3.effect)
     testImplementation(libs.junit)
 }

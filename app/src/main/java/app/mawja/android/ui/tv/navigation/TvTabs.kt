@@ -3,8 +3,8 @@ package app.mawja.android.ui.tv.navigation
 import androidx.compose.runtime.Immutable
 import app.mawja.android.ui.components.layout.navigation.MawjaTab
 import app.mawja.android.ui.components.layout.navigation.NavigationVisibility
-import app.mawja.android.ui.components.layout.navigation.resolveDefaultFlowTab
-import app.mawja.android.ui.components.layout.navigation.visibleFlowTabs
+import app.mawja.android.ui.components.layout.navigation.resolveDefaultMawjaTab
+import app.mawja.android.ui.components.layout.navigation.visibleMawjaTabs
 
 /** The rail's foot: Settings is a TV root destination, not a tab the user orders. */
 const val TV_SETTINGS_ROUTE = "settings"
@@ -29,7 +29,7 @@ fun tvNavigation(
 ): TvNavigation {
     val tvVisibility = visibility.copy(shorts = false, search = true, categories = false)
     return TvNavigation(
-        tabs = visibleFlowTabs(order, tvVisibility),
-        startTab = resolveDefaultFlowTab(defaultTabId, order, tvVisibility),
+        tabs = visibleMawjaTabs(order, tvVisibility),
+        startTab = resolveDefaultMawjaTab(defaultTabId, order, tvVisibility),
     )
 }

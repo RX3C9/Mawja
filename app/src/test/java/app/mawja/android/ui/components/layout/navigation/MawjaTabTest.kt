@@ -12,20 +12,20 @@ class MawjaTabTest {
         val visibility = NavigationVisibility(home = false, shorts = false, music = false)
 
         val resolved =
-            resolveDefaultFlowTab(
+            resolveDefaultMawjaTab(
                 preferredId = MawjaTab.Home.id,
                 order = listOf(0, 4, 3, 1, 2, 5, 6),
                 visibility = visibility,
             )
 
         assertEquals(MawjaTab.Library, resolved)
-        assertFalse(visibleFlowTabs(listOf(0, 4, 3), visibility).contains(MawjaTab.Home))
+        assertFalse(visibleMawjaTabs(listOf(0, 4, 3), visibility).contains(MawjaTab.Home))
     }
 
     @Test
     fun reEnabledHomeRestoresAHomeDefault() {
         val resolved =
-            resolveDefaultFlowTab(
+            resolveDefaultMawjaTab(
                 preferredId = MawjaTab.Home.id,
                 order = listOf(3, 0, 4),
                 visibility = NavigationVisibility(home = true),
@@ -37,7 +37,7 @@ class MawjaTabTest {
     @Test
     fun tabsFollowTheSavedOrder() {
         val tabs =
-            visibleFlowTabs(
+            visibleMawjaTabs(
                 order = listOf(4, 3, 2, 1, 0),
                 visibility = NavigationVisibility(),
             )
@@ -51,7 +51,7 @@ class MawjaTabTest {
     @Test
     fun aSavedOrderMissingNewerTabsAppendsThemInDefaultOrder() {
         val tabs =
-            visibleFlowTabs(
+            visibleMawjaTabs(
                 order = listOf(3, 0),
                 visibility = NavigationVisibility(search = true, categories = true),
             )
@@ -72,7 +72,7 @@ class MawjaTabTest {
 
     @Test
     fun unknownPersistedIdsAreIgnored() {
-        val tabs = visibleFlowTabs(order = listOf(42, 4, -1, 3), visibility = NavigationVisibility())
+        val tabs = visibleMawjaTabs(order = listOf(42, 4, -1, 3), visibility = NavigationVisibility())
 
         assertEquals(MawjaTab.Library, tabs.first())
         assertEquals(tabs.distinct(), tabs)
@@ -87,7 +87,7 @@ class MawjaTabTest {
     /**
      * Settings and Notifications live in the top bar of every root destination, which only works if
      * a root destination always exists. Subscriptions and Library are unconditional in
-     * [visibleFlowTabs]; this pins that down so hiding tabs can never orphan those screens.
+     * [visibleMawjaTabs]; this pins that down so hiding tabs can never orphan those screens.
      */
     @Test
     fun everyVisibilityCombinationKeepsAnUnhideableRootDestination() {
@@ -110,13 +110,13 @@ class MawjaTabTest {
                 )
 
             for (order in orders) {
-                val visible = visibleFlowTabs(order, visibility)
+                val visible = visibleMawjaTabs(order, visibility)
                 assertTrue(
                     "no unhideable root destination for $visibility / $order",
                     visible.contains(MawjaTab.Subscriptions) || visible.contains(MawjaTab.Library),
                 )
 
-                val resolved = resolveDefaultFlowTab(MawjaTab.Home.id, order, visibility)
+                val resolved = resolveDefaultMawjaTab(MawjaTab.Home.id, order, visibility)
                 assertTrue(
                     "resolved default $resolved is not visible for $visibility / $order",
                     visible.contains(resolved),

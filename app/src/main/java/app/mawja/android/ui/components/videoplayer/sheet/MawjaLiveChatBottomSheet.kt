@@ -14,7 +14,7 @@ import app.mawja.android.data.model.LiveChatMessage
 import app.mawja.android.ui.components.shared.MawjaBottomSheet
 import app.mawja.android.ui.components.shared.MawjaSheetHeader
 import app.mawja.android.ui.components.shared.defaultSheetExpandedHeight
-import app.mawja.android.ui.components.shared.rememberFlowBottomSheetState
+import app.mawja.android.ui.components.shared.rememberMawjaBottomSheetState
 
 // Draggable live-chat bottom sheet (portrait)
 @Composable
@@ -27,7 +27,7 @@ fun MawjaLiveChatBottomSheet(
     onSheetProgressChange: (Float) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
-    val sheetState = rememberFlowBottomSheetState()
+    val sheetState = rememberMawjaBottomSheetState()
     MawjaBottomSheet(
         onDismiss = onDismiss,
         modifier = modifier,

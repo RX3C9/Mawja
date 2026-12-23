@@ -279,7 +279,7 @@ internal fun PlayerAppearanceScreen(
                     LiveBackgroundPreview(
                         style = it,
                         locked = LiveBackgroundGate.isLocked(it, liveEntitlements),
-                        flowStyle = musicBackground,
+                        backgroundStyle = musicBackground,
                         followLightTheme = followLightTheme,
                     )
                 },

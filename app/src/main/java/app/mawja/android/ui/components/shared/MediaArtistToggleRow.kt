@@ -41,7 +41,7 @@ fun MediaArtistToggleRow(
         leadingContent = {
             ArtworkThumbnail(
                 thumbnailUrl = thumbnailUrl.ifBlank { null },
-                shape = flowArtistShape(),
+                shape = mawjaArtistShape(),
                 placeholder = Icons.Rounded.Person,
             )
         },

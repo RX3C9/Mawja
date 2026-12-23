@@ -63,6 +63,7 @@ fun PlaylistCard(
     layout: PlaylistCardLayout = PlaylistCardLayout.LIST,
     modifier: Modifier = Modifier,
     useInternalPadding: Boolean = true,
+    artworkModifier: Modifier = Modifier,
 ) {
     PlaylistCardContent(
         title = playlist.name,
@@ -74,6 +75,7 @@ fun PlaylistCard(
         layout = layout,
         modifier = modifier,
         useInternalPadding = useInternalPadding,
+        artworkModifier = artworkModifier,
     )
 }
 
@@ -84,6 +86,7 @@ fun PlaylistCard(
     layout: PlaylistCardLayout = PlaylistCardLayout.LIST,
     modifier: Modifier = Modifier,
     useInternalPadding: Boolean = true,
+    artworkModifier: Modifier = Modifier,
 ) {
     PlaylistCardContent(
         title = playlist.name,
@@ -96,6 +99,7 @@ fun PlaylistCard(
         layout = layout,
         modifier = modifier,
         useInternalPadding = useInternalPadding,
+        artworkModifier = artworkModifier,
     )
 }
 
@@ -111,6 +115,8 @@ private fun PlaylistCardContent(
     modifier: Modifier,
     useInternalPadding: Boolean,
     isCourse: Boolean = false,
+    /** Extra modifier on the artwork only (outermost), such as the Nile shared hero. */
+    artworkModifier: Modifier = Modifier,
 ) {
     val metadata =
         pluralStringResource(
@@ -132,7 +138,7 @@ private fun PlaylistCardContent(
                 thumbnailUrl = thumbnailUrl,
                 videoCount = videoCount,
                 modifier =
-                    Modifier
+                    artworkModifier
                         .fillMaxWidth()
                         .aspectRatio(16f / 9f),
             )
@@ -172,7 +178,7 @@ private fun PlaylistCardContent(
             thumbnailUrl = thumbnailUrl,
             videoCount = videoCount,
             modifier =
-                Modifier
+                artworkModifier
                     .width(142.dp)
                     .aspectRatio(16f / 9f),
         )

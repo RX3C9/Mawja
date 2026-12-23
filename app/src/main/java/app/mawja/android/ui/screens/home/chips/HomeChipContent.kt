@@ -18,7 +18,7 @@ import app.mawja.android.data.model.Video
 import app.mawja.android.ui.components.FeedGridLayout
 import app.mawja.android.ui.components.PlaylistCard
 import app.mawja.android.ui.components.PlaylistCardLayout
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.shared.FeedGridSkeleton
 import app.mawja.android.ui.components.shared.MawjaEmptyState
 import app.mawja.android.ui.components.shared.MawjaErrorState
@@ -56,7 +56,7 @@ internal fun HomeChipContent(
 
         is ChipFeed.Videos -> {
             HomeFeedGrid(
-                uiState = HomeUiState(videos = feed.videos, hasMorePages = false, isFlowFeed = true),
+                uiState = HomeUiState(videos = feed.videos, hasMorePages = false, isMawjaFeed = true),
                 feedLayout = feedLayout,
                 isListView = isListView,
                 gridState = gridState,
@@ -114,7 +114,7 @@ private fun HomeMixGrid(
                 start = feedLayout.contentPadding,
                 end = feedLayout.contentPadding,
                 top = MixGridTopPadding,
-                bottom = flowBottomContentPadding(),
+                bottom = mawjaBottomContentPadding(),
             ),
         verticalArrangement = Arrangement.spacedBy(feedLayout.cardSpacing),
     ) {

@@ -11,16 +11,16 @@ class NavigationDestinationsTest {
     @Test
     fun tabRootsMapToTheirTab() {
         MawjaTab.entries.filter { it != MawjaTab.Shorts }.forEach { tab ->
-            assertEquals(tab, flowTabForDestination(tab.route, shortsSourceArg = null))
+            assertEquals(tab, mawjaTabForDestination(tab.route, shortsSourceArg = null))
         }
     }
 
     @Test
     fun onlyTheShortsFeedIsTheShortsTab() {
-        assertEquals(MawjaTab.Shorts, flowTabForDestination(SHORTS_ROUTE_PATTERN, shortsSourceArg = null))
-        assertEquals(MawjaTab.Shorts, flowTabForDestination(SHORTS_ROUTE_PATTERN, shortsSourceArg = "feed"))
-        assertNull(flowTabForDestination(SHORTS_ROUTE_PATTERN, shortsSourceArg = "feed:dQw4w9WgXcQ"))
-        assertNull(flowTabForDestination(SHORTS_ROUTE_PATTERN, shortsSourceArg = "saved:"))
+        assertEquals(MawjaTab.Shorts, mawjaTabForDestination(SHORTS_ROUTE_PATTERN, shortsSourceArg = null))
+        assertEquals(MawjaTab.Shorts, mawjaTabForDestination(SHORTS_ROUTE_PATTERN, shortsSourceArg = "feed"))
+        assertNull(mawjaTabForDestination(SHORTS_ROUTE_PATTERN, shortsSourceArg = "feed:dQw4w9WgXcQ"))
+        assertNull(mawjaTabForDestination(SHORTS_ROUTE_PATTERN, shortsSourceArg = "saved:"))
     }
 
     @Test
@@ -34,16 +34,16 @@ class NavigationDestinationsTest {
     @Test
     fun detailScreensAreNotTabRoots() {
         listOf("settings", "settings/content", "playlists", "playlist/{playlistId}", "onboarding", null).forEach { route ->
-            assertNull(flowTabForDestination(route, shortsSourceArg = null))
+            assertNull(mawjaTabForDestination(route, shortsSourceArg = null))
         }
     }
 
     @Test
     fun routesFromOutsideTheGraphResolveToTheirTab() {
-        assertEquals(MawjaTab.Search, flowTabForRoute("search"))
-        assertEquals(MawjaTab.Music, flowTabForRoute("music"))
+        assertEquals(MawjaTab.Search, mawjaTabForRoute("search"))
+        assertEquals(MawjaTab.Music, mawjaTabForRoute("music"))
         listOf("downloads", "history", "musicRecognize", "musicPlayer/abc", "settings").forEach { route ->
-            assertNull(flowTabForRoute(route))
+            assertNull(mawjaTabForRoute(route))
         }
     }
 

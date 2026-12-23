@@ -49,7 +49,7 @@ import app.mawja.android.data.model.toMusicTrack
 import app.mawja.android.data.model.toVideo
 import app.mawja.android.data.music.model.MusicTrack
 import app.mawja.android.data.shorts.queue.ShortsQueueSource
-import app.mawja.android.ui.components.layout.LocalFlowBottomInsets
+import app.mawja.android.ui.components.layout.LocalMawjaBottomInsets
 import app.mawja.android.ui.components.layout.floatAboveBottomChrome
 import app.mawja.android.ui.components.layout.topbar.MawjaTopBar
 import app.mawja.android.ui.components.layout.topbar.MawjaTopBarMenuItem
@@ -196,7 +196,7 @@ fun HistoryScreen(
             }
         },
         snackbarHost = {
-            SnackbarHost(snackbarHostState, Modifier.floatAboveBottomChrome(LocalFlowBottomInsets.current))
+            SnackbarHost(snackbarHostState, Modifier.floatAboveBottomChrome(LocalMawjaBottomInsets.current))
         },
         containerColor = MaterialTheme.colorScheme.background,
     ) { paddingValues ->

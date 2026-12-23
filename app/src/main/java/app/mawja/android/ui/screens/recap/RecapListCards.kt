@@ -24,8 +24,8 @@ import app.mawja.android.data.stats.VideoRecap
 import app.mawja.android.data.stats.ViewFormat
 import app.mawja.android.ui.components.layout.navigation.LocalMediaNavigator
 import app.mawja.android.ui.components.shared.MawjaSegmentedGap
-import app.mawja.android.ui.components.shared.flowArtistShape
-import app.mawja.android.ui.components.shared.flowRowGroupShape
+import app.mawja.android.ui.components.shared.mawjaArtistShape
+import app.mawja.android.ui.components.shared.mawjaRowGroupShape
 import app.mawja.android.ui.components.stats.StatBigNumber
 import app.mawja.android.ui.components.stats.StatCard
 import app.mawja.android.ui.components.stats.StatLegendItem
@@ -71,9 +71,9 @@ private fun RankedRows(
                 title = item.name.ifBlank { stringResource(R.string.recap_unnamed_item) },
                 value = value(item),
                 detail = item.detail,
-                shape = flowRowGroupShape(index, items.size),
+                shape = mawjaRowGroupShape(index, items.size),
                 imageUrl = item.imageUrl,
-                imageShape = if (portraits) flowArtistShape() else MaterialTheme.shapes.medium,
+                imageShape = if (portraits) mawjaArtistShape() else MaterialTheme.shapes.medium,
                 onClick = link?.let { { navigator.openLink(it) } },
             )
         }

@@ -113,10 +113,12 @@ import app.mawja.downloader.DownloaderPrefs
 import app.mawja.downloader.DuplicateFinder
 import app.mawja.downloader.ExpectedChecksum
 import app.mawja.downloader.FileSafety
+import app.mawja.downloader.LinkResolvers
 import app.mawja.downloader.LinkRules
 import app.mawja.downloader.R
 import app.mawja.downloader.ScheduleRules
 import app.mawja.downloader.SmartNaming
+import app.mawja.downloader.ToolPlan
 import app.mawja.downloader.api.MawjaDownloaderContract.State
 import app.mawja.downloader.remote.DownloaderRemoteConfig
 import app.mawja.theme.MawjaLookSheet
@@ -160,7 +162,8 @@ class MainActivity : ComponentActivity() {
 
     private fun handleShare(intent: Intent?) {
         if (intent?.action != Intent.ACTION_SEND) return
-        LinkRules.firstUrl(intent.getStringExtra(Intent.EXTRA_TEXT))?.let { sharedLink.value = it }
+        // Any link in the shared text (http, ftp, magnet …), with Google / Facebook / Slack wrappers removed.
+        LinkResolvers.firstLink(intent.getStringExtra(Intent.EXTRA_TEXT))?.let { sharedLink.value = it }
     }
 
     override fun onStart() {
@@ -211,7 +214,7 @@ private fun DownloadsScreen(
         if (DownloaderPrefs.watchClipboard(context)) {
             val cm = context.getSystemService(ClipboardManager::class.java)
             val text = runCatching { cm?.primaryClip?.getItemAt(0)?.coerceToText(context)?.toString() }.getOrNull()
-            val url = LinkRules.firstUrl(text)
+            val url = LinkResolvers.firstLink(text)
             if (url != null && url != DownloaderPrefs.lastClip(context) && items.none { it.url == url }) clip = url
         }
     }
@@ -412,8 +415,10 @@ private fun AddLinkSheet(
     var wifiOnly by remember { mutableStateOf(false) }
     var tonight by remember { mutableStateOf(false) }
     var checksum by remember { mutableStateOf("") }
-    val link = LinkRules.firstUrl(url)
+    val link = LinkResolvers.firstLink(url)
     val youtube = link != null && LinkRules.isYouTube(link)
+    // Magnet, SFTP/FTPS and DASH links are recognised but not fetched by this build.
+    val unsupported = link != null && !youtube && !LinkResolvers.supported(LinkResolvers.kind(link))
     val typedName = name.trim()
     val duplicate =
         remember(link, typedName) {
@@ -435,7 +440,13 @@ private fun AddLinkSheet(
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
-            if (youtube) {
+            if (unsupported) {
+                Text(
+                    stringResource(R.string.add_unsupported),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            } else if (youtube) {
                 Text(stringResource(R.string.add_youtube), style = MaterialTheme.typography.bodyMedium)
                 Button(onClick = {
                     openInMawja(context, link!!)
@@ -855,6 +866,8 @@ private fun RowMenu(item: DownloadItem) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var open by remember { mutableStateOf(false) }
+    var tools by remember { mutableStateOf(false) }
+    if (tools) ToolsSheet(item, onDismiss = { tools = false })
     Box {
         IconButton(onClick = { open = true }) { Icon(Icons.Rounded.MoreVert, stringResource(R.string.action_more)) }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
@@ -886,6 +899,10 @@ private fun RowMenu(item: DownloadItem) {
                         Toast.makeText(context, R.string.sha_copied, Toast.LENGTH_SHORT).show()
                     }
                 }
+            }
+            val canTool = ToolPlan.toolsFor(item.fileName, item.mimeType).isNotEmpty()
+            if (item.state == State.COMPLETED && item.contentUri != null && canTool) {
+                entries += entry(R.string.action_tools) { tools = true }
             }
             if (item.state == State.COMPLETED && item.contentUri != null && SmartNaming.extension(item.fileName) == "zip") {
                 entries += entry(R.string.action_unzip) {

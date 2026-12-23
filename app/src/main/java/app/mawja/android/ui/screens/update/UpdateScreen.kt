@@ -132,7 +132,7 @@ fun UpdateScreen(
                 }
 
                 release == null -> {
-                    MawjaEmptyState(title = stringResource(R.string.flow_is_up_to_date), icon = Icons.Outlined.Verified)
+                    MawjaEmptyState(title = stringResource(R.string.mawja_is_up_to_date), icon = Icons.Outlined.Verified)
                 }
 
                 else -> {

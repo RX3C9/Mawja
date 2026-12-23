@@ -17,7 +17,7 @@ import app.mawja.android.ui.theme.ThemeCatalog
 import app.mawja.android.ui.theme.ThemeCatalogEntry
 import app.mawja.android.ui.theme.ThemeMode
 import app.mawja.android.ui.theme.ThemeVariant
-import app.mawja.android.ui.theme.resolveFlowColorScheme
+import app.mawja.android.ui.theme.resolveMawjaColorScheme
 import app.mawja.android.ui.theme.toColorScheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.StateFlow
@@ -109,7 +109,7 @@ class ThemeViewModel
             mode: ThemeMode,
             variant: ThemeVariant,
         ): ThemeSwatch =
-            resolveFlowColorScheme(
+            resolveMawjaColorScheme(
                 context = context,
                 isSystemDark = variant != ThemeVariant.LIGHT,
                 themeMode = mode,

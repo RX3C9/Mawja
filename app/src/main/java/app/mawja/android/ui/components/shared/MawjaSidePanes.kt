@@ -11,7 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
-import app.mawja.android.ui.components.layout.rememberFlowPaneScaffoldDirective
+import app.mawja.android.ui.components.layout.rememberMawjaPaneScaffoldDirective
 
 /** The pane layout for this window; keeps the adaptive library's experimental types out of screens. */
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
@@ -27,8 +27,8 @@ class MawjaPaneState(
 
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
-internal fun rememberFlowPaneState(): MawjaPaneState {
-    val navigator = rememberListDetailPaneScaffoldNavigator<Any>(scaffoldDirective = rememberFlowPaneScaffoldDirective())
+internal fun rememberMawjaPaneState(): MawjaPaneState {
+    val navigator = rememberListDetailPaneScaffoldNavigator<Any>(scaffoldDirective = rememberMawjaPaneScaffoldDirective())
     return remember(navigator) { MawjaPaneState(navigator) }
 }
 

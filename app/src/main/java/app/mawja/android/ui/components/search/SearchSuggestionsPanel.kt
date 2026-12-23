@@ -28,11 +28,11 @@ import app.mawja.android.R
 import app.mawja.android.data.local.SearchHistoryItem
 import app.mawja.android.data.local.SearchType
 import app.mawja.android.innertube.pages.search.SearchSuggestion
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
-import app.mawja.android.ui.components.shared.DeepFlowState
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
+import app.mawja.android.ui.components.shared.DeepMawjaState
 import app.mawja.android.ui.components.shared.MawjaSuggestionRow
 import app.mawja.android.ui.components.shared.MawjaSwitchRow
-import app.mawja.android.ui.components.shared.deepFlowStatus
+import app.mawja.android.ui.components.shared.deepMawjaStatus
 
 /**
  * What the search screen shows before a query is submitted: the user's own history first, then
@@ -50,23 +50,23 @@ fun SearchSuggestionsPanel(
     onDeleteHistoryItem: (SearchHistoryItem) -> Unit,
     onClearHistory: () -> Unit,
     modifier: Modifier = Modifier,
-    deepFlow: DeepFlowState = DeepFlowState(),
-    onDeepFlowChange: (Boolean) -> Unit = {},
+    deepMawja: DeepMawjaState = DeepMawjaState(),
+    onDeepMawjaChange: (Boolean) -> Unit = {},
 ) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(bottom = flowBottomContentPadding()),
+        contentPadding = PaddingValues(bottom = mawjaBottomContentPadding()),
     ) {
-        if (deepFlow.showOnSearch && query.isBlank()) {
-            item(key = "deepflow") {
+        if (deepMawja.showOnSearch && query.isBlank()) {
+            item(key = "deepmawja") {
                 MawjaSwitchRow(
-                    title = stringResource(R.string.deep_flow_mode_title),
-                    supportingText = deepFlowStatus(deepFlow) ?: stringResource(R.string.deep_flow_mode_subtitle),
-                    checked = deepFlow.active,
-                    onCheckedChange = onDeepFlowChange,
+                    title = stringResource(R.string.deep_mawja_mode_title),
+                    supportingText = deepMawjaStatus(deepMawja) ?: stringResource(R.string.deep_mawja_mode_subtitle),
+                    checked = deepMawja.active,
+                    onCheckedChange = onDeepMawjaChange,
                     leadingIcon = Icons.Outlined.VisibilityOff,
                     shape = MaterialTheme.shapes.large,
-                    modifier = Modifier.padding(horizontal = DeepFlowHorizontalPadding, vertical = DeepFlowVerticalPadding),
+                    modifier = Modifier.padding(horizontal = DeepMawjaHorizontalPadding, vertical = DeepMawjaVerticalPadding),
                 )
             }
         }
@@ -134,7 +134,7 @@ fun LazyListScope.searchHistoryItems(
     }
 }
 
-private val DeepFlowHorizontalPadding = 12.dp
-private val DeepFlowVerticalPadding = 4.dp
+private val DeepMawjaHorizontalPadding = 12.dp
+private val DeepMawjaVerticalPadding = 4.dp
 private val HeaderStartPadding = 16.dp
 private val HeaderEndPadding = 4.dp

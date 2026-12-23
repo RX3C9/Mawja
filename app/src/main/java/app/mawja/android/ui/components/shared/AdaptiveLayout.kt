@@ -1,8 +1,6 @@
-/*
- * Copyright (C) 2025-2026 Flow | A-EDev
- *
- * This file is part of Flow (https://github.com/Flow-Tube/Flow).
- */
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2025-2026 A-EDev
+// Copyright (C) Mawja contributors. See NOTICE.md for original authors.
 
 package app.mawja.android.ui.components.shared
 
@@ -29,7 +27,7 @@ private const val HERO_ARTWORK_FRACTION = 0.55f
  * split-screen and freeform windows lay out like the narrow devices they behave as.
  */
 @Composable
-fun flowWindowWidth(): Dp {
+fun mawjaWindowWidth(): Dp {
     val density = LocalDensity.current
     val width = LocalWindowInfo.current.containerSize.width
     return with(density) { width.toDp() }
@@ -40,19 +38,19 @@ fun flowWindowWidth(): Dp {
  * the next card showing, and stops growing at [maxWidth] on wider windows.
  */
 @Composable
-fun flowLaneItemWidth(
+fun mawjaLaneItemWidth(
     maxWidth: Dp,
     peek: Dp = 40.dp,
-): Dp = flowLaneItemWidthFor(flowWindowWidth(), maxWidth, peek)
+): Dp = mawjaLaneItemWidthFor(mawjaWindowWidth(), maxWidth, peek)
 
-fun flowLaneItemWidthFor(
+fun mawjaLaneItemWidthFor(
     windowWidth: Dp,
     maxWidth: Dp,
     peek: Dp,
 ): Dp = (windowWidth - Dimensions.ContentPaddingHorizontal * 2 - peek).coerceIn(MinLaneItemWidth, maxWidth)
 
 @Composable
-fun flowGridColumns(
+fun mawjaGridColumns(
     compact: Int,
     medium: Int,
     expanded: Int,
@@ -66,12 +64,12 @@ fun flowGridColumns(
 }
 
 @Composable
-fun flowGridCellWidth(
+fun mawjaGridCellWidth(
     columns: Int,
     gap: Dp = Dimensions.ItemSpacing,
-): Dp = flowGridCellWidthFor(flowWindowWidth(), columns, gap)
+): Dp = mawjaGridCellWidthFor(mawjaWindowWidth(), columns, gap)
 
-fun flowGridCellWidthFor(
+fun mawjaGridCellWidthFor(
     windowWidth: Dp,
     columns: Int,
     gap: Dp,
@@ -82,6 +80,6 @@ fun flowGridCellWidthFor(
  * tablet header stays a header rather than a poster.
  */
 @Composable
-fun flowHeroArtworkSize(): Dp = flowHeroArtworkSizeFor(flowWindowWidth())
+fun mawjaHeroArtworkSize(): Dp = mawjaHeroArtworkSizeFor(mawjaWindowWidth())
 
-fun flowHeroArtworkSizeFor(windowWidth: Dp): Dp = (windowWidth * HERO_ARTWORK_FRACTION).coerceIn(MinHeroArtworkSize, MaxHeroArtworkSize)
+fun mawjaHeroArtworkSizeFor(windowWidth: Dp): Dp = (windowWidth * HERO_ARTWORK_FRACTION).coerceIn(MinHeroArtworkSize, MaxHeroArtworkSize)

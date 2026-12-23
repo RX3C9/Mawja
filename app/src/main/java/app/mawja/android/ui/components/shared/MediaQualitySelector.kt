@@ -43,7 +43,7 @@ fun <T> MediaQualitySelectorContent(
                     title = option.label,
                     supportingText = option.supportingText,
                     selected = option.selected,
-                    shape = flowRowGroupShape(index, sorted.size),
+                    shape = mawjaRowGroupShape(index, sorted.size),
                     onClick = { onOptionSelected(option.item) },
                 )
             }
@@ -65,7 +65,7 @@ fun <T> MediaQualitySelectorContent(
             MawjaSelectionRow(
                 title = auto.label,
                 selected = auto.selected,
-                shape = flowRowGroupShape(0, rowCount),
+                shape = mawjaRowGroupShape(0, rowCount),
                 onClick = { onOptionSelected(auto.item) },
             )
         }
@@ -78,14 +78,14 @@ fun <T> MediaQualitySelectorContent(
                     title = option.label,
                     supportingText = option.supportingText,
                     selected = option.selected,
-                    shape = flowRowGroupShape(rowIndex, rowCount),
+                    shape = mawjaRowGroupShape(rowIndex, rowCount),
                     onClick = { onOptionSelected(option.item) },
                 )
             } else {
                 MediaQualitySelectorCodecRow(
                     qualityLabel = group.first().resolutionLabel(),
                     codecOptions = codecOptions,
-                    shape = flowRowGroupShape(rowIndex, rowCount),
+                    shape = mawjaRowGroupShape(rowIndex, rowCount),
                     onOptionSelected = onOptionSelected,
                 )
             }

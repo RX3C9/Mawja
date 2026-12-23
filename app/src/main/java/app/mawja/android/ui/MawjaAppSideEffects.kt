@@ -11,7 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavHostController
 import app.mawja.android.data.subscriptions.refreshSubscriptionsAtStartup
-import app.mawja.android.player.DeepFlowManager
+import app.mawja.android.player.DeepMawjaManager
 import app.mawja.android.player.EnhancedMusicPlayerManager
 import app.mawja.android.player.SleepTimerManager
 import app.mawja.android.service.MusicServiceState
@@ -43,7 +43,7 @@ internal fun MawjaAppSideEffects(
     }
 
     LaunchedEffect(snackbarHostState) {
-        DeepFlowManager.messages.collectLatest { message ->
+        DeepMawjaManager.messages.collectLatest { message ->
             snackbarHostState.currentSnackbarData?.dismiss()
             snackbarHostState.showSnackbar(
                 message = message,
@@ -65,13 +65,13 @@ internal fun MawjaAppSideEffects(
 
 /** Detail screens keep the tab they were opened from, so this holds the last tab root navigated to. */
 @Composable
-internal fun rememberSelectedFlowTab(
+internal fun rememberSelectedMawjaTab(
     navController: NavHostController,
     defaultTab: MawjaTab,
 ): State<MawjaTab> {
     val selectedTab = remember { mutableStateOf(defaultTab) }
     LaunchedEffect(navController) {
-        navController.currentBackStackEntryFlow.collect { entry -> entry.flowTab()?.let { selectedTab.value = it } }
+        navController.currentBackStackEntryFlow.collect { entry -> entry.mawjaTab()?.let { selectedTab.value = it } }
     }
     return selectedTab
 }

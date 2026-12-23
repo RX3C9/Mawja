@@ -33,7 +33,7 @@ import app.mawja.android.ui.components.shared.MawjaSectionHeader
 import app.mawja.android.ui.components.shared.MawjaSegmentedGap
 import app.mawja.android.ui.components.shared.MediaChannelSubscribeRow
 import app.mawja.android.ui.components.shared.dismissKeyboardOnPress
-import app.mawja.android.ui.components.shared.flowSegmentShape
+import app.mawja.android.ui.components.shared.mawjaSegmentShape
 import app.mawja.android.utils.formatSubscriberCount
 
 private val SearchLoadingSize = 24.dp
@@ -117,7 +117,7 @@ private fun LazyListScope.channelResults(
                             },
                         subscribed = state.isSubscribed(channel.id),
                         notifying = channel.id in state.notifying,
-                        shape = flowSegmentShape(index, state.results.size),
+                        shape = mawjaSegmentShape(index, state.results.size),
                         onToggle = { onSubscribeToggle(channel) },
                         onNotificationsChange = { onNotificationsChange(channel.id, it) },
                     )

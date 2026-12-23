@@ -1,8 +1,6 @@
-/*
- * Copyright (C) 2025-2026 Flow | A-EDev
- *
- * This file is part of Flow (https://github.com/Flow-Tube/Flow).
- */
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2025-2026 A-EDev
+// Copyright (C) Mawja contributors. See NOTICE.md for original authors.
 
 package app.mawja.android.ui.components.music.detail
 
@@ -72,7 +70,7 @@ import coil3.request.crossfade
 import app.mawja.android.R
 import app.mawja.android.data.music.model.ArtistDetails
 import app.mawja.android.data.music.model.MusicTextLink
-import app.mawja.android.ui.components.shared.flowWindowWidth
+import app.mawja.android.ui.components.shared.mawjaWindowWidth
 import app.mawja.android.utils.formatViewCount
 
 private val HeroMaxHeight = 400.dp
@@ -232,7 +230,7 @@ fun ArtistHero(
 /** The hero photo's height. The page runs under the status bar, so the photo grows by it and keeps its visible size. */
 @Composable
 fun artistHeroPhotoHeight(): Dp =
-    flowWindowWidth().coerceAtMost(HeroMaxHeight) + WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    mawjaWindowWidth().coerceAtMost(HeroMaxHeight) + WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
 
 /**
  * Shuffle or Radio: a tonal icon button that names itself in a tooltip, and turns into a spinner

@@ -1,8 +1,6 @@
-/*
- * Copyright (C) 2025-2026 Flow | A-EDev
- *
- * This file is part of Flow (https://github.com/Flow-Tube/Flow).
- */
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2025-2026 A-EDev
+// Copyright (C) Mawja contributors. See NOTICE.md for original authors.
 
 package app.mawja.android.ui.components.layout.navigation
 
@@ -68,16 +66,16 @@ class MawjaNavigationChromeTest {
     fun `a phone window navigates from the bottom bar`() {
         setChrome(width = 411, height = 891)
 
-        rule.onNodeWithTag(FLOW_NAV_BAR_TAG).assertIsDisplayed()
-        rule.onNodeWithTag(FLOW_NAV_RAIL_TAG).assertDoesNotExist()
+        rule.onNodeWithTag(MAWJA_NAV_BAR_TAG).assertIsDisplayed()
+        rule.onNodeWithTag(MAWJA_NAV_RAIL_TAG).assertDoesNotExist()
     }
 
     @Test
     fun `an expanded window navigates from the rail`() {
         setChrome(width = 1280, height = 800)
 
-        rule.onNodeWithTag(FLOW_NAV_RAIL_TAG).assertIsDisplayed()
-        rule.onNodeWithTag(FLOW_NAV_BAR_TAG).assertDoesNotExist()
+        rule.onNodeWithTag(MAWJA_NAV_RAIL_TAG).assertIsDisplayed()
+        rule.onNodeWithTag(MAWJA_NAV_BAR_TAG).assertDoesNotExist()
     }
 
     @Test
@@ -98,7 +96,7 @@ class MawjaNavigationChromeTest {
     fun `a hidden rail leaves no navigation surface`() {
         setChrome(width = 1280, height = 800, railVisible = false)
 
-        rule.onNodeWithTag(FLOW_NAV_RAIL_TAG).assertDoesNotExist()
-        rule.onNodeWithTag(FLOW_NAV_BAR_TAG).assertDoesNotExist()
+        rule.onNodeWithTag(MAWJA_NAV_RAIL_TAG).assertDoesNotExist()
+        rule.onNodeWithTag(MAWJA_NAV_BAR_TAG).assertDoesNotExist()
     }
 }

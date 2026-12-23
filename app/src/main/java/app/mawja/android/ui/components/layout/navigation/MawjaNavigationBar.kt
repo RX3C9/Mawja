@@ -40,7 +40,9 @@ import androidx.compose.ui.res.stringResource
 import app.mawja.android.R
 import app.mawja.android.ui.theme.EffectLevel
 import app.mawja.android.ui.theme.LocalEffectLevel
+import app.mawja.android.ui.theme.LocalGlassBackdrop
 import app.mawja.android.ui.theme.LocalMawjaDepth
+import app.mawja.android.ui.theme.glassBackdrop
 import app.mawja.android.ui.utils.LocalWindowSizeClass
 import app.mawja.android.ui.utils.isMediumWidth
 import app.mawja.android.sound.UiSound
@@ -74,7 +76,14 @@ internal fun MawjaNavigationBar(
     val effectLevel = LocalEffectLevel.current
     val depth = LocalMawjaDepth.current
     val glass = effectLevel == EffectLevel.FULL
-    val containerColor = if (glass) depth.glassColor(colors.surfaceContainerHigh, effectLevel) else colors.surfaceContainerHigh
+    // A real blur of the page behind the capsule (Haze, Android 12+ at full budget); null otherwise.
+    val backdrop = LocalGlassBackdrop.current.takeIf { glass }
+    val containerColor =
+        if (glass) {
+            depth.glassColor(colors.surfaceContainerHigh, effectLevel, backdrop = backdrop != null)
+        } else {
+            colors.surfaceContainerHigh
+        }
     val edgeColor = if (glass) depth.edgeColor(colors.onSurface) else colors.outlineVariant.copy(alpha = 0.45f)
     val elevation = if (glass) depth.level3 else CapsuleElevation
     Box(
@@ -96,6 +105,7 @@ internal fun MawjaNavigationBar(
                     ambientColor = colors.primary.copy(alpha = 0.22f),
                     spotColor = colors.primary.copy(alpha = 0.32f),
                 ).clip(shape)
+                .glassBackdrop(backdrop, shape)
                 .border(1.dp, edgeColor, shape),
         containerColor = containerColor,
         windowInsets = WindowInsets(0, 0, 0, 0),

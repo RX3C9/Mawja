@@ -1,8 +1,6 @@
-/*
- * Copyright (C) 2025-2026 Flow | A-EDev
- *
- * This file is part of Flow (https://github.com/Flow-Tube/Flow).
- */
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2025-2026 A-EDev
+// Copyright (C) Mawja contributors. See NOTICE.md for original authors.
 
 package app.mawja.android.ui.components.music.section
 
@@ -51,10 +49,10 @@ import app.mawja.android.ui.components.music.item.MusicItemDensity
 import app.mawja.android.ui.components.music.item.MusicTrackItem
 import app.mawja.android.ui.components.shared.ChartRankBadge
 import app.mawja.android.ui.components.shared.MawjaFilterChip
-import app.mawja.android.ui.components.shared.flowArtistShape
-import app.mawja.android.ui.components.shared.flowGridCellWidth
-import app.mawja.android.ui.components.shared.flowGridColumns
-import app.mawja.android.ui.components.shared.flowLaneItemWidth
+import app.mawja.android.ui.components.shared.mawjaArtistShape
+import app.mawja.android.ui.components.shared.mawjaGridCellWidth
+import app.mawja.android.ui.components.shared.mawjaGridColumns
+import app.mawja.android.ui.components.shared.mawjaLaneItemWidth
 import app.mawja.android.ui.theme.Dimensions
 
 private val ArtistPortraitSize = 84.dp
@@ -108,7 +106,7 @@ fun MusicTrackCardShelf(
     when (lane) {
         MusicLane.Cards -> {
             val thumbnailHeight = currentGridThumbnailHeight()
-            val artistShape = flowArtistShape()
+            val artistShape = mawjaArtistShape()
             MusicShelf(
                 title = title,
                 items = tracks,
@@ -216,7 +214,7 @@ fun <T> MusicArtistShelf(
     action: MusicSectionAction? = null,
     subtitle: @Composable (T) -> String? = { null },
 ) {
-    val artistShape = flowArtistShape()
+    val artistShape = mawjaArtistShape()
 
     MusicShelf(
         title = title,
@@ -253,7 +251,7 @@ fun MusicQuickPicksShelf(
     downloadedTrackIds: Set<String> = emptySet(),
     state: LazyGridState = rememberLazyGridState(),
 ) {
-    val rowWidth = flowLaneItemWidth(maxWidth = QuickPickMaxWidth, peek = QuickPickPeek)
+    val rowWidth = mawjaLaneItemWidth(maxWidth = QuickPickMaxWidth, peek = QuickPickPeek)
 
     MusicTrackShelf(
         title = title,
@@ -291,7 +289,7 @@ fun MusicChartsShelf(
     downloadedTrackIds: Set<String> = emptySet(),
 ) {
     val ranked = remember(tracks) { tracks.take(20).mapIndexed { index, track -> index + 1 to track } }
-    val rowWidth = flowLaneItemWidth(maxWidth = ChartMaxWidth, peek = ChartPeek)
+    val rowWidth = mawjaLaneItemWidth(maxWidth = ChartMaxWidth, peek = ChartPeek)
 
     MusicTrackShelf(
         title = title,
@@ -364,8 +362,8 @@ fun MusicMoodsShelf(
     if (moods.isEmpty()) return
 
     val moodItems = remember(moods) { moods.flatMap { it.items }.distinctBy { it.title } }
-    val columns = flowGridColumns(compact = 2, medium = 3, expanded = 4)
-    val buttonWidth = flowGridCellWidth(columns = columns)
+    val columns = mawjaGridColumns(compact = 2, medium = 3, expanded = 4)
+    val buttonWidth = mawjaGridCellWidth(columns = columns)
     val gridHeight = ButtonDefaults.MediumContainerHeight * MOOD_ROWS + Dimensions.ItemSpacing * (MOOD_ROWS - 1)
 
     Column(modifier = modifier.fillMaxWidth()) {
@@ -460,7 +458,7 @@ fun MusicSeedThumbnail(
     MusicThumbnail(
         thumbnailUrl = url,
         size = SeedThumbnailSize,
-        shape = if (isArtist) flowArtistShape() else MaterialTheme.shapes.small,
+        shape = if (isArtist) mawjaArtistShape() else MaterialTheme.shapes.small,
         modifier = modifier,
     )
 }

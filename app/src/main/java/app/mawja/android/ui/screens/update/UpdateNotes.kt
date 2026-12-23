@@ -30,7 +30,7 @@ import app.mawja.android.data.update.NoteText
 import app.mawja.android.data.update.ReleaseNotes
 import app.mawja.android.ui.components.shared.MawjaSectionHeader
 import app.mawja.android.ui.components.shared.MawjaSegmentedGap
-import app.mawja.android.ui.components.shared.flowSegmentShape
+import app.mawja.android.ui.components.shared.mawjaSegmentShape
 
 private val LinePadding = 16.dp
 private val LineVerticalPadding = 12.dp
@@ -48,7 +48,7 @@ internal fun LazyListScope.releaseNotes(notes: ReleaseNotes) {
         item(key = "section-$sectionIndex") { MawjaSectionHeader(section.title) }
         itemsIndexed(section.items, key = { index, _ -> "section-$sectionIndex-$index" }) { index, text ->
             Surface(
-                shape = flowSegmentShape(index, section.items.size),
+                shape = mawjaSegmentShape(index, section.items.size),
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
                 modifier = Modifier.fillMaxWidth().padding(bottom = MawjaSegmentedGap),
             ) {

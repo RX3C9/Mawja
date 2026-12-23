@@ -26,7 +26,7 @@ import app.mawja.android.ui.components.layout.navigation.LocalMediaNavigator
 import app.mawja.android.ui.components.shared.MawjaBottomSheet
 import app.mawja.android.ui.components.shared.MawjaSheetHeader
 import app.mawja.android.ui.components.shared.defaultSheetExpandedHeight
-import app.mawja.android.ui.components.shared.rememberFlowBottomSheetState
+import app.mawja.android.ui.components.shared.rememberMawjaBottomSheetState
 import app.mawja.android.ui.components.videoplayer.subtitle.SubtitleCustomizer
 import app.mawja.android.ui.components.videoplayer.subtitle.SubtitleStyle
 
@@ -68,7 +68,7 @@ fun SettingsMenuDialog(
     onSheetProgressChange: (Float) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
-    val sheetState = rememberFlowBottomSheetState()
+    val sheetState = rememberMawjaBottomSheetState()
     var currentPage by remember { mutableStateOf(initialPage) }
     var subtitleStyleReturnPage by remember { mutableStateOf(PlayerSettingsPage.Main) }
     val currentTitle =

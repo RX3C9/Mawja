@@ -1,16 +1,14 @@
-/*
- * Copyright (C) 2025-2026 Flow | A-EDev
- *
- * This file is part of Flow (https://github.com/Flow-Tube/Flow).
- *
- * The word lists below are ported from NewPipe Extractor's timeago patterns
- * (https://github.com/TeamNewPipe/NewPipeExtractor, package
- * org.schabi.newpipe.extractor.timeago.patterns, v0.26.5), Copyright (C) the NewPipe
- * contributors, licensed under the GNU General Public License v3, the same licence as Flow.
- * Flow's changes: lowercased, zero-width characters and embedded numerals dropped, regional
- * variants identical to their base language folded into it, Arabic duals added as fixed
- * amounts, and English limited to whole words.
- */
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2025-2026 A-EDev
+// Copyright (C) Mawja contributors. See NOTICE.md for original authors.
+//
+// The word lists below are ported from NewPipe Extractor's timeago patterns
+// (https://github.com/TeamNewPipe/NewPipeExtractor, package
+// org.schabi.newpipe.extractor.timeago.patterns, v0.26.5), Copyright (C) the NewPipe
+// contributors, licensed under the GNU General Public License v3, the same licence as this file.
+// Changes: lowercased, zero-width characters and embedded numerals dropped, regional
+// variants identical to their base language folded into it, Arabic duals added as fixed
+// amounts, and English limited to whole words.
 
 package app.mawja.android.utils.relativedate
 

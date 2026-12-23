@@ -1,8 +1,6 @@
-/*
- * Copyright (C) 2025-2026 Flow | A-EDev
- *
- * This file is part of Flow (https://github.com/Flow-Tube/Flow).
- */
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2025-2026 A-EDev
+// Copyright (C) Mawja contributors. See NOTICE.md for original authors.
 
 package app.mawja.android.data.recommendation.music
 
@@ -114,7 +112,7 @@ class MusicBrainEngine
         ) {
             if (track.videoId.isBlank() || LocalMediaIds.isLocal(track.videoId)) return
             val pct = playedFraction.coerceIn(0.0, 1.0)
-            if (playerPreferences.isDeepFlowCurrentlyActive()) return
+            if (playerPreferences.isDeepMawjaCurrentlyActive()) return
             ensureInitialized()
 
             val signal =
@@ -184,7 +182,7 @@ class MusicBrainEngine
         /** An explicit like counts as a full play regardless of progress and floors the score at 0.8. */
         suspend fun onExplicitLike(track: MusicTrack) {
             if (track.videoId.isBlank() || LocalMediaIds.isLocal(track.videoId)) return
-            if (playerPreferences.isDeepFlowCurrentlyActive()) return
+            if (playerPreferences.isDeepMawjaCurrentlyActive()) return
             ensureInitialized()
 
             val signal = track.toMusicSignal(0.0).copy(isExplicitLike = true)

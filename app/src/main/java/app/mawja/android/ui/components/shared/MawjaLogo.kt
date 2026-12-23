@@ -17,13 +17,13 @@ private const val LOGO_ASPECT = 48f / 36f
 fun MawjaLogo(modifier: Modifier = Modifier) {
     Box(modifier.aspectRatio(LOGO_ASPECT)) {
         Icon(
-            painter = painterResource(R.drawable.ic_flow_badge_shape),
+            painter = painterResource(R.drawable.ic_mawja_badge_shape),
             contentDescription = null,
             tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.fillMaxSize(),
         )
         Icon(
-            painter = painterResource(R.drawable.ic_flow_badge_glyph),
+            painter = painterResource(R.drawable.ic_mawja_badge_glyph),
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onPrimary,
             modifier = Modifier.fillMaxSize(),

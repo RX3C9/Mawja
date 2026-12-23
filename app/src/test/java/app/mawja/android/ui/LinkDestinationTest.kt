@@ -5,8 +5,11 @@ import android.content.Intent
 import android.net.Uri
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.mawja.android.utils.parseYouTubeLink
+import app.mawja.android.widget.core.action.WidgetDeepLink
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
@@ -103,6 +106,16 @@ class LinkDestinationTest {
             linkTextOf(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "Look $url")),
         )
         assertNull(linkTextOf(Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_TEXT, url)))
-        assertNull(linkTextOf(Intent("app.mawja.android.widget.OPEN", Uri.parse("flow://widget/video/$video"))))
+        assertNull(linkTextOf(Intent(WidgetDeepLink.ACTION_OPEN, Uri.parse("mawja://widget/video/$video"))))
+        assertNull(linkTextOf(Intent(WidgetDeepLink.ACTION_OPEN, Uri.parse("flow://widget/video/$video"))))
+    }
+
+    @Test
+    fun `widget taps are told apart from mawja links, including ones placed before the rename`() {
+        assertTrue(WidgetDeepLink.isWidgetLink(Uri.parse("mawja://widget/video/$video")))
+        assertTrue(WidgetDeepLink.isWidgetLink(Uri.parse("flow://widget/route/search")))
+        assertFalse(WidgetDeepLink.isWidgetLink(Uri.parse("mawja://search")))
+        assertFalse(WidgetDeepLink.isWidgetLink(Uri.parse("https://widget/video/$video")))
+        assertFalse(WidgetDeepLink.isWidgetLink(null))
     }
 }

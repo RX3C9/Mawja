@@ -47,7 +47,7 @@ import app.mawja.android.data.local.PlayerPreferences
 import app.mawja.android.data.model.Channel
 import app.mawja.android.data.model.Video
 import app.mawja.android.data.shorts.queue.ShortsQueueSource
-import app.mawja.android.ui.components.layout.LocalFlowBottomInsets
+import app.mawja.android.ui.components.layout.LocalMawjaBottomInsets
 import app.mawja.android.ui.components.layout.floatAboveBottomChrome
 import app.mawja.android.ui.components.layout.topbar.MawjaSearchTopBar
 import app.mawja.android.ui.components.layout.topbar.MawjaTopBar
@@ -188,7 +188,7 @@ fun SubscriptionsScreen(
             }
         },
         snackbarHost = {
-            SnackbarHost(snackbarHostState, Modifier.floatAboveBottomChrome(LocalFlowBottomInsets.current))
+            SnackbarHost(snackbarHostState, Modifier.floatAboveBottomChrome(LocalMawjaBottomInsets.current))
         },
         containerColor = MaterialTheme.colorScheme.background,
         contentWindowInsets = WindowInsets(0.dp),

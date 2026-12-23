@@ -37,7 +37,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.mawja.android.R
-import app.mawja.android.ui.components.layout.LocalFlowBottomInsets
+import app.mawja.android.ui.components.layout.LocalMawjaBottomInsets
 import app.mawja.android.ui.components.shared.MawjaActionButton
 import app.mawja.android.ui.components.shared.drawSegmentedProgress
 
@@ -125,7 +125,7 @@ internal fun OnboardingBottomBar(
         modifier =
             modifier
                 .fillMaxWidth()
-                .padding(bottom = LocalFlowBottomInsets.current.contentBottom)
+                .padding(bottom = LocalMawjaBottomInsets.current.contentBottom)
                 .padding(BottomBarPadding),
         horizontalArrangement = Arrangement.spacedBy(BarSpacing),
         verticalAlignment = Alignment.CenterVertically,

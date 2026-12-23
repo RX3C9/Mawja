@@ -6,39 +6,39 @@ import org.junit.Test
 
 class PrivacyGateTest {
     private fun gate(
-        deepFlow: Boolean,
+        deepMawja: Boolean,
         historyPaused: Boolean = false,
-        scrobbleDuringDeepFlow: Boolean = false,
+        scrobbleDuringDeepMawja: Boolean = false,
     ) = PrivacyGate(
-        deepFlowActive = { deepFlow },
+        deepMawjaActive = { deepMawja },
         watchHistoryPaused = { historyPaused },
-        scrobbleDuringDeepFlow = { scrobbleDuringDeepFlow },
+        scrobbleDuringDeepMawja = { scrobbleDuringDeepMawja },
     )
 
     @Test
     fun `scrobbling runs while Deep Flow is off`() =
         runTest {
-            assertThat(gate(deepFlow = false).allowsScrobbling()).isTrue()
+            assertThat(gate(deepMawja = false).allowsScrobbling()).isTrue()
         }
 
     @Test
     fun `Deep Flow stops scrobbling by default`() =
         runTest {
-            assertThat(gate(deepFlow = true).allowsScrobbling()).isFalse()
+            assertThat(gate(deepMawja = true).allowsScrobbling()).isFalse()
         }
 
     @Test
     fun `Deep Flow scrobbles when the user chose to`() =
         runTest {
-            assertThat(gate(deepFlow = true, scrobbleDuringDeepFlow = true).allowsScrobbling()).isTrue()
+            assertThat(gate(deepMawja = true, scrobbleDuringDeepMawja = true).allowsScrobbling()).isTrue()
         }
 
     @Test
     fun `the gate reports both settings as they are`() =
         runTest {
-            val gate = gate(deepFlow = true, historyPaused = true)
+            val gate = gate(deepMawja = true, historyPaused = true)
 
-            assertThat(gate.isDeepFlowActive()).isTrue()
+            assertThat(gate.isDeepMawjaActive()).isTrue()
             assertThat(gate.isWatchHistoryPaused()).isTrue()
         }
 }

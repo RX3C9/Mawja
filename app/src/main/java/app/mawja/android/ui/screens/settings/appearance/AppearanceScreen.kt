@@ -3,6 +3,7 @@ package app.mawja.android.ui.screens.settings.appearance
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ViewList
 import androidx.compose.material.icons.outlined.AppShortcut
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.material.icons.outlined.MusicNote
@@ -17,6 +18,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -39,6 +41,7 @@ import app.mawja.android.ui.components.shared.MawjaToggleOption
 import app.mawja.android.ui.screens.settings.appearance.theme.PremiumThemeUpsellSheet
 import app.mawja.android.ui.screens.settings.index.AppearanceIndex
 import app.mawja.android.ui.screens.settings.index.DestinationIndex
+import app.mawja.android.ui.startup.CinematicIntroSettings
 import app.mawja.android.ui.theme.AppFont
 import app.mawja.android.ui.theme.GridItemSize
 import app.mawja.android.ui.theme.ThemeCatalog
@@ -75,6 +78,8 @@ internal fun AppearanceScreen(
     val groupBadges by viewModel.groupBadges.collectAsStateWithLifecycle()
     val cardLikeButtons by viewModel.cardLikeButtons.collectAsStateWithLifecycle()
     val cardMarkWatched by viewModel.cardMarkWatched.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    var cinematicIntro by remember { mutableStateOf(CinematicIntroSettings.isEnabled(context)) }
 
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -164,6 +169,15 @@ internal fun AppearanceScreen(
                     onClick = { showSoundPackDialog = true },
                 )
             }
+            switch(
+                AppearanceIndex.cinematicIntro,
+                checked = cinematicIntro,
+                onCheckedChange = { on ->
+                    CinematicIntroSettings.setEnabled(context, on)
+                    cinematicIntro = on
+                },
+                icon = Icons.Outlined.AutoAwesome,
+            )
             nav(
                 AppearanceIndex.interfaceMode,
                 value = interfaceSummary,

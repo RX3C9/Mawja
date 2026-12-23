@@ -111,12 +111,13 @@ internal fun PlaylistHeader(
     actions: PlaylistHeaderActions,
     sortChip: @Composable () -> Unit,
     modifier: Modifier = Modifier,
+    artworkModifier: Modifier = Modifier,
 ) {
     Column(
         modifier = modifier.fillMaxWidth().padding(HeaderPadding),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        PlaylistArtwork(url = state.thumbnailUrl, modifier = Modifier.fillMaxWidth())
+        PlaylistArtwork(url = state.thumbnailUrl, modifier = artworkModifier.fillMaxWidth())
         Spacer(Modifier.size(4.dp))
         PlaylistTitleBlock(state)
         PlaylistPrimaryActions(actions)
@@ -134,12 +135,13 @@ internal fun PlaylistHeaderPane(
     state: PlaylistHeaderState,
     actions: PlaylistHeaderActions,
     modifier: Modifier = Modifier,
+    artworkModifier: Modifier = Modifier,
 ) {
     Column(
         modifier = modifier.padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        PlaylistArtwork(url = state.thumbnailUrl, modifier = Modifier.fillMaxWidth())
+        PlaylistArtwork(url = state.thumbnailUrl, modifier = artworkModifier.fillMaxWidth())
         Spacer(Modifier.size(4.dp))
         PlaylistTitleBlock(state)
         Spacer(Modifier.weight(1f))

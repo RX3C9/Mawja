@@ -22,7 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.mawja.android.R
-import app.mawja.android.ui.components.shared.flowActionShape
+import app.mawja.android.ui.components.shared.mawjaActionShape
 
 private val CardPadding = 16.dp
 private val CardSpacing = 16.dp
@@ -49,7 +49,7 @@ fun RecapEntryCard(
     ) {
         Column(Modifier.padding(CardPadding), verticalArrangement = Arrangement.spacedBy(CardSpacing / 2)) {
             Row(horizontalArrangement = Arrangement.spacedBy(CardSpacing), verticalAlignment = Alignment.CenterVertically) {
-                Surface(modifier = Modifier.size(BadgeSize), shape = flowActionShape(), color = MaterialTheme.colorScheme.primary) {
+                Surface(modifier = Modifier.size(BadgeSize), shape = mawjaActionShape(), color = MaterialTheme.colorScheme.primary) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(Icons.Outlined.Insights, contentDescription = null, modifier = Modifier.size(BadgeIcon))
                     }

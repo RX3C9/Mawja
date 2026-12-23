@@ -23,7 +23,7 @@ import app.mawja.android.innertube.models.SongItem
 import app.mawja.android.innertube.models.YTItem
 import app.mawja.android.innertube.pages.MoodAndGenres
 import app.mawja.android.innertube.pages.SearchSummaryKind
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.music.card.TopResultCard
 import app.mawja.android.ui.components.music.header.MusicSectionHeader
 import app.mawja.android.ui.components.music.item.MusicCollectionRow
@@ -118,7 +118,7 @@ internal fun MusicSearchBody(
     if (!uiState.isSearching) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = flowBottomContentPadding()),
+            contentPadding = PaddingValues(bottom = mawjaBottomContentPadding()),
         ) {
             searchHistoryItems(
                 query = query,
@@ -208,7 +208,7 @@ internal fun MusicSearchBody(
         } else {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(bottom = flowBottomContentPadding()),
+                contentPadding = PaddingValues(bottom = mawjaBottomContentPadding()),
             ) {
                 if (uiState.activeFilter == null && summaries != null) {
                     summaries.forEachIndexed { index, summary ->

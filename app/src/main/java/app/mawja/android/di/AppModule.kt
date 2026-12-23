@@ -37,7 +37,7 @@ object AppModule {
     /** Delegates to the legacy singleton so injected consumers share the one engine the app already runs. */
     @Provides
     @Singleton
-    fun provideFlowNeuroEngine(
+    fun provideMawjaNeuroEngine(
         @ApplicationContext context: Context,
     ): MawjaNeuroEngine = MawjaNeuroEngine.getInstance(context)
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The "F" glyph of the Mawja badge (same tight-crop viewport as
-     ic_flow_badge_shape) so the two layers can be tinted independently. -->
+<!-- The wave-M glyph of the Mawja badge (same tight-crop viewport as
+     ic_mawja_badge_shape) so the two layers can be tinted independently. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="48dp"
     android:height="36dp"

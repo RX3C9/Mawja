@@ -65,7 +65,7 @@ enum class SettingsDestination(
 
     /** Mawja Lab: on-device interface sounds, feed mood, time guardian. */
     LAB("lab", R.string.lab_title),
-    ABOUT("about", R.string.settings_item_about_flow),
+    ABOUT("about", R.string.settings_item_about_mawja),
     REMOTE_GUIDE("remote_guide", R.string.tv_remote_guide_title, ABOUT),
     DIAGNOSTICS("diagnostics", R.string.settings_item_diagnostics),
     BACKGROUND_JOBS("background_jobs", R.string.jobs_title, DIAGNOSTICS),

@@ -49,9 +49,9 @@ import app.mawja.android.ui.components.shared.MediaPlaybackSpeedPicker
 import app.mawja.android.ui.components.shared.audioTrackBitrateLabel
 import app.mawja.android.ui.components.shared.audioTrackFallbackLabel
 import app.mawja.android.ui.components.shared.defaultSheetExpandedHeight
-import app.mawja.android.ui.components.shared.flowRowGroupShape
+import app.mawja.android.ui.components.shared.mawjaRowGroupShape
 import app.mawja.android.ui.components.shared.playbackSpeedLabel
-import app.mawja.android.ui.components.shared.rememberFlowBottomSheetState
+import app.mawja.android.ui.components.shared.rememberMawjaBottomSheetState
 import app.mawja.android.ui.components.videoplayer.settings.PlayerSettingsQualityPage
 import app.mawja.android.ui.screens.shorts.ShortsViewModel
 import kotlinx.coroutines.launch
@@ -84,7 +84,7 @@ internal fun ShortsSettingsSheet(
     onSheetProgressChange: (Float) -> Unit = {},
     bottomContentPadding: Dp = 0.dp,
 ) {
-    val sheetState = rememberFlowBottomSheetState()
+    val sheetState = rememberMawjaBottomSheetState()
     val scope = rememberCoroutineScope()
     val haptic = LocalHapticFeedback.current
     val pageIndex = state.targetIndex
@@ -248,26 +248,26 @@ private fun ShortsSettingsMainPage(
         MawjaNavRow(
             leadingIcon = Icons.Rounded.ThumbUp,
             title = stringResource(R.string.action_want_more),
-            shape = flowRowGroupShape(0, THIS_SHORT_ROWS),
+            shape = mawjaRowGroupShape(0, THIS_SHORT_ROWS),
             onClick = onWantMore,
         )
         MawjaNavRow(
             leadingIcon = Icons.Rounded.NotInterested,
             title = stringResource(R.string.action_not_interested),
-            shape = flowRowGroupShape(1, THIS_SHORT_ROWS),
+            shape = mawjaRowGroupShape(1, THIS_SHORT_ROWS),
             onClick = onNotInterested,
         )
         MawjaNavRow(
             leadingIcon = Icons.Rounded.Block,
             title = stringResource(R.string.dont_show_channel),
             supportingText = stringResource(R.string.dont_show_channel_desc),
-            shape = flowRowGroupShape(2, THIS_SHORT_ROWS),
+            shape = mawjaRowGroupShape(2, THIS_SHORT_ROWS),
             onClick = onBlockChannel,
         )
         MawjaNavRow(
             leadingIcon = Icons.Filled.Download,
             title = stringResource(R.string.download_video),
-            shape = flowRowGroupShape(3, THIS_SHORT_ROWS),
+            shape = mawjaRowGroupShape(3, THIS_SHORT_ROWS),
             onClick = onDownload,
         )
     }
@@ -277,7 +277,7 @@ private fun ShortsSettingsMainPage(
         MawjaNavRow(
             leadingIcon = Icons.Filled.HighQuality,
             title = stringResource(R.string.shorts_quality),
-            shape = flowRowGroupShape(0, 1),
+            shape = mawjaRowGroupShape(0, 1),
             onClick = onQuality,
         )
     }
@@ -288,7 +288,7 @@ private fun ShortsSettingsMainPage(
             leadingIcon = Icons.Filled.Speed,
             title = stringResource(R.string.shorts_playback_speed),
             trailingText = playbackSpeedLabel(settings.playbackSpeed),
-            shape = flowRowGroupShape(0, 1),
+            shape = mawjaRowGroupShape(0, 1),
             onClick = onSpeed,
         )
     }
@@ -298,7 +298,7 @@ private fun ShortsSettingsMainPage(
         MawjaNavRow(
             leadingIcon = Icons.Filled.AudioFile,
             title = stringResource(R.string.shorts_audio_track),
-            shape = flowRowGroupShape(0, 1),
+            shape = mawjaRowGroupShape(0, 1),
             onClick = onAudio,
         )
     }
@@ -309,7 +309,7 @@ private fun ShortsSettingsMainPage(
             leadingIcon = ImageVector.vectorResource(R.drawable.ic_ambient_mode),
             title = stringResource(R.string.player_settings_ambient_mode),
             checked = settings.ambientModeEnabled,
-            shape = flowRowGroupShape(0, 1),
+            shape = mawjaRowGroupShape(0, 1),
             onCheckedChange = onAmbientModeToggle,
         )
     }
@@ -362,7 +362,7 @@ private fun ShortsAudioPage(
                 label = track.label.ifBlank { audioTrackFallbackLabel(index) },
                 supportingText = audioTrackBitrateLabel(track.bitrate),
                 selected = index == state.selectedAudioIndex,
-                shape = flowRowGroupShape(index, tracks.size),
+                shape = mawjaRowGroupShape(index, tracks.size),
                 onClick = { onTrackSelected(index) },
             )
         }

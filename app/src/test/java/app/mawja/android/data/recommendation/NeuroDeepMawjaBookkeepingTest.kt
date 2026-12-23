@@ -10,8 +10,8 @@ import org.junit.Test
  * #1228: what the engine records for itself during Deep Flow (feed memory, seen Shorts, query
  * rotation) works in memory but never reaches storage, and is dropped once Deep Flow ends.
  */
-class NeuroDeepFlowBookkeepingTest {
-    private var deepFlow = true
+class NeuroDeepMawjaBookkeepingTest {
+    private var deepMawja = true
     private val saved = mutableListOf<UserBrain>()
     private val persisted =
         UserBrain(
@@ -27,7 +27,7 @@ class NeuroDeepFlowBookkeepingTest {
             }
         }
     private val engine =
-        MawjaNeuroEngine(mockk(relaxed = true), storage, mockk<NeuroContentStore>(relaxed = true), learningPaused = { deepFlow })
+        MawjaNeuroEngine(mockk(relaxed = true), storage, mockk<NeuroContentStore>(relaxed = true), learningPaused = { deepMawja })
 
     @Test
     fun `Deep Flow impressions stay in memory and never reach a save`() =
@@ -55,7 +55,7 @@ class NeuroDeepFlowBookkeepingTest {
     fun `ending Deep Flow drops the session bookkeeping`() =
         runTest {
             engine.recordFeedImpressions(listOf("during"))
-            deepFlow = false
+            deepMawja = false
             engine.recordFeedImpressions(listOf("after"))
             engine.blockChannel("UCblocked")
 
@@ -66,7 +66,7 @@ class NeuroDeepFlowBookkeepingTest {
     @Test
     fun `outside Deep Flow impressions are saved as before`() =
         runTest {
-            deepFlow = false
+            deepMawja = false
             engine.recordFeedImpressions(listOf("plain"))
             engine.blockChannel("UCblocked")
 

@@ -19,7 +19,7 @@ import app.mawja.android.data.model.Video
 import app.mawja.android.ui.components.FeedGridLayout
 import app.mawja.android.ui.components.home.ContinueWatchingShelf
 import app.mawja.android.ui.components.home.ContinueWatchingShelfDefaults
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.motion.rememberFirstLoadStagger
 import app.mawja.android.ui.components.motion.staggeredAppear
 import app.mawja.android.ui.components.shared.MawjaFeedProgress
@@ -86,7 +86,7 @@ internal fun HomeFeedGrid(
                 .dpadFocusGroup()
                 .testTag("home_feed"),
         state = gridState,
-        contentPadding = plan.contentPadding(top = FeedTopPadding, bottom = flowBottomContentPadding()),
+        contentPadding = plan.contentPadding(top = FeedTopPadding, bottom = mawjaBottomContentPadding()),
         verticalArrangement = Arrangement.spacedBy(plan.rowSpacing),
     ) {
         itemsIndexed(

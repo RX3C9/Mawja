@@ -44,7 +44,7 @@ import app.mawja.android.data.model.Video
 import app.mawja.android.data.music.model.MusicTrack
 import app.mawja.android.ui.TabScrollEventBus
 import app.mawja.android.ui.components.layout.MawjaBottomInsets
-import app.mawja.android.ui.components.layout.LocalFlowBottomInsets
+import app.mawja.android.ui.components.layout.LocalMawjaBottomInsets
 import app.mawja.android.ui.components.shared.MediaMiniBarDefaults
 import app.mawja.android.ui.screens.home.HomeViewModel
 import app.mawja.android.ui.screens.music.MusicPlayerViewModel
@@ -171,7 +171,7 @@ fun TvShell(
                     .focusRestorer()
                     .focusGroup(),
         ) {
-            CompositionLocalProvider(LocalFlowBottomInsets provides bottomInsets) {
+            CompositionLocalProvider(LocalMawjaBottomInsets provides bottomInsets) {
                 TvNavHost(
                     navController = navController,
                     startRoute = navigation.startTab.route,

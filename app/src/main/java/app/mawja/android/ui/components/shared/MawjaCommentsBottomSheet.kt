@@ -34,7 +34,7 @@ import app.mawja.android.R
 import app.mawja.android.data.model.Comment
 import app.mawja.android.ui.components.shared.MawjaBottomSheet
 import app.mawja.android.ui.components.shared.defaultSheetExpandedHeight
-import app.mawja.android.ui.components.shared.rememberFlowBottomSheetState
+import app.mawja.android.ui.components.shared.rememberMawjaBottomSheetState
 
 @Composable
 fun MawjaCommentsBottomSheet(
@@ -61,7 +61,7 @@ fun MawjaCommentsBottomSheet(
     dismissOnOutsideTap: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
-    val sheetState = rememberFlowBottomSheetState()
+    val sheetState = rememberMawjaBottomSheetState()
     val commentsListState = rememberLazyListState()
     val tint = rememberMediaArtworkTint(artworkUrl)
 

@@ -95,15 +95,15 @@ class MawjaBottomInsets(
 }
 
 /** Provided once by the app shell; the instance never changes, only the states behind it. */
-val LocalFlowBottomInsets = staticCompositionLocalOf { MawjaBottomInsets.None }
+val LocalMawjaBottomInsets = staticCompositionLocalOf { MawjaBottomInsets.None }
 
 /** The end padding a scrolling page needs: the settled chrome plus [extra] breathing room. */
 @Composable
-fun flowBottomContentPadding(extra: Dp = 16.dp): Dp = LocalFlowBottomInsets.current.contentBottom + extra
+fun mawjaBottomContentPadding(extra: Dp = 16.dp): Dp = LocalMawjaBottomInsets.current.contentBottom + extra
 
 /** [PaddingValues] for a scrolling page whose bottom must clear the app's bottom chrome. */
 @Composable
-fun flowContentPadding(
+fun mawjaContentPadding(
     horizontal: Dp = 0.dp,
     top: Dp = 0.dp,
     extraBottom: Dp = 16.dp,
@@ -112,7 +112,7 @@ fun flowContentPadding(
         start = horizontal,
         top = top,
         end = horizontal,
-        bottom = flowBottomContentPadding(extraBottom),
+        bottom = mawjaBottomContentPadding(extraBottom),
     )
 
 /**

@@ -43,7 +43,7 @@ import app.mawja.android.data.music.model.MusicPlaylist
 import app.mawja.android.data.music.model.MusicTrack
 import app.mawja.android.data.recommendation.music.MusicArtistInsights
 import app.mawja.android.ui.LocalStatusBarHero
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.layout.topbar.MawjaTopBar
 import app.mawja.android.ui.components.music.common.rememberMusicCollectionColorScheme
 import app.mawja.android.ui.components.music.detail.ArtistBio
@@ -63,7 +63,7 @@ import app.mawja.android.ui.components.music.sheet.toCollectionActionItem
 import app.mawja.android.ui.components.shared.MawjaErrorState
 import app.mawja.android.ui.components.shared.MawjaSegmentedGap
 import app.mawja.android.ui.components.shared.dpadDownTo
-import app.mawja.android.ui.components.shared.flowSegmentShape
+import app.mawja.android.ui.components.shared.mawjaSegmentShape
 import app.mawja.android.ui.theme.Dimensions
 import app.mawja.android.utils.formatViewCount
 import kotlinx.coroutines.launch
@@ -200,7 +200,7 @@ fun ArtistPage(
         ) { _ ->
             LazyColumn(
                 state = scrollState,
-                contentPadding = PaddingValues(bottom = flowBottomContentPadding(32.dp)),
+                contentPadding = PaddingValues(bottom = mawjaBottomContentPadding(32.dp)),
                 modifier = Modifier.fillMaxSize().focusRequester(contentFocus),
             ) {
                 item(key = "hero") {
@@ -389,7 +389,7 @@ private fun LazyListScope.segmentedTracks(
         MusicTrackItem(
             track = track,
             index = index + 1,
-            shape = flowSegmentShape(index = index, count = tracks.size),
+            shape = mawjaSegmentShape(index = index, count = tracks.size),
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             isDownloaded = downloadedTrackIds.contains(track.videoId),
             onClick = { onTrackClick(track, queue) },

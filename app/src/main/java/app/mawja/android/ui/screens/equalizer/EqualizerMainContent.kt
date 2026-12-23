@@ -50,7 +50,7 @@ import app.mawja.android.ui.components.equalizer.EqResponseGraph
 import app.mawja.android.ui.components.equalizer.PanelRow
 import app.mawja.android.ui.components.equalizer.activePresetName
 import app.mawja.android.ui.components.equalizer.formatGain
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.shared.MawjaConnectedToggleGroup
 import app.mawja.android.ui.components.shared.MawjaMaxContentWidth
 import app.mawja.android.ui.components.shared.MawjaNavRow
@@ -61,7 +61,7 @@ import app.mawja.android.ui.components.shared.MawjaSegmentedGap
 import app.mawja.android.ui.components.shared.MawjaSidePanes
 import app.mawja.android.ui.components.shared.MawjaSwitchRow
 import app.mawja.android.ui.components.shared.MawjaToggleOption
-import app.mawja.android.ui.components.shared.flowRowGroupShape
+import app.mawja.android.ui.components.shared.mawjaRowGroupShape
 
 private val ItemInset = 12.dp
 private val PhoneGraphHeight = 220.dp
@@ -88,7 +88,7 @@ internal fun EqualizerMainContent(
     onSystemEqualizer: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
-    val bottom = flowBottomContentPadding(BottomSpacing)
+    val bottom = mawjaBottomContentPadding(BottomSpacing)
     val list: @Composable (LazyListScope.() -> Unit) -> Unit = { content ->
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
@@ -166,7 +166,7 @@ private class EqSections(
                         checked = state.enabled,
                         onCheckedChange = viewModel::setEnabled,
                         leadingIcon = Icons.Rounded.GraphicEq,
-                        shape = flowRowGroupShape(0, 2),
+                        shape = mawjaRowGroupShape(0, 2),
                     )
                     val edited = state.isEdited
                     MawjaNavRow(
@@ -174,7 +174,7 @@ private class EqSections(
                         supportingText = stringResource(if (edited) R.string.eq_edited else R.string.eq_presets),
                         onClick = onOpenPresets,
                         leadingIcon = Icons.Outlined.LibraryMusic,
-                        shape = flowRowGroupShape(1, 2),
+                        shape = mawjaRowGroupShape(1, 2),
                         trailingContent =
                             if (edited) {
                                 {
@@ -262,7 +262,7 @@ private class EqSections(
                 EqBandRow(
                     index = index,
                     band = band,
-                    shape = flowRowGroupShape(index, bandList.size + 1),
+                    shape = mawjaRowGroupShape(index, bandList.size + 1),
                     selected = selectedBand == index,
                     onClick = { onSelectBand(index) },
                     onToggle = { viewModel.toggleBand(index) },
@@ -277,7 +277,7 @@ private class EqSections(
                     leadingIcon = Icons.Rounded.Add,
                     showChevron = false,
                     enabled = bandList.size < EqLimits.MAX_BANDS,
-                    shape = flowRowGroupShape(bandList.size, bandList.size + 1),
+                    shape = mawjaRowGroupShape(bandList.size, bandList.size + 1),
                 )
             }
         }
@@ -332,14 +332,14 @@ private class EqSections(
                             supportingText = autoPreampSummary(state),
                             checked = state.autoPreamp,
                             onCheckedChange = viewModel::setAutoPreamp,
-                            shape = flowRowGroupShape(0, rows),
+                            shape = mawjaRowGroupShape(0, rows),
                         )
                         if (!state.autoPreamp) {
-                            PanelRow(shape = flowRowGroupShape(1, rows)) {
+                            PanelRow(shape = mawjaRowGroupShape(1, rows)) {
                                 ManualPreamp(value = state.active.curve.preamp, onValueChange = viewModel::setPreamp)
                             }
                         }
-                        PanelRow(shape = flowRowGroupShape(rows - 1, rows)) {
+                        PanelRow(shape = mawjaRowGroupShape(rows - 1, rows)) {
                             EqBassBoostSlider(
                                 value = state.bassBoost,
                                 onValueChange = viewModel::setBassBoost,
@@ -363,7 +363,7 @@ private class EqSections(
                         onClick = open,
                         leadingIcon = Icons.AutoMirrored.Outlined.OpenInNew,
                         showChevron = false,
-                        shape = flowRowGroupShape(0, 1),
+                        shape = mawjaRowGroupShape(0, 1),
                     )
                 }
             }

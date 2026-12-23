@@ -41,7 +41,7 @@ import app.mawja.android.R
 import app.mawja.android.data.model.PlaylistInfo
 import app.mawja.android.data.playlist.PlaylistImport
 import app.mawja.android.data.playlist.PlaylistListOrder
-import app.mawja.android.ui.components.layout.LocalFlowBottomInsets
+import app.mawja.android.ui.components.layout.LocalMawjaBottomInsets
 import app.mawja.android.ui.components.layout.floatAboveBottomChrome
 import app.mawja.android.ui.components.layout.topbar.MawjaTopBar
 import app.mawja.android.ui.components.library.PlaylistCreationFabMenu
@@ -251,7 +251,7 @@ fun PlaylistsScreen(
                     modifier =
                         Modifier
                             .align(Alignment.BottomEnd)
-                            .floatAboveBottomChrome(LocalFlowBottomInsets.current)
+                            .floatAboveBottomChrome(LocalMawjaBottomInsets.current)
                             .padding(FabMenuPadding),
                 )
             }

@@ -1,8 +1,6 @@
-/*
- * Copyright (C) 2025-2026 Flow | A-EDev
- *
- * This file is part of Flow (https://github.com/Flow-Tube/Flow).
- */
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2025-2026 A-EDev
+// Copyright (C) Mawja contributors. See NOTICE.md for original authors.
 
 package app.mawja.android.ui.components.music.card
 
@@ -50,7 +48,7 @@ import app.mawja.android.innertube.models.PlaylistItem
 import app.mawja.android.innertube.models.SongItem
 import app.mawja.android.innertube.models.YTItem
 import app.mawja.android.ui.components.music.common.rememberMusicArtworkColors
-import app.mawja.android.ui.components.shared.flowArtistShape
+import app.mawja.android.ui.components.shared.mawjaArtistShape
 
 private val TopResultArtworkSize = 104.dp
 private const val SUBTITLE_ALPHA = 0.8f
@@ -102,7 +100,7 @@ fun TopResultCard(
                     modifier =
                         Modifier
                             .size(TopResultArtworkSize)
-                            .clip(if (item is ArtistItem) flowArtistShape() else MaterialTheme.shapes.large),
+                            .clip(if (item is ArtistItem) mawjaArtistShape() else MaterialTheme.shapes.large),
                     contentScale = ContentScale.Crop,
                 )
                 Spacer(modifier = Modifier.width(20.dp))

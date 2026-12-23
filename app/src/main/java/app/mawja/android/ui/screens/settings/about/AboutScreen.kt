@@ -56,7 +56,7 @@ private enum class AboutDialog { CHANGELOG, DEVICE, NOTICES, REPORT }
 private const val WEBSITE_URL = "https://rx3c9.github.io/Mawja"
 private const val GITHUB_URL = "https://github.com/RX3C9/Mawja"
 private const val CREATOR_URL = "https://github.com/RX3C9"
-private const val FLOW_URL = "https://github.com/Flow-Tube/Flow"
+private const val ORIGINAL_PROJECT_URL = "https://github.com/Flow-Tube/Flow"
 private const val NEWPIPE_URL = "https://github.com/TeamNewPipe/NewPipeExtractor"
 private const val LICENSE_URL = "https://github.com/RX3C9/Mawja/blob/main/License"
 private const val CREATOR_AVATAR_URL = "https://github.com/RX3C9.png?size=144"
@@ -78,7 +78,7 @@ internal fun AboutScreen(
     val open = { url: String -> runCatching { uriHandler.openUri(url) } }
 
     SettingsPage(
-        title = stringResource(R.string.settings_item_about_flow),
+        title = stringResource(R.string.settings_item_about_mawja),
         onBack = onBack,
         highlight = highlight,
     ) {
@@ -101,7 +101,7 @@ internal fun AboutScreen(
         }
         group(key = "about.legal", header = R.string.section_legal) {
             nav(AboutIndex.license, icon = Icons.Outlined.Description, showChevron = false, onClick = { open(LICENSE_URL) })
-            nav(AboutIndex.basedOn, icon = Icons.Outlined.Favorite, showChevron = false, onClick = { open(FLOW_URL) })
+            nav(AboutIndex.basedOn, icon = Icons.Outlined.Favorite, showChevron = false, onClick = { open(ORIGINAL_PROJECT_URL) })
             nav(AboutIndex.newPipe, icon = Icons.Outlined.Extension, showChevron = false, onClick = { open(NEWPIPE_URL) })
             nav(AboutIndex.notices, icon = Icons.Outlined.Gavel, showChevron = false, onClick = { dialog = AboutDialog.NOTICES })
         }

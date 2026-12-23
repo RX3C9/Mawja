@@ -166,7 +166,7 @@ fun MediaDownloadDialog(
                                 )
                                 if (subtitleOptions.isNotEmpty()) rememberDownloadSubtitleChoice(audioLangPref, subtitleChoice)
                             },
-                            shape = flowRowGroupShape(streamIndex, distinctFormats.size),
+                            shape = mawjaRowGroupShape(streamIndex, distinctFormats.size),
                             color = MaterialTheme.colorScheme.surfaceContainerHigh,
                             modifier = Modifier.fillMaxWidth(),
                         ) {
@@ -244,7 +244,7 @@ fun MediaDownloadDialog(
                                             ).show()
                                     }
                                 },
-                                shape = flowRowGroupShape(audioIndex, audioFormats.size),
+                                shape = mawjaRowGroupShape(audioIndex, audioFormats.size),
                                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
                                 modifier = Modifier.fillMaxWidth(),
                             ) {

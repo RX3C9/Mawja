@@ -96,7 +96,7 @@ class KizzyDiscordPresenceTransport(
 
     private suspend fun linkAccount(): DiscordLinkResult {
         val activity = activityReference.get()
-            ?: return fail(R.string.discord_error_open_flow)
+            ?: return fail(R.string.discord_error_open_mawja)
         val result = DiscordLoginBroker.begin()
             ?: return fail(R.string.discord_error_connection_in_progress)
 
@@ -361,7 +361,7 @@ class KizzyDiscordPresenceTransport(
         heartbeatJob = null
         readySignal?.cancel()
         readySignal = null
-        socket?.close(1000, "Flow Discord presence closed")
+        socket?.close(1000, "Mawja Discord presence closed")
         socket = null
         sequence = null
         heartbeatTracker.reset()

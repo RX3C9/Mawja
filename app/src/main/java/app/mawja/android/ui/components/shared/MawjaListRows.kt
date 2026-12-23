@@ -282,10 +282,10 @@ fun MawjaRowGroup(
 
 /** The shape of row [index] of [count] inside a [MawjaRowGroup]. */
 @Composable
-fun flowRowGroupShape(
+fun mawjaRowGroupShape(
     index: Int,
     count: Int,
-): Shape = flowSegmentShape(index = index, count = count)
+): Shape = mawjaSegmentShape(index = index, count = count)
 
 /**
  * Colours for a row: a grouped row sits on its own container so the segmented group reads as one

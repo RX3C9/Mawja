@@ -42,7 +42,7 @@ import app.mawja.android.data.model.Video
 import app.mawja.android.data.model.toMusicTrack
 import app.mawja.android.data.model.toVideo
 import app.mawja.android.data.music.model.MusicTrack
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.shared.FastScrollbar
 import app.mawja.android.ui.components.shared.MawjaFilterChip
 import app.mawja.android.ui.components.shared.MediaRowAction
@@ -233,7 +233,7 @@ internal fun HistoryList(
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = flowBottomContentPadding()),
+            contentPadding = PaddingValues(bottom = mawjaBottomContentPadding()),
             verticalArrangement = Arrangement.spacedBy(ItemSpacing),
         ) {
             groupedEntries.forEach { (sectionKey, sectionEntries) ->

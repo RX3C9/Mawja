@@ -9,6 +9,9 @@ private val VersionParts = Regex("""\d+""")
 private val HeaderLine = Regex("""^(VERSION|DATE|STATUS):\s*(.*)$""")
 private val BulletPrefixes = listOf("- ", "* ", "• ")
 
+/** The banner line a note opens with; the older notes carried the pre-rename one. */
+private val ChangeLogBanners = listOf("MAWJA CHANGE LOG", "FLOW CHANGE LOG")
+
 /** One block of a release: a heading such as "New features" and the changes under it. */
 @Immutable
 data class ChangelogSection(
@@ -86,7 +89,7 @@ internal fun parseChangelog(
                 items += line.removePrefix(bullet).trim()
             }
 
-            line.equals("FLOW CHANGE LOG", ignoreCase = true) -> {
+            ChangeLogBanners.any { line.equals(it, ignoreCase = true) } -> {
                 Unit
             }
 

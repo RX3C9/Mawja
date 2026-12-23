@@ -21,14 +21,14 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import app.mawja.android.R
 import app.mawja.android.innertube.pages.MoodAndGenres
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.layout.topbar.MawjaTopBar
 import app.mawja.android.ui.components.music.section.MoodCategorySection
 import app.mawja.android.ui.components.shared.MawjaEmptyState
 import app.mawja.android.ui.components.shared.MawjaErrorState
 import app.mawja.android.ui.components.shared.ShimmerHost
 import app.mawja.android.ui.components.shared.ShimmerMoodButton
-import app.mawja.android.ui.components.shared.flowGridColumns
+import app.mawja.android.ui.components.shared.mawjaGridColumns
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -41,7 +41,7 @@ fun MoodsAndGenresScreen(
     val isLoading by viewModel.isLoading.collectAsState()
     val error by viewModel.error.collectAsState()
 
-    val itemsPerRow = flowGridColumns(compact = 2, medium = 3, expanded = 4)
+    val itemsPerRow = mawjaGridColumns(compact = 2, medium = 3, expanded = 4)
 
     Scaffold(
         topBar = {
@@ -63,7 +63,7 @@ fun MoodsAndGenresScreen(
                 isLoading && moodAndGenresList == null -> {
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(bottom = flowBottomContentPadding()),
+                        contentPadding = PaddingValues(bottom = mawjaBottomContentPadding()),
                     ) {
                         item(key = "shimmer_loading") {
                             ShimmerHost(
@@ -106,7 +106,7 @@ fun MoodsAndGenresScreen(
                 else -> {
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(bottom = flowBottomContentPadding()),
+                        contentPadding = PaddingValues(bottom = mawjaBottomContentPadding()),
                     ) {
                         moodAndGenresList?.forEachIndexed { index, moodCategory ->
                             item(key = "category_$index") {

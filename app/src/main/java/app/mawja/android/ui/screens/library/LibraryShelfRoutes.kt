@@ -24,6 +24,8 @@ import app.mawja.android.ui.components.library.LibraryShelf
 import app.mawja.android.ui.components.library.LibraryShelfPlaceholder
 import app.mawja.android.ui.components.library.LibraryShortsShelf
 import app.mawja.android.ui.components.library.LibraryVideoCard
+import app.mawja.android.ui.components.motion.SharedHeroKeys
+import app.mawja.android.ui.components.motion.mawjaSharedHero
 import kotlinx.coroutines.flow.StateFlow
 
 @Composable
@@ -102,6 +104,7 @@ internal fun LibraryPlaylistsShelf(
                 onClick = { onVideoPlaylistClick(playlist.id) },
                 layout = PlaylistCardLayout.SHELF,
                 modifier = Modifier.width(cardWidth),
+                artworkModifier = Modifier.mawjaSharedHero(SharedHeroKeys.playlistArtwork(playlist.id)),
             )
         }
         items(

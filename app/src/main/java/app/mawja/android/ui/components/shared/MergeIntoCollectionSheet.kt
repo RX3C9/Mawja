@@ -63,7 +63,7 @@ fun MergeIntoCollectionSheet(
 ) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberFlowSheetState(),
+        sheetState = rememberMawjaSheetState(),
         containerColor = MaterialTheme.colorScheme.surface,
     ) {
         Column(

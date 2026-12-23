@@ -60,6 +60,7 @@ import app.mawja.android.ui.linkTextOf
 import app.mawja.android.ui.musicCollectionRoute
 import app.mawja.android.ui.screens.crash.CrashReportScreen
 import app.mawja.android.ui.screens.update.UPDATE_ROUTE
+import app.mawja.android.ui.startup.CinematicIntroHost
 import app.mawja.android.ui.startup.MawjaTheme
 import app.mawja.android.ui.startup.SplashController
 import app.mawja.android.ui.startup.ThemeSettings
@@ -171,7 +172,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun videoLifecycleLog(message: String) {
-        Log.w("FlowVideoLifecycle", "$message | ${lifecyclePlaybackSnapshot()}")
+        Log.w("MawjaVideoLifecycle", "$message | ${lifecyclePlaybackSnapshot()}")
     }
 
     override fun attachBaseContext(newBase: Context) {
@@ -374,6 +375,10 @@ class MainActivity : ComponentActivity() {
                                 app.mawja.android.remote.RemoteControlOverlay(remoteConfig, entitlementsRepository, appUpdater)
                                 app.mawja.android.account.ModerationOverlay(accountBackend)
                                 app.mawja.android.orbit.OrbitHost(orbit.get(), onOpenVideo = { links.openVideo(it) })
+                                // Cinematic wave-M intro, above everything for at most 900 ms (premium FULL budget only).
+                                if (appUiRoot != AppUiRoot.TV) {
+                                    CinematicIntroHost(isContentReady = { splashController.contentReady })
+                                }
                             }
                         }
                     }
@@ -513,7 +518,10 @@ class MainActivity : ComponentActivity() {
             app.mawja.android.shortcuts.AppShortcuts.reportUsed(this, id)
         }
         // mawja:// links: launcher shortcuts (#79) and announcement buttons.
-        if (intent.data?.scheme.equals(app.mawja.android.shortcuts.ShortcutPlan.SCHEME, ignoreCase = true)) {
+        // Widget taps carry a mawja://widget/… Uri only to keep their PendingIntents apart; they are handled below.
+        if (intent.data?.scheme.equals(app.mawja.android.shortcuts.ShortcutPlan.SCHEME, ignoreCase = true) &&
+            !app.mawja.android.widget.core.action.WidgetDeepLink.isWidgetLink(intent.data)
+        ) {
             if (!isRestoringState) {
                 val route = app.mawja.android.shortcuts.ShortcutPlan.parse(intent.data?.toString())?.let(::routeForMawjaLink)
                 if (route != null) links.openRoute(route) else Toast.makeText(this, R.string.link_not_supported, Toast.LENGTH_LONG).show()

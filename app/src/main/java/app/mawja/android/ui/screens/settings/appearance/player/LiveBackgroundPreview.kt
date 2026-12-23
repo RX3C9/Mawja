@@ -38,11 +38,11 @@ private val LivePreviewHeight = 72.dp
 internal fun LiveBackgroundPreview(
     style: LiveBackgroundStyle,
     locked: Boolean,
-    flowStyle: MusicPlayerBackgroundStyle,
+    backgroundStyle: MusicPlayerBackgroundStyle,
     followLightTheme: Boolean,
 ) {
     if (style == LiveBackgroundStyle.OFF) {
-        MusicBackgroundPreview(flowStyle, followLightTheme)
+        MusicBackgroundPreview(backgroundStyle, followLightTheme)
         return
     }
     val context = LocalContext.current

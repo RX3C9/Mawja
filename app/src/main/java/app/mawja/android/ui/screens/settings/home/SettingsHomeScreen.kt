@@ -57,7 +57,7 @@ internal fun SettingsHomeScreen(
     viewModel: SettingsHomeViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
-    val deepFlow by viewModel.deepFlow.collectAsStateWithLifecycle()
+    val deepMawja by viewModel.deepMawja.collectAsStateWithLifecycle()
     val persona by viewModel.persona.collectAsStateWithLifecycle()
     val updateCheck by viewModel.updateCheck.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -119,7 +119,7 @@ internal fun SettingsHomeScreen(
                     SettingsHomeState(
                         selected = selected,
                         persona = persona,
-                        deepFlow = deepFlow,
+                        deepMawja = deepMawja,
                         updateCheckingLabel = checkingLabel.takeIf { updateCheck == UpdateCheckState.Checking },
                         selectedRowFocus = selectedRowFocus,
                     ),
@@ -127,11 +127,11 @@ internal fun SettingsHomeScreen(
                     SettingsHomeActions(
                         onOpen = onOpen,
                         onOpenDonations = onOpenDonations,
-                        onDeepFlowChange = viewModel::setDeepFlowEnabled,
+                        onDeepMawjaChange = viewModel::setDeepMawjaEnabled,
                         onDurationClick = { showDurationDialog = true },
-                        onSaveHistoryChange = viewModel::setDeepFlowSaveToHistory,
-                        onScrobbleChange = viewModel::setDeepFlowScrobble,
-                        onShowOnSearchChange = viewModel::setDeepFlowOnSearch,
+                        onSaveHistoryChange = viewModel::setDeepMawjaSaveToHistory,
+                        onScrobbleChange = viewModel::setDeepMawjaScrobble,
+                        onShowOnSearchChange = viewModel::setDeepMawjaOnSearch,
                         onCheckForUpdates = viewModel::checkForUpdates,
                     ),
             )
@@ -140,12 +140,12 @@ internal fun SettingsHomeScreen(
 
     if (showDurationDialog) {
         MawjaChoiceDialog(
-            title = stringResource(R.string.deep_flow_dialog_title),
-            description = stringResource(R.string.deep_flow_dialog_body),
+            title = stringResource(R.string.deep_mawja_dialog_title),
+            description = stringResource(R.string.deep_mawja_dialog_body),
             icon = Icons.Outlined.Timer,
-            options = DeepFlowDurations.map { MawjaChoice(it, deepFlowDurationLabel(it)) },
-            selected = deepFlow.expireHours,
-            onSelect = viewModel::setDeepFlowExpireHours,
+            options = DeepMawjaDurations.map { MawjaChoice(it, deepMawjaDurationLabel(it)) },
+            selected = deepMawja.expireHours,
+            onSelect = viewModel::setDeepMawjaExpireHours,
             onDismiss = { showDurationDialog = false },
         )
     }
@@ -164,7 +164,7 @@ private fun UpdateCheckFeedback(
     snackbarHostState: SnackbarHostState,
     onConsumed: () -> Unit,
 ) {
-    val upToDate = stringResource(R.string.flow_is_up_to_date)
+    val upToDate = stringResource(R.string.mawja_is_up_to_date)
     val failed = stringResource(R.string.update_check_failed)
     LaunchedEffect(state) {
         val message =

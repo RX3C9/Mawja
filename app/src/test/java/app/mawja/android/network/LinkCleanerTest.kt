@@ -39,7 +39,7 @@ class LinkCleanerTest {
             "https://www.youtube.com/watch?v=abcdefghijk&t=10s",
             "https://youtu.be/abcdefghijk",
             "mailto:me@example.com?utm_source=x",
-            "flow://widget/video/abc?si=1",
+            "mawja://widget/video/abc?si=1",
             "not a link",
         ).forEach { assertThat(LinkCleaner.clean(it)).isEqualTo(it) }
     }

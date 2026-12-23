@@ -36,7 +36,7 @@ internal fun resolveMigratedHideWatchedPreference(
 
 private val Context.playerPreferencesDataStore: DataStore<Preferences> by safePreferencesDataStore(name = "player_preferences")
 
-const val DEEP_FLOW_NEVER_EXPIRES_HOURS = 0
+const val DEEP_MAWJA_NEVER_EXPIRES_HOURS = 0
 private const val PLAYLIST_SORT_SEPARATOR = "|"
 private const val CHANNEL_SPEED_SEPARATOR = "|"
 const val CONTENT_LANGUAGE_FOLLOW_APP = "app"
@@ -418,12 +418,12 @@ class PlayerPreferences(
         val HIDE_UNPLAYABLE_SUBSCRIPTIONS = booleanPreferencesKey("hide_unplayable_subscriptions")
 
         // Deep Flow (Incognito / No-Engine) mode
-        val DEEP_FLOW_ACTIVE = booleanPreferencesKey("deep_flow_active")
-        val DEEP_FLOW_ACTIVATED_AT = longPreferencesKey("deep_flow_activated_at")
-        val DEEP_FLOW_EXPIRE_HOURS = intPreferencesKey("deep_flow_expire_hours")
-        val DEEP_FLOW_SAVE_HISTORY = booleanPreferencesKey("deep_flow_save_history")
-        val DEEP_FLOW_SCROBBLE = booleanPreferencesKey("deep_flow_scrobble")
-        val DEEP_FLOW_ON_SEARCH = booleanPreferencesKey("deep_flow_on_search")
+        val DEEP_MAWJA_ACTIVE = booleanPreferencesKey("deep_flow_active")
+        val DEEP_MAWJA_ACTIVATED_AT = longPreferencesKey("deep_flow_activated_at")
+        val DEEP_MAWJA_EXPIRE_HOURS = intPreferencesKey("deep_flow_expire_hours")
+        val DEEP_MAWJA_SAVE_HISTORY = booleanPreferencesKey("deep_flow_save_history")
+        val DEEP_MAWJA_SCROBBLE = booleanPreferencesKey("deep_flow_scrobble")
+        val DEEP_MAWJA_ON_SEARCH = booleanPreferencesKey("deep_flow_on_search")
 
         // Home subscription feed rotation cursor
         val HOME_SUBS_ROTATION_CURSOR = intPreferencesKey("home_subs_rotation_cursor")
@@ -3705,66 +3705,66 @@ class PlayerPreferences(
 
     // DEEP FLOW (INCOGNITO / NO-ENGINE) MODE
 
-    val deepFlowActive: Flow<Boolean> =
+    val deepMawjaActive: Flow<Boolean> =
         context.playerPreferencesDataStore.data
-            .map { preferences -> preferences[Keys.DEEP_FLOW_ACTIVE] ?: false }
+            .map { preferences -> preferences[Keys.DEEP_MAWJA_ACTIVE] ?: false }
 
-    val deepFlowActivatedAt: Flow<Long> =
+    val deepMawjaActivatedAt: Flow<Long> =
         context.playerPreferencesDataStore.data
-            .map { preferences -> preferences[Keys.DEEP_FLOW_ACTIVATED_AT] ?: 0L }
+            .map { preferences -> preferences[Keys.DEEP_MAWJA_ACTIVATED_AT] ?: 0L }
 
-    val deepFlowExpireHours: Flow<Int> =
+    val deepMawjaExpireHours: Flow<Int> =
         context.playerPreferencesDataStore.data
-            .map { preferences -> preferences[Keys.DEEP_FLOW_EXPIRE_HOURS] ?: 4 }
+            .map { preferences -> preferences[Keys.DEEP_MAWJA_EXPIRE_HOURS] ?: 4 }
 
-    val deepFlowSaveToHistory: Flow<Boolean> =
+    val deepMawjaSaveToHistory: Flow<Boolean> =
         context.playerPreferencesDataStore.data
-            .map { preferences -> preferences[Keys.DEEP_FLOW_SAVE_HISTORY] ?: false }
+            .map { preferences -> preferences[Keys.DEEP_MAWJA_SAVE_HISTORY] ?: false }
 
-    suspend fun setDeepFlowSaveToHistory(enabled: Boolean) {
+    suspend fun setDeepMawjaSaveToHistory(enabled: Boolean) {
         context.playerPreferencesDataStore.edit { preferences ->
-            preferences[Keys.DEEP_FLOW_SAVE_HISTORY] = enabled
+            preferences[Keys.DEEP_MAWJA_SAVE_HISTORY] = enabled
         }
     }
 
-    suspend fun isDeepFlowSaveToHistoryEnabled(): Boolean =
-        context.playerPreferencesDataStore.data.first()[Keys.DEEP_FLOW_SAVE_HISTORY] ?: false
+    suspend fun isDeepMawjaSaveToHistoryEnabled(): Boolean =
+        context.playerPreferencesDataStore.data.first()[Keys.DEEP_MAWJA_SAVE_HISTORY] ?: false
 
-    val deepFlowScrobble: Flow<Boolean> =
+    val deepMawjaScrobble: Flow<Boolean> =
         context.playerPreferencesDataStore.data
-            .map { preferences -> preferences[Keys.DEEP_FLOW_SCROBBLE] ?: false }
+            .map { preferences -> preferences[Keys.DEEP_MAWJA_SCROBBLE] ?: false }
 
-    suspend fun setDeepFlowScrobble(enabled: Boolean) {
+    suspend fun setDeepMawjaScrobble(enabled: Boolean) {
         context.playerPreferencesDataStore.edit { preferences ->
-            preferences[Keys.DEEP_FLOW_SCROBBLE] = enabled
+            preferences[Keys.DEEP_MAWJA_SCROBBLE] = enabled
         }
     }
 
     /** Off by default: the search screen shows its Deep Flow switch only once this is turned on. */
-    val deepFlowOnSearch: Flow<Boolean> =
+    val deepMawjaOnSearch: Flow<Boolean> =
         context.playerPreferencesDataStore.data
-            .map { preferences -> preferences[Keys.DEEP_FLOW_ON_SEARCH] ?: false }
+            .map { preferences -> preferences[Keys.DEEP_MAWJA_ON_SEARCH] ?: false }
 
-    suspend fun setDeepFlowOnSearch(enabled: Boolean) {
+    suspend fun setDeepMawjaOnSearch(enabled: Boolean) {
         context.playerPreferencesDataStore.edit { preferences ->
-            preferences[Keys.DEEP_FLOW_ON_SEARCH] = enabled
+            preferences[Keys.DEEP_MAWJA_ON_SEARCH] = enabled
         }
     }
 
-    suspend fun setDeepFlowActive(enabled: Boolean) {
+    suspend fun setDeepMawjaActive(enabled: Boolean) {
         context.playerPreferencesDataStore.edit { preferences ->
-            preferences[Keys.DEEP_FLOW_ACTIVE] = enabled
+            preferences[Keys.DEEP_MAWJA_ACTIVE] = enabled
             if (enabled) {
-                preferences[Keys.DEEP_FLOW_ACTIVATED_AT] = System.currentTimeMillis()
+                preferences[Keys.DEEP_MAWJA_ACTIVATED_AT] = System.currentTimeMillis()
             } else {
-                preferences[Keys.DEEP_FLOW_ACTIVATED_AT] = 0L
+                preferences[Keys.DEEP_MAWJA_ACTIVATED_AT] = 0L
             }
         }
     }
 
-    suspend fun setDeepFlowExpireHours(hours: Int) {
+    suspend fun setDeepMawjaExpireHours(hours: Int) {
         context.playerPreferencesDataStore.edit { preferences ->
-            preferences[Keys.DEEP_FLOW_EXPIRE_HOURS] = hours
+            preferences[Keys.DEEP_MAWJA_EXPIRE_HOURS] = hours
         }
     }
 
@@ -3817,19 +3817,19 @@ class PlayerPreferences(
 
     /** Whether a watch may be written to history: paused history and Deep Flow both stop it. */
     suspend fun isWatchHistorySavingBlocked(): Boolean =
-        watchHistoryPaused.first() || (isDeepFlowCurrentlyActive() && !isDeepFlowSaveToHistoryEnabled())
+        watchHistoryPaused.first() || (isDeepMawjaCurrentlyActive() && !isDeepMawjaSaveToHistoryEnabled())
 
-    suspend fun isDeepFlowCurrentlyActive(): Boolean {
+    suspend fun isDeepMawjaCurrentlyActive(): Boolean {
         val prefs = context.playerPreferencesDataStore.data.first()
-        val active = prefs[Keys.DEEP_FLOW_ACTIVE] ?: false
+        val active = prefs[Keys.DEEP_MAWJA_ACTIVE] ?: false
         if (!active) return false
-        val activatedAt = prefs[Keys.DEEP_FLOW_ACTIVATED_AT] ?: 0L
-        val expireHours = prefs[Keys.DEEP_FLOW_EXPIRE_HOURS] ?: 4
-        if (expireHours == DEEP_FLOW_NEVER_EXPIRES_HOURS) return true
+        val activatedAt = prefs[Keys.DEEP_MAWJA_ACTIVATED_AT] ?: 0L
+        val expireHours = prefs[Keys.DEEP_MAWJA_EXPIRE_HOURS] ?: 4
+        if (expireHours == DEEP_MAWJA_NEVER_EXPIRES_HOURS) return true
         val elapsedHours = (System.currentTimeMillis() - activatedAt) / 3_600_000.0
         val stillActive = elapsedHours < expireHours
         if (!stillActive) {
-            setDeepFlowActive(false)
+            setDeepMawjaActive(false)
         }
         return stillActive
     }

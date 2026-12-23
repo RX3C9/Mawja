@@ -30,6 +30,12 @@ import app.mawja.downloader.api.MawjaDownloaderContract.RangeResult
 import app.mawja.downloader.remote.DownloaderRemoteConfig
 import app.mawja.downloader.ui.MainActivity
 import app.mawja.remote.DownloadBlock
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
 import java.util.Locale
 
 /**
@@ -41,6 +47,7 @@ class DownloadService :
     DownloadListener {
     private val callbacks = RemoteCallbackList<IDownloadCallback>()
     private var foreground = false
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     private val binder =
         object : IMawjaDownloader.Stub() {
@@ -52,7 +59,10 @@ class DownloadService :
                 val block = DownloaderRemoteConfig.admit(null)
                 if (block.blocks) throw IllegalStateException(MawjaDownloaderContract.blockedMessage(block.code, blockDetail(block)))
                 val url = requireNotNull(req.getString(Request.URL)) { "url is required" }
-                require(url.startsWith("https://") || url.startsWith("http://")) { "unsupported url" }
+                val lower = url.trim().lowercase(Locale.ROOT)
+                require(lower.startsWith("https://") || lower.startsWith("http://") || lower.startsWith("ftp://")) { "unsupported url" }
+                val kind = LinkResolvers.kind(url)
+                require(LinkResolvers.supported(kind)) { "unsupported link: ${kind.name.lowercase(Locale.ROOT)}" }
                 val headersBundle = req.getBundle(Request.HEADERS)
                 val headers =
                     headersBundle?.keySet()?.associateWith { headersBundle.getString(it).orEmpty() }.orEmpty()
@@ -118,6 +128,8 @@ class DownloadService :
         DownloadEngine.init(this)
         DownloadEngine.addListener(this)
         DownloaderRemoteConfig.refreshIfStale(this)
+        // A running tool (trim, audio, compress) keeps the service in the foreground like a download.
+        MediaToolRunner.running.onEach { updateForeground() }.launchIn(scope)
     }
 
     /** A fetchRange answer that wrote nothing: no HTTP code, plus why (older clients just see an error). */
@@ -144,6 +156,7 @@ class DownloadService :
         when (intent?.action) {
             ACTION_PAUSE_ALL -> DownloadEngine.pauseAll()
             ACTION_RESUME_ALL -> DownloadEngine.resumeAll()
+            ACTION_CANCEL_TOOL -> MediaToolRunner.cancel()
         }
         updateForeground()
         // Nothing to carry: do not linger as a started service (a bound client still keeps it).
@@ -173,6 +186,7 @@ class DownloadService :
 
     override fun onDestroy() {
         DownloadEngine.removeListener(this)
+        scope.cancel()
         callbacks.kill()
         super.onDestroy()
     }
@@ -205,7 +219,8 @@ class DownloadService :
 
     @Synchronized
     private fun updateForeground(extra: Int = 0) {
-        val active = DownloadEngine.activeCount() + RangeFetcher.active.value + extra
+        val tool = if (MediaToolRunner.running.value != null) 1 else 0
+        val active = DownloadEngine.activeCount() + RangeFetcher.active.value + extra + tool
         if (active > 0) {
             val notification = buildNotification(active)
             if (!foreground) {
@@ -244,6 +259,7 @@ class DownloadService :
                 Intent(this, MainActivity::class.java),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             )
+        MediaToolRunner.running.value?.let { tool -> return toolNotification(tool, open) }
         val items = DownloadEngine.items.value
         val running = items.filter { it.state == State.RUNNING }
         val totalBytes = running.sumOf { it.total.coerceAtLeast(0) }
@@ -273,6 +289,24 @@ class DownloadService :
         }
         return builder.build()
     }
+
+    /** A tool export in progress: its name, the file, a progress bar and Cancel. */
+    private fun toolNotification(
+        tool: MediaToolRunner.Running,
+        open: PendingIntent,
+    ): Notification =
+        NotificationCompat
+            .Builder(this, CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_stat_download)
+            .setContentTitle(getString(toolLabel(tool.tool)))
+            .setContentText(tool.title)
+            .setSubText(if (tool.percent >= 0) getString(R.string.tool_percent, tool.percent) else null)
+            .setOnlyAlertOnce(true)
+            .setOngoing(true)
+            .setContentIntent(open)
+            .setProgress(100, tool.percent.coerceIn(0, 100), tool.percent < 0)
+            .addAction(0, getString(R.string.action_cancel), serviceIntent(ACTION_CANCEL_TOOL))
+            .build()
 
     private fun serviceIntent(action: String): PendingIntent =
         PendingIntent.getService(
@@ -304,6 +338,16 @@ class DownloadService :
         private const val NOTIFICATION_ID = 7001
         private const val ACTION_PAUSE_ALL = "app.mawja.downloader.action.PAUSE_ALL"
         private const val ACTION_RESUME_ALL = "app.mawja.downloader.action.RESUME_ALL"
+        private const val ACTION_CANCEL_TOOL = "app.mawja.downloader.action.CANCEL_TOOL"
+
+        /** The running title of a tool ("Trimming", "Extracting audio", "Compressing to 720p" …). */
+        fun toolLabel(tool: MediaTool): Int =
+            when (tool) {
+                MediaTool.TRIM -> R.string.tool_running_trim
+                MediaTool.AUDIO -> R.string.tool_running_audio
+                MediaTool.COMPRESS_720 -> R.string.tool_running_720
+                MediaTool.COMPRESS_480 -> R.string.tool_running_480
+            }
 
         /** Starts the service from the Downloader's own screen so its downloads get the foreground notification. */
         fun kick(context: android.content.Context) {

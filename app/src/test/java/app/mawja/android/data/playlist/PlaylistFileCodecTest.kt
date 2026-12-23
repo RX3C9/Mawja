@@ -105,7 +105,7 @@ class PlaylistFileCodecTest {
     @Test
     fun `file names drop characters file systems reject`() {
         assertThat(PlaylistFileCodec.fileName("Mix: 80s/90s?")).isEqualTo("Mix_ 80s_90s_.json")
-        assertThat(PlaylistFileCodec.fileName("   ")).isEqualTo("flow-playlist.json")
+        assertThat(PlaylistFileCodec.fileName("   ")).isEqualTo("mawja-playlist.json")
         assertThat(PlaylistFileCodec.fileName("a".repeat(200))).hasLength(80 + ".json".length)
     }
 }

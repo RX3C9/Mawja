@@ -224,13 +224,13 @@ class HomeViewModel
                         videos = HomeFeedCache.videos,
                         shorts = HomeFeedCache.shorts,
                         isLoading = false,
-                        isFlowFeed = true,
+                        isMawjaFeed = true,
                         lastRefreshTime = HomeFeedCache.timestamp,
                     )
                 }
             } else {
                 hydratePersistentHomeFeed()
-                loadFlowFeed(forceRefresh = true)
+                loadMawjaFeed(forceRefresh = true)
             }
         }
 
@@ -369,7 +369,7 @@ class HomeViewModel
             )
         }
 
-        private fun HomeUiState.isReadyForPrefetch(): Boolean = videos.isNotEmpty() && !isLoading && isFlowFeed && hasMorePages
+        private fun HomeUiState.isReadyForPrefetch(): Boolean = videos.isNotEmpty() && !isLoading && isMawjaFeed && hasMorePages
 
         private fun startHomePrefetch(request: FeedPrefetchRequest?) {
             request ?: return
@@ -524,7 +524,7 @@ class HomeViewModel
                     HomeFeedCache.update(videos, state.shorts)
                     state.copy(
                         videos = videos,
-                        isFlowFeed = true,
+                        isMawjaFeed = true,
                         error = null,
                         lastRefreshTime = System.currentTimeMillis(),
                     )
@@ -544,7 +544,7 @@ class HomeViewModel
             }
         }
 
-        fun loadFlowFeed(forceRefresh: Boolean = false) {
+        fun loadMawjaFeed(forceRefresh: Boolean = false) {
             if (_uiState.value.isLoading && !forceRefresh) return
 
             wave2Job?.cancel()
@@ -628,7 +628,7 @@ class HomeViewModel
                                     }.associate { it.channelId to it.channelThumbnail }
                             }.getOrElse { emptyMap() }
 
-                        // Extract shorts from all sources for the shelf, ranked by FlowNeuro
+                        // Extract shorts from all sources for the shelf, ranked by MawjaNeuro
                         val now = System.currentTimeMillis()
                         val brain = MawjaNeuroEngine.getBrainSnapshot()
                         val taste = feedTasteProfile(brain, MawjaNeuroEngine.getPersona(brain))
@@ -698,7 +698,7 @@ class HomeViewModel
 
                         Log.d(
                             TAG,
-                            "Flow candidates: subs=${lanes.subsPoolSize}, discovery=${lanes.discoveryPoolSize}, " +
+                            "Feed candidates: subs=${lanes.subsPoolSize}, discovery=${lanes.discoveryPoolSize}, " +
                                 "memory=${lanes.memoryPoolSize}, related=${rawRelated.size}, subCount=${userSubs.size}",
                         )
 
@@ -740,7 +740,7 @@ class HomeViewModel
 
                         Log.d(
                             TAG,
-                            "Flow mix: freshLane=${mix.freshAdded}, final=${finalMix.size}, " +
+                            "Feed mix: freshLane=${mix.freshAdded}, final=${finalMix.size}, " +
                                 "quotas=${mix.quotas}, selected=${mix.sourceMix.sourceCounts}",
                         )
 
@@ -785,7 +785,7 @@ class HomeViewModel
                                 isRefreshing = false,
                                 hasMorePages = true,
                                 loadMoreFailed = false,
-                                isFlowFeed = true,
+                                isMawjaFeed = true,
                                 lastRefreshTime = now,
                             )
                         }
@@ -1232,7 +1232,7 @@ class HomeViewModel
                 val rawVideos = searches.flatMap { it.second }
                 if (!homePrefetchQueue.isCurrent(generation)) return PrefetchAttempt(LoadMoreOutcome.EXHAUSTED)
 
-                // Extract shorts for shelf — rank through FlowNeuro
+                // Extract shorts for shelf — rank through MawjaNeuro
                 val moreShorts =
                     rawVideos
                         .extractShorts()
@@ -1485,7 +1485,7 @@ class HomeViewModel
         private fun settleWithoutFeed(error: String?) {
             var keptFeed = false
             _uiState.update {
-                keptFeed = it.isFlowFeed && it.videos.isNotEmpty()
+                keptFeed = it.isMawjaFeed && it.videos.isNotEmpty()
                 if (keptFeed) {
                     it.copy(isLoading = false, isRefreshing = false)
                 } else {
@@ -1493,7 +1493,7 @@ class HomeViewModel
                         isLoading = false,
                         isRefreshing = false,
                         hasMorePages = false,
-                        isFlowFeed = false,
+                        isMawjaFeed = false,
                         error = error,
                     )
                 }
@@ -1519,7 +1519,7 @@ class HomeViewModel
             wave2Job?.cancel()
             HomeFeedCache.clear()
             _uiState.update { it.copy(isRefreshing = true) }
-            loadFlowFeed(forceRefresh = true)
+            loadMawjaFeed(forceRefresh = true)
         }
 
         /**
@@ -1691,7 +1691,7 @@ class HomeViewModel
         fun retry() {
             resetHomePrefetch()
             wave2Job?.cancel()
-            loadFlowFeed(forceRefresh = true)
+            loadMawjaFeed(forceRefresh = true)
         }
 
         private fun cacheCandidates(

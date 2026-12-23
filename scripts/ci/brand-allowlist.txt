@@ -1,0 +1,26 @@
+# Intentional uses of the upstream brand word "Flow" that scripts/ci/brand_text_guard.py accepts.
+# Format: <path regex> :: <line regex>   (line regex "*" keeps the whole file)
+# GPL-3.0 §7(b) credit to the original project (keep exactly one per surface).
+^README\.md$ :: Mawja is a fork of \[Flow\]\(https://github\.com/Flow-Tube/Flow\) by \[A-EDev\]
+^release-notes\.md$ :: Mawja is a fork of \[Flow\]\(https://github\.com/Flow-Tube/Flow\) by \[A-EDev\]
+^app/src/main/assets/changelog/v3\.0\.0\.txt$ :: Mawja is a fork of Flow by A-EDev
+^app/src/main/res/values/strings\.xml$ :: name="about_based_on_subtitle".*Fork of Flow by A-EDev
+^app/src/main/java/.*/AboutScreen\.kt$ :: ^https://github\.com/Flow-Tube/Flow$
+^admin/src/main/res/values(-ar)?/strings\.xml$ :: name="license_credit"
+^\.github/FUNDING\.yml$ :: *
+^docs/release-notes-v1\.0\.md$ :: *
+^docs/admin-app\.md$ :: based on Flow by A-EDev
+^docs/(index\.html|assets/landing\.js)$ :: foot\.credit
+# Legacy download folders: older builds saved to Download/Flow and Music/Flow, still scanned.
+^app/src/main/java/.*/VideoDownloadManager\.kt$ :: ^Flow$
+^app/src/main/res/values[^/]*/strings\.xml$ :: name="downloads_recover_body"
+^(release-notes\.md|app/src/main/assets/changelog/v3\.0\.0\.txt)$ :: Download/Flow
+# Release history written before the rename.
+^app/src/main/assets/changelog/v(1\.4\.0|1\.5\.0|2\.1\.0)\.txt$ :: *
+^fastlane/metadata/android/[^/]+/changelogs/ :: *
+# Guards that keep the old name out of generated code.
+^tools/workshop/src/ :: must not start with "Flow"|Flow\* name|\^Flow
+# Kotlin's Flow API in style guides.
+^(AGENTS|CONTRIBUTING)\.md$ :: Flow emissions|Flow lifecycle|duplicate Flow
+# Admin web stylesheet comment about the inherited look.
+^admin-web/app/globals\.css$ :: Flow's dark look

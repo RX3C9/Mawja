@@ -13,6 +13,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import app.mawja.android.data.local.PlayerPreferences
 import app.mawja.android.data.local.dao.DownloadDao
 import app.mawja.android.data.local.entity.DownloadItemStatus
+import app.mawja.android.data.video.VideoDownloadManager.Companion.LEGACY_DIR
 import app.mawja.android.data.video.VideoDownloadManager.Companion.VIDEO_DIR
 import app.mawja.android.data.video.downloader.tags.DownloadTagReader
 import app.mawja.android.data.video.storage.DownloadCovers
@@ -96,8 +97,10 @@ class DownloadRecoveryScanner
         private fun defaultFolders(): List<File> =
             buildList {
                 listOf(Environment.DIRECTORY_DOWNLOADS, Environment.DIRECTORY_MOVIES, Environment.DIRECTORY_MUSIC).forEach { type ->
-                    runCatching { add(File(Environment.getExternalStoragePublicDirectory(type), VIDEO_DIR)) }
-                    context.getExternalFilesDir(type)?.let { add(File(it, VIDEO_DIR)) }
+                    listOf(VIDEO_DIR, LEGACY_DIR).forEach { folder ->
+                        runCatching { add(File(Environment.getExternalStoragePublicDirectory(type), folder)) }
+                        context.getExternalFilesDir(type)?.let { add(File(it, folder)) }
+                    }
                 }
             }
 

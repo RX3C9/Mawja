@@ -1,8 +1,6 @@
-/*
- * Copyright (C) 2025-2026 Flow | A-EDev
- *
- * This file is part of Flow (https://github.com/Flow-Tube/Flow).
- */
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2025-2026 A-EDev
+// Copyright (C) Mawja contributors. See NOTICE.md for original authors.
 
 package app.mawja.android.ui.components.shared
 
@@ -25,7 +23,7 @@ val MawjaSegmentedGap: Dp = ListItemDefaults.SegmentedGap
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun flowSegmentShape(
+fun mawjaSegmentShape(
     index: Int,
     count: Int,
 ): Shape = ListItemDefaults.segmentedShapes(index = index, count = count).shape

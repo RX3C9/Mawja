@@ -28,7 +28,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.mawja.android.ui.components.shared.MawjaNavRow
 import app.mawja.android.ui.components.shared.MawjaSegmentedGap
-import app.mawja.android.ui.components.shared.flowSegmentShape
+import app.mawja.android.ui.components.shared.mawjaSegmentShape
 
 // The sync flow's building blocks. Every step is a header, a body of the same segmented rows the
 // settings pages use, and a bottom action row, so the flow reads as one screen changing.
@@ -81,7 +81,7 @@ internal fun SyncRowGroup(
     row: @Composable (index: Int, shape: Shape) -> Unit,
 ) {
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(MawjaSegmentedGap)) {
-        repeat(count) { index -> row(index, flowSegmentShape(index = index, count = count)) }
+        repeat(count) { index -> row(index, mawjaSegmentShape(index = index, count = count)) }
     }
 }
 
@@ -192,7 +192,7 @@ internal fun SyncCard(
 ) {
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = flowSegmentShape(index = 0, count = 1),
+        shape = mawjaSegmentShape(index = 0, count = 1),
         color = containerColor,
     ) {
         Box(Modifier.fillMaxWidth()) { content() }

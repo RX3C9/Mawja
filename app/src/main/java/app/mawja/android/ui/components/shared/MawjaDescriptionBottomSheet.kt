@@ -39,7 +39,7 @@ import app.mawja.android.ui.components.shared.MawjaSheetHeader
 import app.mawja.android.ui.components.shared.card.LocalVideoCardPreferences
 import app.mawja.android.ui.components.shared.defaultSheetExpandedHeight
 import app.mawja.android.ui.components.shared.rememberDateDisplaySettings
-import app.mawja.android.ui.components.shared.rememberFlowBottomSheetState
+import app.mawja.android.ui.components.shared.rememberMawjaBottomSheetState
 import app.mawja.android.ui.components.shared.rememberRichTextInlineContent
 import app.mawja.android.ui.openYouTubeUrl
 import app.mawja.android.utils.DateContext
@@ -74,7 +74,7 @@ fun MawjaDescriptionBottomSheet(
     val uriHandler = LocalUriHandler.current
     val navigator = LocalMediaNavigator.current
     val context = LocalContext.current
-    val sheetState = rememberFlowBottomSheetState()
+    val sheetState = rememberMawjaBottomSheetState()
     val openLink: (String) -> Unit = { url ->
         if (navigator.openYouTubeUrl(url)) sheetState.dismiss() else runCatching { uriHandler.openUri(url) }
     }

@@ -35,7 +35,7 @@ import app.mawja.android.R
 import app.mawja.android.data.model.Channel
 import app.mawja.android.ui.components.shared.ChannelAvatarImage
 import app.mawja.android.ui.components.shared.ChannelGroupBadge
-import app.mawja.android.ui.components.shared.flowArtistShape
+import app.mawja.android.ui.components.shared.mawjaArtistShape
 import app.mawja.android.ui.components.shared.focusLift
 import app.mawja.android.ui.components.shared.titleMarquee
 
@@ -51,7 +51,7 @@ private val LabelSpacing = 4.dp
  * circular, so the two kinds stay distinguishable before the label is read.
  */
 @Composable
-internal fun subscriptionAvatarShape(isMusic: Boolean): Shape = if (isMusic) flowArtistShape() else CircleShape
+internal fun subscriptionAvatarShape(isMusic: Boolean): Shape = if (isMusic) mawjaArtistShape() else CircleShape
 
 @Composable
 internal fun ChannelAvatarItem(

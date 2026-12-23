@@ -35,8 +35,8 @@ import app.mawja.android.ui.components.shared.MawjaRowGroup
 import app.mawja.android.ui.components.shared.MawjaSectionHeader
 import app.mawja.android.ui.components.shared.MawjaSheetHeader
 import app.mawja.android.ui.components.shared.MawjaSwitchRow
-import app.mawja.android.ui.components.shared.flowRowGroupShape
-import app.mawja.android.ui.components.shared.rememberFlowSheetState
+import app.mawja.android.ui.components.shared.mawjaRowGroupShape
+import app.mawja.android.ui.components.shared.rememberMawjaSheetState
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -59,7 +59,7 @@ fun AudioSettingsSheet(onDismiss: () -> Unit) {
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberFlowSheetState(),
+        sheetState = rememberMawjaSheetState(),
         modifier = MawjaModalSheetDefaults.modifier,
         contentWindowInsets = MawjaModalSheetDefaults.contentWindowInsets,
     ) {
@@ -82,7 +82,7 @@ fun AudioSettingsSheet(onDismiss: () -> Unit) {
 
             MawjaSectionHeader(stringResource(R.string.label_tempo_pitch))
             MawjaRowGroup {
-                PanelRow(shape = flowRowGroupShape(0, TEMPO_ROWS)) {
+                PanelRow(shape = mawjaRowGroupShape(0, TEMPO_ROWS)) {
                     SliderRow(
                         label = stringResource(R.string.template_speed, (speed * 100).roundToInt()),
                         value = speed,
@@ -91,7 +91,7 @@ fun AudioSettingsSheet(onDismiss: () -> Unit) {
                         steps = SPEED_STEPS,
                     )
                 }
-                PanelRow(shape = flowRowGroupShape(1, TEMPO_ROWS)) {
+                PanelRow(shape = mawjaRowGroupShape(1, TEMPO_ROWS)) {
                     SliderRow(
                         label = stringResource(R.string.template_pitch, pitch.roundToInt()),
                         value = pitch,
@@ -108,7 +108,7 @@ fun AudioSettingsSheet(onDismiss: () -> Unit) {
                     },
                     leadingIcon = Icons.Filled.Refresh,
                     showChevron = false,
-                    shape = flowRowGroupShape(2, TEMPO_ROWS),
+                    shape = mawjaRowGroupShape(2, TEMPO_ROWS),
                 )
             }
 
@@ -119,7 +119,7 @@ fun AudioSettingsSheet(onDismiss: () -> Unit) {
                     checked = normalizationEnabled,
                     onCheckedChange = { enabled -> scope.launch { preferences.setMusicLoudnessNormalizationEnabled(enabled) } },
                     leadingIcon = Icons.Filled.GraphicEq,
-                    shape = flowRowGroupShape(0, 1),
+                    shape = mawjaRowGroupShape(0, 1),
                 )
             }
         }

@@ -1,8 +1,6 @@
-/*
- * Copyright (C) 2025-2026 Flow | A-EDev
- *
- * This file is part of Flow (https://github.com/Flow-Tube/Flow).
- */
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2025-2026 A-EDev
+// Copyright (C) Mawja contributors. See NOTICE.md for original authors.
 
 package app.mawja.android.ui.components.music.section
 
@@ -33,8 +31,8 @@ import app.mawja.android.ui.components.music.card.MusicHeroCaptionHeight
 import app.mawja.android.ui.components.music.header.MusicSectionAction
 import app.mawja.android.ui.components.music.header.MusicSectionHeader
 import app.mawja.android.ui.components.shared.MawjaSegmentedGap
-import app.mawja.android.ui.components.shared.flowLaneItemWidth
-import app.mawja.android.ui.components.shared.flowSegmentShape
+import app.mawja.android.ui.components.shared.mawjaLaneItemWidth
+import app.mawja.android.ui.components.shared.mawjaSegmentShape
 import app.mawja.android.ui.theme.Dimensions
 
 private val HeroLaneMaxWidth = 400.dp
@@ -101,7 +99,7 @@ fun <T> MusicHeroLane(
 ) {
     val uniqueItems = remember(items) { items.distinctBy(key) }
     if (uniqueItems.isEmpty()) return
-    val itemWidth = flowLaneItemWidth(maxWidth = HeroLaneMaxWidth, peek = HeroLanePeek)
+    val itemWidth = mawjaLaneItemWidth(maxWidth = HeroLaneMaxWidth, peek = HeroLanePeek)
     val carouselState = rememberCarouselState { uniqueItems.size }
 
     Column(modifier = modifier.fillMaxWidth()) {
@@ -175,7 +173,7 @@ fun <T> MusicTrackShelf(
             itemsIndexed(items = uniqueItems, key = { _, item -> key(item) }) { index, item ->
                 val columnStart = (index / rows) * rows
                 val rowsInColumn = minOf(rows, uniqueItems.size - columnStart)
-                itemContent(item, flowSegmentShape(index = index - columnStart, count = rowsInColumn))
+                itemContent(item, mawjaSegmentShape(index = index - columnStart, count = rowsInColumn))
             }
         }
     }

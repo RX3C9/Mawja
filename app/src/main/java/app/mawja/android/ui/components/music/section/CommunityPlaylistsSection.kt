@@ -44,7 +44,7 @@ import app.mawja.android.ui.components.music.common.MusicMosaicThumbnail
 import app.mawja.android.ui.components.music.header.MusicSectionHeader
 import app.mawja.android.ui.components.music.item.MusicItemDensity
 import app.mawja.android.ui.components.music.item.MusicTrackItem
-import app.mawja.android.ui.components.shared.flowLaneItemWidth
+import app.mawja.android.ui.components.shared.mawjaLaneItemWidth
 import app.mawja.android.ui.theme.Dimensions
 
 private const val PREVIEW_TRACKS = 3
@@ -63,7 +63,7 @@ fun CommunityPlaylistsSection(
 ) {
     val uniquePlaylists = remember(playlists) { playlists.distinctBy { it.playlist.id } }
     if (uniquePlaylists.isEmpty()) return
-    val cardWidth = flowLaneItemWidth(maxWidth = CommunityCardMaxWidth, peek = CommunityCardPeek)
+    val cardWidth = mawjaLaneItemWidth(maxWidth = CommunityCardMaxWidth, peek = CommunityCardPeek)
 
     Column(modifier = modifier.fillMaxWidth()) {
         MusicSectionHeader(title = stringResource(R.string.section_from_the_community))

@@ -36,7 +36,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.mawja.android.R
 import app.mawja.android.data.local.entity.RecognitionHistoryEntity
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.layout.topbar.MawjaTopBar
 import app.mawja.android.ui.components.music.common.MusicThumbnail
 import app.mawja.android.ui.components.shared.MawjaAlertDialog
@@ -122,7 +122,7 @@ fun RecognitionHistoryScreen(
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(bottom = flowBottomContentPadding()),
+                    contentPadding = PaddingValues(bottom = mawjaBottomContentPadding()),
                 ) {
                     items(history, key = { it.id }) { item ->
                         HistoryRow(

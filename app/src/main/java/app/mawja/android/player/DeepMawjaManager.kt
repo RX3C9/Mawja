@@ -2,7 +2,7 @@ package app.mawja.android.player
 
 import android.content.Context
 import app.mawja.android.R
-import app.mawja.android.data.local.DEEP_FLOW_NEVER_EXPIRES_HOURS
+import app.mawja.android.data.local.DEEP_MAWJA_NEVER_EXPIRES_HOURS
 import app.mawja.android.data.local.PlayerPreferences
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -17,13 +17,13 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
-object DeepFlowManager {
+object DeepMawjaManager {
     private enum class DisableReason {
         Manual,
         Timer
     }
 
-    private data class DeepFlowSnapshot(
+    private data class DeepMawjaSnapshot(
         val active: Boolean,
         val activatedAt: Long,
         val expireHours: Int
@@ -49,21 +49,21 @@ object DeepFlowManager {
         val preferences = PlayerPreferences(appContext)
         observerJob = scope.launch {
             combine(
-                preferences.deepFlowActive,
-                preferences.deepFlowActivatedAt,
-                preferences.deepFlowExpireHours
+                preferences.deepMawjaActive,
+                preferences.deepMawjaActivatedAt,
+                preferences.deepMawjaExpireHours
             ) { active, activatedAt, expireHours ->
-                DeepFlowSnapshot(active, activatedAt, expireHours)
+                DeepMawjaSnapshot(active, activatedAt, expireHours)
             }.collectLatest { snapshot ->
                 val previousActive = lastKnownActive
                 if (previousActive != null && previousActive != snapshot.active) {
                     pauseCurrentVideoIfNeeded()
-                    _messages.emit(appContext.deepFlowMessage(snapshot.active, pendingDisableReason))
+                    _messages.emit(appContext.deepMawjaMessage(snapshot.active, pendingDisableReason))
                     pendingDisableReason = null
                 }
                 lastKnownActive = snapshot.active
 
-                if (!snapshot.active || snapshot.activatedAt == 0L || snapshot.expireHours == DEEP_FLOW_NEVER_EXPIRES_HOURS) {
+                if (!snapshot.active || snapshot.activatedAt == 0L || snapshot.expireHours == DEEP_MAWJA_NEVER_EXPIRES_HOURS) {
                     return@collectLatest
                 }
 
@@ -71,31 +71,31 @@ object DeepFlowManager {
                 val remainingMs = expiresAt - System.currentTimeMillis()
                 if (remainingMs <= 0L) {
                     pendingDisableReason = DisableReason.Timer
-                    preferences.setDeepFlowActive(false)
+                    preferences.setDeepMawjaActive(false)
                     return@collectLatest
                 }
 
                 delay(remainingMs)
                 pendingDisableReason = DisableReason.Timer
-                preferences.setDeepFlowActive(false)
+                preferences.setDeepMawjaActive(false)
             }
         }
     }
 
     suspend fun toggle(context: Context): Boolean {
         val preferences = PlayerPreferences(context.applicationContext)
-        val nextEnabled = !preferences.deepFlowActive.first()
+        val nextEnabled = !preferences.deepMawjaActive.first()
         setEnabled(context, nextEnabled)
         return nextEnabled
     }
 
     suspend fun setEnabled(context: Context, enabled: Boolean): Boolean {
         val preferences = PlayerPreferences(context.applicationContext)
-        val currentEnabled = preferences.deepFlowActive.first()
+        val currentEnabled = preferences.deepMawjaActive.first()
         if (currentEnabled == enabled) return enabled
 
         pendingDisableReason = if (enabled) null else DisableReason.Manual
-        preferences.setDeepFlowActive(enabled)
+        preferences.setDeepMawjaActive(enabled)
         return enabled
     }
 
@@ -109,11 +109,11 @@ object DeepFlowManager {
         }
     }
 
-    private fun Context.deepFlowMessage(active: Boolean, disableReason: DisableReason?): String {
+    private fun Context.deepMawjaMessage(active: Boolean, disableReason: DisableReason?): String {
         return when {
-            active -> getString(R.string.deep_flow_enabled_message)
-            disableReason == DisableReason.Timer -> getString(R.string.deep_flow_expired_message)
-            else -> getString(R.string.deep_flow_disabled_message)
+            active -> getString(R.string.deep_mawja_enabled_message)
+            disableReason == DisableReason.Timer -> getString(R.string.deep_mawja_expired_message)
+            else -> getString(R.string.deep_mawja_disabled_message)
         }
     }
 }

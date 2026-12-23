@@ -31,7 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
-import app.mawja.android.ui.components.layout.rememberFlowPaneScaffoldDirective
+import app.mawja.android.ui.components.layout.rememberMawjaPaneScaffoldDirective
 
 private val SidePaneWidth = 400.dp
 private val MainPanePadding = 32.dp
@@ -56,7 +56,7 @@ internal class PlayerPanes(
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
 internal fun rememberPlayerPanes(): PlayerPanes {
-    val navigator = rememberSupportingPaneScaffoldNavigator<Any>(scaffoldDirective = rememberFlowPaneScaffoldDirective())
+    val navigator = rememberSupportingPaneScaffoldNavigator<Any>(scaffoldDirective = rememberMawjaPaneScaffoldDirective())
     return remember(navigator) { PlayerPanes(navigator) }
 }
 

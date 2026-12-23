@@ -46,7 +46,7 @@ import javax.inject.Singleton
 private const val MANUAL_SHARE_TTL_SECONDS = 600L
 
 /**
- * Owns one FLOW-SYNC/1 session end-to-end and exposes it as a single [StateFlow].
+ * Owns one MAWJA-SYNC/1 session end-to-end and exposes it as a single [StateFlow].
  *
  * Role (SENDER/RECEIVER) and transport (host=show-QR / client=scan-QR) are **independent**: any of
  * the four combinations is valid. This is what lets a camera-less peer (e.g. desktop) *receive* by
@@ -359,7 +359,7 @@ class SyncManager
                     SyncCollection.PLAYLISTS to Capability(1, produce = true, consume = true),
                     SyncCollection.LIKES to Capability(1, produce = true, consume = true),
                     SyncCollection.SETTINGS to Capability(1, produce = true, consume = true),
-                    SyncCollection.FLOW_NEURO_BRAIN to
+                    SyncCollection.NEURO_BRAIN to
                         Capability(13, produce = true, consume = true, keySpec = NeuroKeySpec.VERSION, keyLanguage = keyLanguage),
                     SyncCollection.SUBSCRIBED_CHANNELS to Capability(1, produce = true, consume = true),
                     SyncCollection.SUBSCRIPTIONS to Capability(1, produce = true, consume = true),
@@ -399,7 +399,7 @@ class SyncManager
                     }
 
                     QrCodec.QrError.MALFORMED, QrCodec.QrError.BAD_KEY, QrCodec.QrError.BAD_SESSION -> {
-                        R.string.sync_error_qr_not_flow
+                        R.string.sync_error_qr_not_mawja
                     }
 
                     QrCodec.QrError.BAD_ADDRESS -> {

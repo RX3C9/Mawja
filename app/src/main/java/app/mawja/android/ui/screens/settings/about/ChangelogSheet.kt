@@ -59,8 +59,8 @@ import app.mawja.android.ui.components.shared.MawjaEmptyState
 import app.mawja.android.ui.components.shared.MawjaLoadingIndicator
 import app.mawja.android.ui.components.shared.MawjaSegmentedGap
 import app.mawja.android.ui.components.shared.MawjaSheetHeader
-import app.mawja.android.ui.components.shared.flowSegmentShape
-import app.mawja.android.ui.components.shared.rememberFlowSheetState
+import app.mawja.android.ui.components.shared.mawjaSegmentShape
+import app.mawja.android.ui.components.shared.rememberMawjaSheetState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.format.DateTimeFormatter
@@ -102,12 +102,12 @@ internal fun ChangelogSheet(onDismiss: () -> Unit) {
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberFlowSheetState(),
+        sheetState = rememberMawjaSheetState(),
         containerColor = MaterialTheme.colorScheme.surface,
     ) {
         MawjaSheetHeader(
             title = stringResource(R.string.about_changelog),
-            subtitle = stringResource(R.string.whats_new_in_flow),
+            subtitle = stringResource(R.string.whats_new_in_mawja),
             onClose = onDismiss,
             showDragHandle = false,
         )
@@ -130,7 +130,7 @@ internal fun ChangelogSheet(onDismiss: () -> Unit) {
                             loaded.firstOrNull { compareVersions(versionOf(it.version), installed) == 0 }?.version
                                 ?: loaded.first().version,
                         )
-                val shapes = loaded.indices.map { flowSegmentShape(index = it, count = loaded.size) }
+                val shapes = loaded.indices.map { mawjaSegmentShape(index = it, count = loaded.size) }
                 LazyColumn(
                     modifier = Modifier.fillMaxHeight(),
                     contentPadding =

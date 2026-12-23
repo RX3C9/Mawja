@@ -98,7 +98,7 @@ app.mawja.android.data.recommendation.NeuroChannelKnowledgeTest
 app.mawja.android.data.recommendation.NeuroChannelNameTest
 app.mawja.android.data.recommendation.NeuroClustersTest
 app.mawja.android.data.recommendation.NeuroCoWatchTest
-app.mawja.android.data.recommendation.NeuroDeepFlowBookkeepingTest
+app.mawja.android.data.recommendation.NeuroDeepMawjaBookkeepingTest
 app.mawja.android.data.recommendation.NeuroDiscoveryQueryTest
 app.mawja.android.data.recommendation.NeuroDisplayFormsTest
 app.mawja.android.data.recommendation.NeuroDocumentCountTest
@@ -193,8 +193,8 @@ app.mawja.android.ui.theme.InversePrimaryContrastTest
 app.mawja.android.ui.theme.ThemeMigrationTest
 app.mawja.android.data.local.CustomThemeCodecTest
 app.mawja.android.ui.components.musicplayer.common.MusicPlayerThemeTest
-app.mawja.android.ui.components.layout.navigation.FlowNavigationBarTest
-app.mawja.android.ui.components.layout.navigation.FlowNavigationChromeTest
+app.mawja.android.ui.components.layout.navigation.MawjaNavigationBarTest
+app.mawja.android.ui.components.layout.navigation.MawjaNavigationChromeTest
 app.mawja.android.data.shorts.ShortsContentFilterTest
 app.mawja.android.player.shorts.ShortsPreferenceObserversTest
 app.mawja.android.ui.components.FeedGridLayoutTest
@@ -227,6 +227,7 @@ app.mawja.android.util.PremiumIconsTest
 app.mawja.android.sound.UiSoundPolicyTest
 app.mawja.android.ui.components.musicplayer.live.LiveBackgroundRulesTest
 app.mawja.android.ui.components.motion.MicroMotionTest
+app.mawja.android.ui.components.motion.TiltMathTest
 app.mawja.android.ui.components.shared.WaveLoadingTest
 app.mawja.android.ui.theme.AppFontTest
 app.mawja.downloader.DownloadMathTest
@@ -234,6 +235,9 @@ app.mawja.downloader.SegmentBoardTest
 app.mawja.downloader.RetryPolicyTest
 app.mawja.downloader.ScheduleRulesTest
 app.mawja.downloader.SmartFilesTest
+app.mawja.downloader.LinkResolversTest
+app.mawja.downloader.HlsPlaylistTest
+app.mawja.downloader.MediaToolPlanTest
 app.mawja.admin.core.ModerationActionsTest
 app.mawja.android.account.ModerationTest
 app.mawja.android.youtubeaccount.YouTubeAccountJsonTest
@@ -269,3 +273,4 @@ app.mawja.android.orbit.OrbitCryptoTest
 app.mawja.android.orbit.OrbitSealTest
 app.mawja.android.orbit.OrbitPoliciesTest
 app.mawja.android.orbit.OrbitFeaturePoliciesTest
+app.mawja.android.ui.startup.IntroPolicyTest

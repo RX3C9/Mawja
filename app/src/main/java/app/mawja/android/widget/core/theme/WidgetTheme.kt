@@ -12,8 +12,8 @@ import app.mawja.android.data.local.LocalDataManager
 import app.mawja.android.ui.theme.CustomTheme
 import app.mawja.android.ui.theme.ThemeMode
 import app.mawja.android.ui.theme.ThemeVariant
-import app.mawja.android.ui.theme.resolveFlowColorScheme
-import app.mawja.android.ui.theme.resolveFlowThemeSlot
+import app.mawja.android.ui.theme.resolveMawjaColorScheme
+import app.mawja.android.ui.theme.resolveMawjaThemeSlot
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -50,7 +50,7 @@ data class WidgetThemeSignature(
         }
 
     private fun slot(isSystemDark: Boolean) =
-        resolveFlowThemeSlot(isSystemDark, themeMode, themeVariant, systemLightThemeMode, systemDarkThemeMode, systemDarkThemeVariant)
+        resolveMawjaThemeSlot(isSystemDark, themeMode, themeVariant, systemLightThemeMode, systemDarkThemeMode, systemDarkThemeVariant)
 
     internal val usesDynamicColor: Boolean
         get() =
@@ -94,7 +94,7 @@ fun widgetThemeSignatureFlow(context: Context): Flow<WidgetThemeSignature> {
 
 /**
  * The app's active color scheme as Glance color providers, resolved through the same
- * [resolveFlowColorScheme] the in-app theme uses — widgets always match the app.
+ * [resolveMawjaColorScheme] the in-app theme uses — widgets always match the app.
  */
 fun widgetColorsFlow(context: Context): Flow<ColorProviders> {
     val appContext = context.applicationContext
@@ -102,7 +102,7 @@ fun widgetColorsFlow(context: Context): Flow<ColorProviders> {
         if (signature.followsSystemPalette) return@map DynamicThemeColorProviders
         androidx.glance.material3.ColorProviders(
             light =
-                resolveFlowColorScheme(
+                resolveMawjaColorScheme(
                     context = appContext,
                     isSystemDark = false,
                     themeMode = signature.themeMode,
@@ -113,7 +113,7 @@ fun widgetColorsFlow(context: Context): Flow<ColorProviders> {
                     systemDarkThemeVariant = signature.systemDarkThemeVariant,
                 ),
             dark =
-                resolveFlowColorScheme(
+                resolveMawjaColorScheme(
                     context = appContext,
                     isSystemDark = true,
                     themeMode = signature.themeMode,

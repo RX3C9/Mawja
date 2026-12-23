@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import app.mawja.android.R
 import app.mawja.android.data.notes.Note
 import app.mawja.android.data.notes.NoteKind
-import app.mawja.android.ui.components.layout.flowContentPadding
+import app.mawja.android.ui.components.layout.mawjaContentPadding
 import app.mawja.android.ui.components.shared.ChannelAvatarImage
 import app.mawja.android.ui.components.shared.MediaRow
 import app.mawja.android.ui.components.shared.MediaThumbnail
@@ -76,7 +76,7 @@ internal fun NotesReorderList(
     val moveDownLabel = stringResource(R.string.move_down)
     val channelNoteLabel = stringResource(R.string.note_channel_note)
     val unknownVideoLabel = stringResource(R.string.note_unknown_video)
-    LazyColumn(state = listState, modifier = modifier.fillMaxSize(), contentPadding = flowContentPadding()) {
+    LazyColumn(state = listState, modifier = modifier.fillMaxSize(), contentPadding = mawjaContentPadding()) {
         itemsIndexed(ordered, key = { _, note -> note.key }) { index, note ->
             ReorderableItem(reorderState, key = note.key) { isDragging ->
                 val itemScope = this

@@ -1,8 +1,6 @@
-/*
- * Copyright (C) 2025-2026 Flow | A-EDev
- *
- * This file is part of Flow (https://github.com/Flow-Tube/Flow).
- */
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2025-2026 A-EDev
+// Copyright (C) Mawja contributors. See NOTICE.md for original authors.
 
 package app.mawja.android.ui.components.music.item
 
@@ -37,7 +35,7 @@ import app.mawja.android.innertube.models.ArtistItem
 import app.mawja.android.innertube.models.PlaylistItem
 import app.mawja.android.innertube.models.SongItem
 import app.mawja.android.innertube.models.YTItem
-import app.mawja.android.ui.components.shared.flowArtistShape
+import app.mawja.android.ui.components.shared.mawjaArtistShape
 import app.mawja.android.ui.screens.music.convertSongToMusicTrack
 
 /**
@@ -87,7 +85,7 @@ fun MusicCollectionRow(
             modifier =
                 Modifier
                     .size(56.dp)
-                    .clip(if (item is ArtistItem) flowArtistShape() else MaterialTheme.shapes.small),
+                    .clip(if (item is ArtistItem) mawjaArtistShape() else MaterialTheme.shapes.small),
             contentScale = ContentScale.Crop,
         )
         Spacer(modifier = Modifier.width(16.dp))

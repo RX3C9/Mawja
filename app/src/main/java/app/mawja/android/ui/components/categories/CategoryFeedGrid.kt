@@ -24,7 +24,7 @@ import app.mawja.android.innertube.pages.renderer.FeedItem
 import app.mawja.android.ui.components.FeedGridLayout
 import app.mawja.android.ui.components.PlaylistCard
 import app.mawja.android.ui.components.PlaylistCardLayout
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.shared.FeedGridSkeleton
 import app.mawja.android.ui.components.shared.FeedGridTopPadding
 import app.mawja.android.ui.components.shared.FeedPagingFooter
@@ -89,7 +89,7 @@ internal fun CategoryPagedGrid(
         columns = plan.cells,
         state = gridState,
         modifier = modifier.fillMaxSize(),
-        contentPadding = plan.contentPadding(top = FeedGridTopPadding, bottom = flowBottomContentPadding()),
+        contentPadding = plan.contentPadding(top = FeedGridTopPadding, bottom = mawjaBottomContentPadding()),
         verticalArrangement = Arrangement.spacedBy(plan.rowSpacing),
     ) {
         items(
@@ -159,7 +159,7 @@ internal fun CategoryChartGrid(
         columns = plan.cells,
         state = gridState,
         modifier = modifier.fillMaxSize(),
-        contentPadding = plan.contentPadding(top = FeedGridTopPadding, bottom = flowBottomContentPadding()),
+        contentPadding = plan.contentPadding(top = FeedGridTopPadding, bottom = mawjaBottomContentPadding()),
         verticalArrangement = Arrangement.spacedBy(plan.rowSpacing),
     ) {
         if (title != null) {

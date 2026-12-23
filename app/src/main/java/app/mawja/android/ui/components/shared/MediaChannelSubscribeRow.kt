@@ -53,7 +53,7 @@ fun MediaChannelSubscribeRow(
             val avatar =
                 Modifier
                     .size(AvatarSize)
-                    .clip(flowArtistShape())
+                    .clip(mawjaArtistShape())
                     .background(colors.surfaceContainerHighest)
             if (thumbnailUrl.isNullOrBlank()) {
                 Box(avatar, contentAlignment = Alignment.Center) {

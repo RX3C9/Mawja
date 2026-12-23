@@ -83,7 +83,7 @@ class MawjaBottomSheetState {
 }
 
 @Composable
-fun rememberFlowBottomSheetState(): MawjaBottomSheetState = remember { MawjaBottomSheetState() }
+fun rememberMawjaBottomSheetState(): MawjaBottomSheetState = remember { MawjaBottomSheetState() }
 
 /**
  * The app's one drag-to-dismiss bottom sheet: a progress `Animatable` between [collapsedHeight] and
@@ -117,7 +117,7 @@ fun rememberFlowBottomSheetState(): MawjaBottomSheetState = remember { MawjaBott
 fun MawjaBottomSheet(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
-    state: MawjaBottomSheetState = rememberFlowBottomSheetState(),
+    state: MawjaBottomSheetState = rememberMawjaBottomSheetState(),
     maxHeight: Dp? = null,
     expandedHeight: Dp? = null,
     collapsedHeight: Dp = 0.dp,

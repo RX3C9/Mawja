@@ -45,12 +45,12 @@ fun DonationsScreen(onNavigateBack: () -> Unit) {
                     modifier = Modifier.size(48.dp),
                 )
                 Text(
-                    text = stringResource(R.string.support_flow_dev_title),
+                    text = stringResource(R.string.support_mawja_dev_title),
                     style = MaterialTheme.typography.titleLarge,
                     textAlign = TextAlign.Center,
                 )
                 Text(
-                    text = stringResource(R.string.support_flow_dev_desc),
+                    text = stringResource(R.string.support_mawja_dev_desc),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,

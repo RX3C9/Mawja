@@ -73,6 +73,11 @@ data class MawjaDepth(
     val glassAlpha: Float = 0.90f,
     /** Opacity of a glass container without blur (API 26-30): nearly solid so text stays readable. */
     val scrimAlpha: Float = 0.94f,
+    /**
+     * Opacity of the tint over a REAL backdrop blur (Haze, API 31+ at full budget). The blurred
+     * content underneath already separates the chrome from the page, so the tint can be lighter.
+     */
+    val backdropTintAlpha: Float = 0.62f,
     /** Opacity of the light hairline on a glass edge. */
     val edgeGlowAlpha: Float = 0.18f,
     /** Opacity of the accent tint in a glass surface's shadow. */
@@ -100,12 +105,24 @@ data class MawjaDepth(
             EffectLevel.OFF -> 0.dp
         }
 
-    /** The container colour of a glass surface over [base]. */
+    /**
+     * Container opacity when a real backdrop blur may sit behind the surface: [backdropTintAlpha]
+     * only where [EffectBudget.allowsBlur] holds and a backdrop is actually [present]; every other case
+     * is exactly [containerAlpha].
+     */
+    fun backdropContainerAlpha(
+        level: EffectLevel,
+        sdkInt: Int,
+        present: Boolean,
+    ): Float = if (present && EffectBudget.allowsBlur(level, sdkInt)) backdropTintAlpha else containerAlpha(level, sdkInt)
+
+    /** The container colour of a glass surface over [base]; [backdrop] says a real blur is drawn behind it. */
     fun glassColor(
         base: Color,
         level: EffectLevel,
         sdkInt: Int = Build.VERSION.SDK_INT,
-    ): Color = base.copy(alpha = base.alpha * containerAlpha(level, sdkInt))
+        backdrop: Boolean = false,
+    ): Color = base.copy(alpha = base.alpha * backdropContainerAlpha(level, sdkInt, backdrop))
 
     /** The hairline colour on a glass edge, from the scheme's text colour. */
     fun edgeColor(onSurface: Color): Color = onSurface.copy(alpha = edgeGlowAlpha)

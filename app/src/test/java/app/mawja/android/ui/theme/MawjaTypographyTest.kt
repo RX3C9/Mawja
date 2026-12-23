@@ -47,7 +47,7 @@ class MawjaTypographyTest {
 
     @Test
     fun `every role and its emphasized form use the chosen family`() {
-        val roles = flowTypography(FontFamily.Serif).allRoles()
+        val roles = mawjaTypography(FontFamily.Serif).allRoles()
         assertThat(roles).hasSize(30)
         roles.forEach { assertThat(it.fontFamily).isEqualTo(FontFamily.Serif) }
     }
@@ -55,7 +55,7 @@ class MawjaTypographyTest {
     @Test
     fun `display and headline small keep Material's metrics`() {
         val material = Typography()
-        val flow = flowTypography(MawjaSansFontFamily)
+        val flow = mawjaTypography(MawjaSansFontFamily)
         assertThat(flow.displaySmall).isEqualTo(material.displaySmall.copy(fontFamily = MawjaSansFontFamily))
         assertThat(flow.headlineSmall).isEqualTo(material.headlineSmall.copy(fontFamily = MawjaSansFontFamily))
         assertThat(flow.displaySmall.fontSize).isEqualTo(36.sp)
@@ -64,7 +64,7 @@ class MawjaTypographyTest {
 
     @Test
     fun `the system font scale keeps today's values`() {
-        val flow = flowTypography(MawjaSansFontFamily)
+        val flow = mawjaTypography(MawjaSansFontFamily)
         assertThat(flow.displayLarge.fontSize).isEqualTo(34.sp)
         assertThat(flow.displayLarge.fontWeight).isEqualTo(FontWeight.Bold)
         assertThat(flow.titleLarge.fontSize).isEqualTo(18.sp)

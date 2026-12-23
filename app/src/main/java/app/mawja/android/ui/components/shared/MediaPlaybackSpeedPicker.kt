@@ -50,7 +50,7 @@ fun MediaPlaybackSpeedPicker(
             MawjaSelectionRow(
                 title = playbackSpeedLabel(speed),
                 selected = speed == currentSpeed,
-                shape = flowRowGroupShape(index, speeds.size),
+                shape = mawjaRowGroupShape(index, speeds.size),
                 onClick = {
                     onSpeedSelected(speed)
                     onSpeedRowSelected(speed)

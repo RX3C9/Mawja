@@ -24,12 +24,14 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.mawja.android.ui.theme.LocalGlassBackdrop
+import app.mawja.android.ui.theme.glassBackdropSource
 import app.mawja.android.ui.utils.LocalWindowSizeClass
 import app.mawja.android.ui.utils.isExpandedWidth
 import app.mawja.android.ui.utils.isMediumHeight
 
-const val FLOW_NAV_BAR_TAG = "flow_nav_bar"
-const val FLOW_NAV_RAIL_TAG = "flow_nav_rail"
+const val MAWJA_NAV_BAR_TAG = "mawja_nav_bar"
+const val MAWJA_NAV_RAIL_TAG = "mawja_nav_rail"
 
 object MawjaNavigationDefaults {
     /**
@@ -45,7 +47,7 @@ object MawjaNavigationDefaults {
  * even on a large display.
  */
 @Composable
-fun flowUsesNavigationRail(): Boolean = LocalWindowSizeClass.current.let { it.isExpandedWidth && it.isMediumHeight }
+fun mawjaUsesNavigationRail(): Boolean = LocalWindowSizeClass.current.let { it.isExpandedWidth && it.isMediumHeight }
 
 /**
  * The app's primary navigation around [content]: the bottom bar over it on compact and medium
@@ -66,7 +68,7 @@ fun MawjaNavigationChrome(
     onRailWidthChanged: (Dp) -> Unit = {},
     content: @Composable BoxScope.() -> Unit,
 ) {
-    val usesRail = flowUsesNavigationRail()
+    val usesRail = mawjaUsesNavigationRail()
     val showRail = usesRail && railVisible
     val density = LocalDensity.current
     val railInsets = WideNavigationRailDefaults.windowInsets
@@ -79,7 +81,7 @@ fun MawjaNavigationChrome(
                 onTabSelected = onTabSelected,
                 modifier =
                     Modifier
-                        .testTag(FLOW_NAV_RAIL_TAG)
+                        .testTag(MAWJA_NAV_RAIL_TAG)
                         .onSizeChanged { onRailWidthChanged(with(density) { it.width.toDp() }) },
             )
         }
@@ -96,7 +98,11 @@ fun MawjaNavigationChrome(
                         },
                     ),
         ) {
-            content()
+            // Nile Glass: the pages are the backdrop the glass capsule blurs. Always the same Box, so
+            // switching themes never resets the page state; the source is a no-op when glass is off.
+            Box(modifier = Modifier.fillMaxSize().glassBackdropSource(LocalGlassBackdrop.current)) {
+                content()
+            }
             if (!usesRail) {
                 NavigationBarSlot(
                     tabs = tabs,
@@ -133,7 +139,7 @@ private fun BoxScope.NavigationBarSlot(
             onTabSelected = onTabSelected,
             modifier =
                 Modifier
-                    .testTag(FLOW_NAV_BAR_TAG)
+                    .testTag(MAWJA_NAV_BAR_TAG)
                     .onSizeChanged { onHeightChanged(with(density) { (it.height - bottomInsetPx).toDp() }) },
         )
     }

@@ -72,12 +72,12 @@ import coil3.compose.AsyncImage
 import app.mawja.android.R
 import app.mawja.android.data.recognition.RecognitionResult
 import app.mawja.android.data.recognition.RecognitionStatus
-import app.mawja.android.ui.components.layout.LocalFlowBottomInsets
+import app.mawja.android.ui.components.layout.LocalMawjaBottomInsets
 import app.mawja.android.ui.components.layout.topbar.MawjaTopBar
 import app.mawja.android.ui.components.music.common.rememberMusicArtworkColors
 import app.mawja.android.ui.components.shared.MawjaStateIcon
-import app.mawja.android.ui.components.shared.flowActionShape
-import app.mawja.android.ui.components.shared.flowHeroArtworkSize
+import app.mawja.android.ui.components.shared.mawjaActionShape
+import app.mawja.android.ui.components.shared.mawjaHeroArtworkSize
 
 private val MicButtonSize = 200.dp
 private val MicIconSize = 72.dp
@@ -152,7 +152,7 @@ fun RecognitionScreen(
                         .fillMaxSize()
                         .verticalScroll(rememberScrollState())
                         .padding(24.dp)
-                        .padding(bottom = LocalFlowBottomInsets.current.contentBottom),
+                        .padding(bottom = LocalMawjaBottomInsets.current.contentBottom),
                 contentAlignment = Alignment.Center,
             ) {
                 when (state) {
@@ -238,7 +238,7 @@ private fun RecognitionMicButton(
                 modifier =
                     Modifier
                         .size(MicButtonSize)
-                        .clip(flowActionShape())
+                        .clip(mawjaActionShape())
                         .background(MaterialTheme.colorScheme.primary),
             )
         }
@@ -311,7 +311,7 @@ private fun RecognitionResultCard(
 
     val coverUrl = result.coverArtHqUrl ?: result.coverArtUrl
     val colors = rememberMusicArtworkColors(coverUrl)
-    val artworkSize = flowHeroArtworkSize()
+    val artworkSize = mawjaHeroArtworkSize()
     val buttonHeight = ButtonDefaults.MediumContainerHeight
 
     Card(
@@ -423,7 +423,7 @@ private fun RecognitionResultCard(
                 )
                 Spacer(modifier = Modifier.width(ButtonDefaults.iconSpacingFor(buttonHeight)))
                 Text(
-                    text = stringResource(R.string.search_in_flow),
+                    text = stringResource(R.string.search_in_mawja),
                     style = ButtonDefaults.textStyleFor(buttonHeight),
                 )
             }

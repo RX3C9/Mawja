@@ -32,7 +32,7 @@ import app.mawja.android.innertube.models.ArtistItem
 import app.mawja.android.innertube.models.PlaylistItem
 import app.mawja.android.innertube.models.SongItem
 import app.mawja.android.innertube.models.YTItem
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.layout.topbar.MawjaTopBar
 import app.mawja.android.ui.components.music.item.MusicCardOverflowButton
 import app.mawja.android.ui.components.music.item.MusicCollectionCard
@@ -41,7 +41,7 @@ import app.mawja.android.ui.components.music.sheet.LocalMusicMenus
 import app.mawja.android.ui.components.music.sheet.toCollectionActionItem
 import app.mawja.android.ui.components.shared.MawjaFeedProgress
 import app.mawja.android.ui.components.shared.MawjaLoadingIndicator
-import app.mawja.android.ui.components.shared.flowArtistShape
+import app.mawja.android.ui.components.shared.mawjaArtistShape
 
 private val GridCellMinWidth = 150.dp
 private const val LOAD_MORE_THRESHOLD = 5
@@ -116,7 +116,7 @@ fun ArtistItemsScreen(
                 if (artistItemsPage.items.firstOrNull() is SongItem) {
                     LazyColumn(
                         state = lazyListState,
-                        contentPadding = PaddingValues(bottom = flowBottomContentPadding()),
+                        contentPadding = PaddingValues(bottom = mawjaBottomContentPadding()),
                     ) {
                         items(artistItemsPage.items, key = { it.id }) { item ->
                             if (item is SongItem) {
@@ -135,11 +135,11 @@ fun ArtistItemsScreen(
                         }
                     }
                 } else {
-                    val artistShape = flowArtistShape()
+                    val artistShape = mawjaArtistShape()
                     LazyVerticalGrid(
                         columns = GridCells.Adaptive(GridCellMinWidth),
                         state = lazyGridState,
-                        contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = flowBottomContentPadding()),
+                        contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = mawjaBottomContentPadding()),
                         verticalArrangement = Arrangement.spacedBy(16.dp),
                         horizontalArrangement = Arrangement.spacedBy(16.dp),
                     ) {

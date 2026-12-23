@@ -22,7 +22,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.mawja.android.R
 import app.mawja.android.data.model.Video
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.layout.topbar.MawjaTopBar
 import app.mawja.android.ui.components.rememberFeedGridLayout
 import app.mawja.android.ui.components.shared.MawjaEmptyState
@@ -67,7 +67,7 @@ fun SavedShortsGridScreen(
                             start = sidePadding,
                             top = GridPadding,
                             end = sidePadding,
-                            bottom = flowBottomContentPadding(GridPadding),
+                            bottom = mawjaBottomContentPadding(GridPadding),
                         ),
                     horizontalArrangement = Arrangement.spacedBy(ShortCardDefaults.Spacing),
                     verticalArrangement = Arrangement.spacedBy(ShortCardDefaults.Spacing),

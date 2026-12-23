@@ -14,10 +14,10 @@ import app.mawja.android.ui.components.settings.SettingsListScope
 import app.mawja.android.ui.components.settings.SettingsTarget
 import app.mawja.android.ui.components.settings.nav
 import app.mawja.android.ui.components.settings.switch
-import app.mawja.android.ui.components.shared.DeepFlowState
+import app.mawja.android.ui.components.shared.DeepMawjaState
 import app.mawja.android.ui.components.shared.MawjaNavRow
 import app.mawja.android.ui.components.shared.MawjaSwitchRow
-import app.mawja.android.ui.components.shared.deepFlowStatus
+import app.mawja.android.ui.components.shared.deepMawjaStatus
 import app.mawja.android.ui.screens.settings.index.DestinationIndex
 import app.mawja.android.ui.screens.settings.index.HomeIndex
 import app.mawja.android.ui.screens.settings.account.AccountEntryCard
@@ -26,7 +26,7 @@ import app.mawja.android.ui.screens.settings.account.AccountEntryCard
 internal data class SettingsHomeState(
     val selected: SettingsDestination?,
     val persona: MawjaPersona?,
-    val deepFlow: DeepFlowState,
+    val deepMawja: DeepMawjaState,
     /** Shown on the update row while a check the user started is running; null when idle. */
     val updateCheckingLabel: String?,
     /** Attached to the [selected] page's row, so a host can return focus to it. */
@@ -36,7 +36,7 @@ internal data class SettingsHomeState(
 internal class SettingsHomeActions(
     val onOpen: (SettingsTarget) -> Unit,
     val onOpenDonations: () -> Unit,
-    val onDeepFlowChange: (Boolean) -> Unit,
+    val onDeepMawjaChange: (Boolean) -> Unit,
     val onDurationClick: () -> Unit,
     val onSaveHistoryChange: (Boolean) -> Unit,
     val onScrobbleChange: (Boolean) -> Unit,
@@ -76,43 +76,43 @@ internal fun SettingsListScope.homeContent(
             modifier = state.selectedFocusModifier(destination),
         )
 
-    group(key = "home.engine", header = R.string.settings_flow_engine_header) {
-        row(HomeIndex.deepFlow.key) { shape ->
+    group(key = "home.engine", header = R.string.settings_mawja_engine_header) {
+        row(HomeIndex.deepMawja.key) { shape ->
             MawjaSwitchRow(
-                title = stringResource(HomeIndex.deepFlow.title),
-                supportingText = deepFlowStatus(state.deepFlow) ?: stringResource(R.string.deep_flow_mode_subtitle),
-                checked = state.deepFlow.active,
-                onCheckedChange = actions.onDeepFlowChange,
-                leadingIcon = HomeRowIcons.DeepFlow,
+                title = stringResource(HomeIndex.deepMawja.title),
+                supportingText = deepMawjaStatus(state.deepMawja) ?: stringResource(R.string.deep_mawja_mode_subtitle),
+                checked = state.deepMawja.active,
+                onCheckedChange = actions.onDeepMawjaChange,
+                leadingIcon = HomeRowIcons.DeepMawja,
                 shape = shape,
             )
         }
-        row(HomeIndex.deepFlowDuration.key) { shape ->
+        row(HomeIndex.deepMawjaDuration.key) { shape ->
             MawjaNavRow(
-                title = stringResource(HomeIndex.deepFlowDuration.title),
-                supportingText = deepFlowDurationLabel(state.deepFlow.expireHours),
+                title = stringResource(HomeIndex.deepMawjaDuration.title),
+                supportingText = deepMawjaDurationLabel(state.deepMawja.expireHours),
                 onClick = actions.onDurationClick,
-                leadingIcon = HomeRowIcons.DeepFlowDuration,
+                leadingIcon = HomeRowIcons.DeepMawjaDuration,
                 shape = shape,
             )
         }
         switch(
-            HomeIndex.deepFlowHistory,
-            checked = state.deepFlow.saveToHistory,
+            HomeIndex.deepMawjaHistory,
+            checked = state.deepMawja.saveToHistory,
             onCheckedChange = actions.onSaveHistoryChange,
-            icon = HomeRowIcons.DeepFlowHistory,
+            icon = HomeRowIcons.DeepMawjaHistory,
         )
         switch(
-            HomeIndex.deepFlowScrobble,
-            checked = state.deepFlow.scrobble,
+            HomeIndex.deepMawjaScrobble,
+            checked = state.deepMawja.scrobble,
             onCheckedChange = actions.onScrobbleChange,
-            icon = HomeRowIcons.DeepFlowScrobble,
+            icon = HomeRowIcons.DeepMawjaScrobble,
         )
         switch(
-            HomeIndex.deepFlowOnSearch,
-            checked = state.deepFlow.showOnSearch,
+            HomeIndex.deepMawjaOnSearch,
+            checked = state.deepMawja.showOnSearch,
             onCheckedChange = actions.onShowOnSearchChange,
-            icon = HomeRowIcons.DeepFlowOnSearch,
+            icon = HomeRowIcons.DeepMawjaOnSearch,
         )
         page(SettingsDestination.TOPICS)
     }

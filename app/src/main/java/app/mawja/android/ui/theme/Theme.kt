@@ -216,7 +216,7 @@ fun MawjaTheme(
     val context = LocalContext.current
     val isSystemDark = isSystemInDarkTheme()
     val baseColorScheme =
-        resolveFlowColorScheme(
+        resolveMawjaColorScheme(
             context = context,
             isSystemDark = isSystemDark,
             themeMode = themeMode,
@@ -248,7 +248,7 @@ fun MawjaTheme(
             (context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager)?.isLowRamDevice == true
         }
     val effectiveMode =
-        resolveFlowThemeSlot(isSystemDark, themeMode, themeVariant, systemLightThemeMode, systemDarkThemeMode, systemDarkThemeVariant).mode
+        resolveMawjaThemeSlot(isSystemDark, themeMode, themeVariant, systemLightThemeMode, systemDarkThemeMode, systemDarkThemeVariant).mode
     val effectLevel =
         EffectBudget.level(
             premiumTheme = PremiumThemes.isPremium(effectiveMode),
@@ -257,6 +257,8 @@ fun MawjaTheme(
             reduceMotion = reduceMotion,
             highContrast = accessibility.highContrast,
         )
+    // Real backdrop blur (Haze) for the glass chrome: non-null only at full budget on Android 12+.
+    val glassBackdrop = rememberGlassBackdrop(effectLevel)
 
     val extendedColors =
         ExtendedColors(
@@ -280,13 +282,14 @@ fun MawjaTheme(
         LocalExtendedColors provides extendedColors,
         LocalReduceMotion provides reduceMotion,
         LocalEffectLevel provides effectLevel,
+        LocalGlassBackdrop provides glassBackdrop,
         LocalDensity provides scaledDensity,
         LocalTextBoostApplied provides true,
     ) {
         MaterialExpressiveTheme(
             colorScheme = accessibleScheme,
             motionScheme = if (reduceMotion) ReducedMotionScheme else MotionScheme.expressive(),
-            typography = remember(fontFamily) { flowTypography(fontFamily) },
+            typography = remember(fontFamily) { mawjaTypography(fontFamily) },
             content = content,
         )
     }
@@ -305,7 +308,7 @@ private val LocalTextBoostApplied = staticCompositionLocalOf { false }
  * shared by [MawjaTheme] and the home-screen widgets, so widgets always render in the
  * exact palette the user selected in-app (including custom and Material You themes).
  */
-fun resolveFlowColorScheme(
+fun resolveMawjaColorScheme(
     context: Context,
     isSystemDark: Boolean,
     themeMode: ThemeMode,
@@ -317,7 +320,7 @@ fun resolveFlowColorScheme(
     minuteOfDay: Int = TimeOfDayTheme.quantize(TimeOfDayTheme.nowMinute()),
 ): ColorScheme {
     val (effectiveThemeMode, effectiveVariant) =
-        resolveFlowThemeSlot(isSystemDark, themeMode, themeVariant, systemLightThemeMode, systemDarkThemeMode, systemDarkThemeVariant)
+        resolveMawjaThemeSlot(isSystemDark, themeMode, themeVariant, systemLightThemeMode, systemDarkThemeMode, systemDarkThemeVariant)
     return when {
         effectiveThemeMode == ThemeMode.MATERIAL_YOU && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             when (effectiveVariant) {
@@ -347,7 +350,7 @@ data class MawjaThemeSlot(
     val variant: ThemeVariant,
 )
 
-fun resolveFlowThemeSlot(
+fun resolveMawjaThemeSlot(
     isSystemDark: Boolean,
     themeMode: ThemeMode,
     themeVariant: ThemeVariant,

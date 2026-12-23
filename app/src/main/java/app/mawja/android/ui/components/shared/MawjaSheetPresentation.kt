@@ -21,4 +21,4 @@ interface MawjaSheetPresenter {
 }
 
 /** Null on phones and tablets, where sheets stay M3 bottom sheets. */
-val LocalFlowSheetPresenter = staticCompositionLocalOf<MawjaSheetPresenter?> { null }
+val LocalMawjaSheetPresenter = staticCompositionLocalOf<MawjaSheetPresenter?> { null }

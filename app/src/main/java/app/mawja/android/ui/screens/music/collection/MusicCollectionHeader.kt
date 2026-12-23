@@ -57,9 +57,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import app.mawja.android.R
-import app.mawja.android.ui.components.layout.LocalFlowBottomInsets
+import app.mawja.android.ui.components.layout.LocalMawjaBottomInsets
 import app.mawja.android.ui.components.shared.connectedButtonShapes
-import app.mawja.android.ui.components.shared.flowHeroArtworkSize
+import app.mawja.android.ui.components.shared.mawjaHeroArtworkSize
 
 private const val DESCRIPTION_COLLAPSED_LINES = 2
 private val DownloadProgressSize: Dp = 28.dp
@@ -113,7 +113,7 @@ internal fun MusicCollectionHero(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        CollectionArtwork(state.artworkUrl, Modifier.size(flowHeroArtworkSize()))
+        CollectionArtwork(state.artworkUrl, Modifier.size(mawjaHeroArtworkSize()))
         Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             CollectionTitleBlock(state, actions, centered = true)
         }
@@ -136,7 +136,7 @@ internal fun MusicCollectionHeaderPane(
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         shape = MaterialTheme.shapes.extraLarge,
-        modifier = modifier.fillMaxSize().padding(start = 16.dp, bottom = 16.dp + LocalFlowBottomInsets.current.navigationBottom),
+        modifier = modifier.fillMaxSize().padding(start = 16.dp, bottom = 16.dp + LocalMawjaBottomInsets.current.navigationBottom),
     ) {
         Column(modifier = Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             // The cover gives way when the pane is short, as on a TV, so the actions under it stay on screen.

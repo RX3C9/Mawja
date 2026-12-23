@@ -8,7 +8,7 @@ import androidx.compose.ui.unit.dp
 import app.mawja.android.data.local.HomeFeedColumns
 import app.mawja.android.data.model.Video
 import app.mawja.android.innertube.pages.renderer.FeedShelf
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.shared.FeedShelfActions
 import app.mawja.android.ui.components.shared.FeedShelfSections
 
@@ -46,7 +46,7 @@ internal fun CategoryShelfPage(
         isLoading = isLoading,
         listState = listState,
         columnPreference = columnPreference,
-        contentPadding = PaddingValues(bottom = flowBottomContentPadding()),
+        contentPadding = PaddingValues(bottom = mawjaBottomContentPadding()),
         topInset = 0.dp,
         actions = actions,
         showChannelInfo = true,

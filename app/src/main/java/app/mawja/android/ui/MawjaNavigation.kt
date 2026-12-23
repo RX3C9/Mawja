@@ -19,8 +19,9 @@ import app.mawja.android.data.music.model.toMusicTrack
 import app.mawja.android.data.music.model.toVideo
 import app.mawja.android.data.shorts.queue.ShortsQueueSource
 import app.mawja.android.player.GlobalPlayerState
-import app.mawja.android.ui.components.layout.LocalFlowBottomInsets
+import app.mawja.android.ui.components.layout.LocalMawjaBottomInsets
 import app.mawja.android.ui.components.layout.navigation.MediaNavigator
+import app.mawja.android.ui.components.motion.ProvideNavAnimatedScope
 import app.mawja.android.ui.components.musicplayer.sheet.MusicPlayerSheetState
 import app.mawja.android.ui.components.settings.SettingsDestination
 import app.mawja.android.ui.components.settings.SettingsTarget
@@ -50,7 +51,7 @@ import app.mawja.android.ui.screens.update.UpdateScreen
 import kotlinx.coroutines.flow.first
 
 @UnstableApi
-fun NavGraphBuilder.flowAppGraph(
+fun NavGraphBuilder.mawjaAppGraph(
     navController: NavHostController,
     mediaNavigator: MediaNavigator,
     currentRoute: MutableState<String>,
@@ -140,7 +141,7 @@ fun NavGraphBuilder.flowAppGraph(
         val isRootTab = source == ShortsQueueSource.Feed
         ShortsScreen(
             source = source,
-            bottomNavOverlayPadding = if (isRootTab) LocalFlowBottomInsets.current.barBottom else 0.dp,
+            bottomNavOverlayPadding = if (isRootTab) LocalMawjaBottomInsets.current.barBottom else 0.dp,
             onBack = {
                 navController.popBackStack()
             },
@@ -178,75 +179,77 @@ fun NavGraphBuilder.flowAppGraph(
     }
 
     composable("library") {
-        currentRoute.value = "library"
-        val musicPlayerViewModel = sharedMusicPlayerViewModel()
-        val downloadsSourceName =
-            androidx.compose.ui.res.stringResource(
-                app.mawja.android.R.string.library_downloads_label,
+        ProvideNavAnimatedScope(this) {
+            currentRoute.value = "library"
+            val musicPlayerViewModel = sharedMusicPlayerViewModel()
+            val downloadsSourceName =
+                androidx.compose.ui.res.stringResource(
+                    app.mawja.android.R.string.library_downloads_label,
+                )
+            LibraryScreen(
+                onOpenRecap = { period -> navController.navigate(period?.let { RecapRoutes.story(it) } ?: RecapRoutes.stats()) },
+                onNavigateToHistory = {
+                    navController.navigate("history")
+                },
+                onNavigateToPlaylists = { kind ->
+                    navController.navigate(if (kind == null) "playlists" else "playlists?kind=${kind.name}")
+                },
+                onNavigateToLikedVideos = {
+                    navController.navigate("playlist/${PlaylistRepository.LIKED_VIDEOS_ID}")
+                },
+                onNavigateToLikedMusic = {
+                    mediaNavigator.openMusicPlaylist(PlaylistRepository.LIKED_MUSIC_ID)
+                },
+                onNavigateToWatchLater = {
+                    navController.navigate("playlist/${PlaylistRepository.WATCH_LATER_ID}")
+                },
+                onNavigateToSavedShorts = {
+                    navController.navigate("savedShorts")
+                },
+                onNavigateToDownloads = {
+                    navController.navigate("downloads")
+                },
+                onNavigateToLocalMedia = {
+                    navController.navigate("localMedia")
+                },
+                onNavigateToNotes = {
+                    navController.navigate("notes")
+                },
+                onOpenIslamic = {
+                    navController.navigate("settings?target=${SettingsTarget(SettingsDestination.ISLAMIC).encode()}")
+                },
+                onManageData = {
+                    navController.navigate("settings")
+                },
+                onVideoClick = { video ->
+                    navController.openVideoOrShorts(video, disableShortsPlayer) { playerViewModel.playVideo(it) }
+                },
+                onMusicClick = { track, queue, sourceName ->
+                    musicPlayerViewModel.loadAndPlayTrack(track, queue, sourceName)
+                    onMusicStarted()
+                },
+                onPlaylistClick = { playlistId ->
+                    navController.navigate("playlist/$playlistId")
+                },
+                onMusicPlaylistClick = { playlistId ->
+                    mediaNavigator.openMusicPlaylist(playlistId)
+                },
+                onDownloadedVideoClick = { videos, index ->
+                    val videoList = videos.map { it.video }
+                    playerViewModel.playPlaylist(videoList, index, downloadsSourceName)
+                    GlobalPlayerState.setCurrentVideo(videoList[index])
+                },
+                onDownloadedMusicClick = { tracks, index ->
+                    val musicTracks = tracks.map { it.track }
+                    val selectedTrack = musicTracks[index]
+                    musicPlayerViewModel.loadAndPlayTrack(selectedTrack, musicTracks, downloadsSourceName)
+                    onMusicStarted()
+                },
+                onSavedShortClick = { video ->
+                    navController.openShortsOrPlayer(ShortsQueueSource.Saved(video.id), disableShortsPlayer)
+                },
             )
-        LibraryScreen(
-            onOpenRecap = { period -> navController.navigate(period?.let { RecapRoutes.story(it) } ?: RecapRoutes.stats()) },
-            onNavigateToHistory = {
-                navController.navigate("history")
-            },
-            onNavigateToPlaylists = { kind ->
-                navController.navigate(if (kind == null) "playlists" else "playlists?kind=${kind.name}")
-            },
-            onNavigateToLikedVideos = {
-                navController.navigate("playlist/${PlaylistRepository.LIKED_VIDEOS_ID}")
-            },
-            onNavigateToLikedMusic = {
-                mediaNavigator.openMusicPlaylist(PlaylistRepository.LIKED_MUSIC_ID)
-            },
-            onNavigateToWatchLater = {
-                navController.navigate("playlist/${PlaylistRepository.WATCH_LATER_ID}")
-            },
-            onNavigateToSavedShorts = {
-                navController.navigate("savedShorts")
-            },
-            onNavigateToDownloads = {
-                navController.navigate("downloads")
-            },
-            onNavigateToLocalMedia = {
-                navController.navigate("localMedia")
-            },
-            onNavigateToNotes = {
-                navController.navigate("notes")
-            },
-            onOpenIslamic = {
-                navController.navigate("settings?target=${SettingsTarget(SettingsDestination.ISLAMIC).encode()}")
-            },
-            onManageData = {
-                navController.navigate("settings")
-            },
-            onVideoClick = { video ->
-                navController.openVideoOrShorts(video, disableShortsPlayer) { playerViewModel.playVideo(it) }
-            },
-            onMusicClick = { track, queue, sourceName ->
-                musicPlayerViewModel.loadAndPlayTrack(track, queue, sourceName)
-                onMusicStarted()
-            },
-            onPlaylistClick = { playlistId ->
-                navController.navigate("playlist/$playlistId")
-            },
-            onMusicPlaylistClick = { playlistId ->
-                mediaNavigator.openMusicPlaylist(playlistId)
-            },
-            onDownloadedVideoClick = { videos, index ->
-                val videoList = videos.map { it.video }
-                playerViewModel.playPlaylist(videoList, index, downloadsSourceName)
-                GlobalPlayerState.setCurrentVideo(videoList[index])
-            },
-            onDownloadedMusicClick = { tracks, index ->
-                val musicTracks = tracks.map { it.track }
-                val selectedTrack = musicTracks[index]
-                musicPlayerViewModel.loadAndPlayTrack(selectedTrack, musicTracks, downloadsSourceName)
-                onMusicStarted()
-            },
-            onSavedShortClick = { video ->
-                navController.openShortsOrPlayer(ShortsQueueSource.Saved(video.id), disableShortsPlayer)
-            },
-        )
+        }
     }
 
     composable("search") {
@@ -461,22 +464,24 @@ fun NavGraphBuilder.flowAppGraph(
 
     // Playlist Detail Screen
     composable("playlist/{playlistId}") { _ ->
-        currentRoute.value = "playlist"
-        val musicPlayerViewModel = sharedMusicPlayerViewModel()
-        PlaylistDetailScreen(
-            onNavigateBack = { navController.popBackStack() },
-            onPlayPlaylist = { videos, index, shuffle, title ->
-                val start = videos[index]
-                if (start.isMusic) {
-                    // A YouTube Music playlist plays in the music player, like any other song list.
-                    val tracks = videos.filter { it.isMusic }.map { it.toMusicTrack() }
-                    musicPlayerViewModel.loadAndPlayTrack(start.toMusicTrack(), tracks, title)
-                    onMusicStarted()
-                } else {
-                    playerViewModel.playPlaylist(videos, index, title, shuffle)
-                }
-            },
-        )
+        ProvideNavAnimatedScope(this) {
+            currentRoute.value = "playlist"
+            val musicPlayerViewModel = sharedMusicPlayerViewModel()
+            PlaylistDetailScreen(
+                onNavigateBack = { navController.popBackStack() },
+                onPlayPlaylist = { videos, index, shuffle, title ->
+                    val start = videos[index]
+                    if (start.isMusic) {
+                        // A YouTube Music playlist plays in the music player, like any other song list.
+                        val tracks = videos.filter { it.isMusic }.map { it.toMusicTrack() }
+                        musicPlayerViewModel.loadAndPlayTrack(start.toMusicTrack(), tracks, title)
+                        onMusicStarted()
+                    } else {
+                        playerViewModel.playPlaylist(videos, index, title, shuffle)
+                    }
+                },
+            )
+        }
     }
 
     // Saved Shorts Grid

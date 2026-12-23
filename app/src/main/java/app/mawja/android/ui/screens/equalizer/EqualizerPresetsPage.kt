@@ -37,13 +37,13 @@ import app.mawja.android.data.audio.eq.BuiltInEqPresets
 import app.mawja.android.data.audio.eq.EqMode
 import app.mawja.android.data.audio.eq.EqPreset
 import app.mawja.android.data.audio.eq.EqState
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.shared.MawjaNavRow
 import app.mawja.android.ui.components.shared.MawjaRowGroup
 import app.mawja.android.ui.components.shared.MawjaSectionHeader
 import app.mawja.android.ui.components.shared.MawjaSegmentedGap
 import app.mawja.android.ui.components.shared.MawjaSelectionRow
-import app.mawja.android.ui.components.shared.flowRowGroupShape
+import app.mawja.android.ui.components.shared.mawjaRowGroupShape
 
 private val ItemInset = 12.dp
 
@@ -59,7 +59,7 @@ internal fun EqualizerPresetsPage(
     onDialog: (EqDialog) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val bottom = flowBottomContentPadding(32.dp)
+    val bottom = mawjaBottomContentPadding(32.dp)
     val selectedId = state.active.presetId
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -75,14 +75,14 @@ internal fun EqualizerPresetsPage(
                         onClick = onImportFile,
                         leadingIcon = Icons.Outlined.UploadFile,
                         showChevron = false,
-                        shape = flowRowGroupShape(0, 2),
+                        shape = mawjaRowGroupShape(0, 2),
                     )
                     MawjaNavRow(
                         title = stringResource(R.string.eq_paste_text),
                         onClick = onPaste,
                         leadingIcon = Icons.Outlined.ContentPaste,
                         showChevron = false,
-                        shape = flowRowGroupShape(1, 2),
+                        shape = mawjaRowGroupShape(1, 2),
                     )
                 }
             }
@@ -94,7 +94,7 @@ internal fun EqualizerPresetsPage(
                     UserPresetRow(
                         preset = preset,
                         selected = preset.id == selectedId,
-                        shape = flowRowGroupShape(index, state.userPresets.size),
+                        shape = mawjaRowGroupShape(index, state.userPresets.size),
                         onClick = {
                             viewModel.selectPreset(preset.id)
                             onSelected()
@@ -117,7 +117,7 @@ internal fun EqualizerPresetsPage(
                         viewModel.selectPreset(preset.id)
                         onSelected()
                     },
-                    shape = flowRowGroupShape(index, BuiltInEqPresets.all.size),
+                    shape = mawjaRowGroupShape(index, BuiltInEqPresets.all.size),
                 )
             }
         }

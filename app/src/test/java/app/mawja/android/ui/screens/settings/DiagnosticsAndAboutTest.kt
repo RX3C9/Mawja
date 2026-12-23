@@ -55,7 +55,7 @@ class DiagnosticsAndAboutTest {
         val release =
             parseChangelog(
                 """
-                FLOW CHANGE LOG
+                MAWJA CHANGE LOG
                 VERSION: 2.2.5
                 DATE: 2026-09-15
                 STATUS: PRE-RELEASE
@@ -76,6 +76,13 @@ class DiagnosticsAndAboutTest {
         assertTrue(release.preRelease)
         assertEquals(listOf("New features", "UI and style enhancements", "Core"), release.sections.map { it.title })
         assertEquals(listOf("Search runs on InnerTube", "Notes on any video"), release.sections.first().items)
+    }
+
+    @Test
+    fun `the pre-rename banner line is skipped like the current one`() {
+        val release = parseChangelog("FLOW CHANGE LOG\nVERSION: 2.1.0\nFIXES\n- One", fallbackVersion = "0")
+        assertEquals("2.1.0", release.version)
+        assertEquals(listOf("Fixes"), release.sections.map { it.title })
     }
 
     @Test

@@ -42,6 +42,7 @@ import java.nio.ByteBuffer
 import java.nio.channels.FileChannel
 import java.security.MessageDigest
 import java.util.Calendar
+import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
@@ -102,6 +103,9 @@ data class DownloadItem(
     val isActive: Boolean get() = state == State.QUEUED || state == State.RUNNING
     val category: FileCategory get() = SmartNaming.category(fileName, mimeType)
 }
+
+/** The probe found a playlist behind a link without .m3u8: switch to the HLS path. */
+private class HlsDetected : IOException("The link is an HLS playlist")
 
 /** Event sink so the binder service can forward changes to its clients. */
 interface DownloadListener {
@@ -176,6 +180,7 @@ object DownloadEngine {
             val ctx = context.applicationContext
             appContext = ctx
             limiter.limitBps = DownloaderPrefs.speedLimit(ctx)
+            LinkResolvers.installDefaults(client)
             ledger = DownloaderPrefs.ledger(ctx)
             hourly = HourlySpeed.decode(DownloaderPrefs.hourlySpeed(ctx))
             val saved = DownloadStore.load(ctx).map { if (it.state == State.RUNNING) it.copy(state = State.QUEUED, speedBps = 0) else it }
@@ -311,7 +316,10 @@ object DownloadEngine {
     fun cancel(id: String) {
         jobs.remove(id)?.cancel()
         mutate(id) { if (it.isActive) it.copy(state = State.CANCELLED, speedBps = 0, paused = false) else it }
-        appContext?.let { partFile(it, id).delete() }
+        appContext?.let {
+            partFile(it, id).delete()
+            hlsDir(it, id).deleteRecursively()
+        }
         persist(force = true)
         pump()
     }
@@ -319,6 +327,12 @@ object DownloadEngine {
     fun remove(id: String) {
         val item = _items.value.firstOrNull { it.id == id } ?: return
         if (item.isActive) cancel(id)
+        if (item.state != State.COMPLETED) {
+            appContext?.let {
+                partFile(it, id).delete()
+                hlsDir(it, id).deleteRecursively()
+            }
+        }
         _items.update { list -> list.filterNot { it.id == id } }
         persist(force = true)
     }
@@ -494,36 +508,26 @@ object DownloadEngine {
         context: Context,
         id: String,
     ) {
-        var item = _items.value.firstOrNull { it.id == id } ?: return
+        val item = _items.value.firstOrNull { it.id == id } ?: return
         if (item.state != State.QUEUED) return
         mutate(id) { it.copy(state = State.RUNNING, error = null) }
         val meter = SpeedMeter().also { meters[id] = it }
         val part = partFile(context, id)
         try {
-            var restarted = false
-            while (true) {
-                try {
-                    // No size yet, or the part file is gone (cleared storage): saved progress cannot be
-                    // trusted, so probe again and plan from byte 0 instead of resuming into a blank file.
-                    if (item.total <= 0 || !part.exists()) {
+            val kind = LinkResolvers.kind(item.url)
+            when {
+                kind == LinkKind.HLS || HlsPlaylist.isPlaylistType(item.mimeType) || hlsDir(context, id).isDirectory ->
+                    fetchHls(context, id, item, part, meter)
+                kind == LinkKind.FTP -> fetchFtp(id, item, part, meter)
+                kind == LinkKind.HTTP || kind == LinkKind.TORRENT_FILE ->
+                    try {
+                        fetchHttp(context, id, item, part, meter)
+                    } catch (e: HlsDetected) {
+                        // No .m3u8 in the link, but the server answered with a playlist.
                         part.delete()
-                        item = prepare(context, item.copy(segments = emptyList(), downloaded = 0))
+                        fetchHls(context, id, _items.value.firstOrNull { it.id == id } ?: item, part, meter)
                     }
-                    part.parentFile?.mkdirs()
-                    if (item.segments.isNotEmpty()) {
-                        fetchSegmented(context, id, item, part, meter)
-                    } else {
-                        fetchSingle(id, item, part, meter)
-                    }
-                    break
-                } catch (e: RemoteFileChanged) {
-                    // The server copy changed under us: the old bytes are worthless, start over once.
-                    if (restarted) throw e
-                    restarted = true
-                    part.delete()
-                    item = item.copy(total = -1, segments = emptyList(), downloaded = 0, etag = null, lastModified = null)
-                    mutate(id) { it.copy(total = -1, segments = emptyList(), downloaded = 0, etag = null, lastModified = null) }
-                }
+                else -> throw UnsupportedLinkException(kind)
             }
             finish(context, id, part)
         } catch (t: Throwable) {
@@ -540,10 +544,47 @@ object DownloadEngine {
         }
     }
 
+    /** Plain HTTP(S): probe, plan parts, fetch (segmented when the server serves ranges). */
+    private suspend fun fetchHttp(
+        context: Context,
+        id: String,
+        start: DownloadItem,
+        part: File,
+        meter: SpeedMeter,
+    ) {
+        var item = start
+        var restarted = false
+        while (true) {
+            try {
+                // No size yet, or the part file is gone (cleared storage): saved progress cannot be
+                // trusted, so probe again and plan from byte 0 instead of resuming into a blank file.
+                if (item.total <= 0 || !part.exists()) {
+                    part.delete()
+                    item = prepare(context, item.copy(segments = emptyList(), downloaded = 0))
+                }
+                part.parentFile?.mkdirs()
+                if (item.segments.isNotEmpty()) {
+                    fetchSegmented(context, id, item, part, meter)
+                } else {
+                    fetchSingle(id, item, part, meter)
+                }
+                return
+            } catch (e: RemoteFileChanged) {
+                // The server copy changed under us: the old bytes are worthless, start over once.
+                if (restarted) throw e
+                restarted = true
+                part.delete()
+                item = item.copy(total = -1, segments = emptyList(), downloaded = 0, etag = null, lastModified = null)
+                mutate(id) { it.copy(total = -1, segments = emptyList(), downloaded = 0, etag = null, lastModified = null) }
+            }
+        }
+    }
+
     private fun describe(t: Throwable): String =
         when {
             t is HttpFailure && t.outcome == RetryPolicy.Outcome.EXPIRED -> "Link expired or access denied (HTTP ${t.code})"
             t is RemoteFileChanged -> "The file on the server keeps changing"
+            t is UnsupportedLinkException -> "This kind of link isn't supported yet (${t.kind.name.lowercase(Locale.ROOT)})"
             (t.message ?: "").let { it.contains("ENOSPC") || it.contains("No space left") } -> "Not enough storage"
             else -> t.message ?: t.javaClass.simpleName
         }
@@ -616,6 +657,10 @@ object DownloadEngine {
             }
         }
         val first = answer ?: error("no probe answer")
+        if (HlsPlaylist.isPlaylistType(first.contentType)) {
+            mutate(item.id) { it.copy(url = item.url, mimeType = HLS_MIME) }
+            throw HlsDetected()
+        }
         // Mirrors: keep the ones that serve the same bytes, fastest first.
         val sources =
             if (first.ranges && item.mirrors.isNotEmpty()) {
@@ -861,6 +906,397 @@ object DownloadEngine {
         }
     }
 
+    /**
+     * HLS: reads the playlist (a master picks its best self-contained variant), fetches the pieces in
+     * parallel (one [SegmentBoard] part per piece, each saved as its own file so a pause, a rule or a
+     * reboot resumes at the next missing piece), decrypts AES-128 and joins them into [part].
+     */
+    private suspend fun fetchHls(
+        context: Context,
+        id: String,
+        item: DownloadItem,
+        part: File,
+        meter: SpeedMeter,
+    ) {
+        val dir = hlsDir(context, id).apply { mkdirs() }
+        val marker = File(dir, "media.url")
+        val saved = marker.takeIf { it.isFile }?.readText()?.trim()?.takeIf { it.isNotEmpty() }
+        val resumed = saved?.let { url -> runCatching { url to loadMediaPlaylist(item, url) }.getOrNull() }
+        val (_, media) =
+            resumed ?: run {
+                // Fresh start (or the saved variant no longer answers): old pieces may not match, drop them.
+                dir.listFiles()?.forEach { it.delete() }
+                val found = openHlsStream(item)
+                marker.writeText(found.first)
+                found
+            }
+        if (media.segments.isEmpty()) throw IOException("The stream has no segments")
+        if (!media.endList) throw IOException("Live streams can't be saved yet, only finished ones")
+        if (media.unsupportedEncryption) throw IOException("This stream is DRM protected")
+        val pieces = HlsPlaylist.pieces(media)
+        val name =
+            if (item.autoName || SmartNaming.extension(item.fileName) in setOf("m3u8", "m3u", "")) {
+                HlsPlaylist.outputName(item.url, item.fileName, media.fmp4)
+            } else {
+                SmartNaming.clean(item.fileName.substringBeforeLast('.') + if (media.fmp4) ".mp4" else ".ts")
+            }
+        val mime = if (media.fmp4) "video/mp4" else "video/mp2t"
+        mutate(id) {
+            val title = if (it.autoName || it.title == it.fileName) name else it.title
+            it.copy(fileName = name, title = title, mimeType = mime, segments = emptyList())
+        }
+
+        fun pieceFile(index: Int) = File(dir, String.format(Locale.ROOT, "%06d.seg", index))
+        val board =
+            SegmentBoard(
+                pieces.indices.map { i -> Segment(i.toLong(), i.toLong(), done = if (pieceFile(i).isFile) 1L else 0L) },
+                // One piece is never split: a piece is a whole file on the server.
+                minSteal = 1L shl 40,
+            )
+        val doneBytes = AtomicLong(pieces.indices.sumOf { i -> pieceFile(i).takeIf { it.isFile }?.length() ?: 0L })
+        val keys = ConcurrentHashMap<String, ByteArray>()
+        val workers =
+            ConnectionPolicy
+                .connections(item.connections.takeIf { it > 0 } ?: DownloaderPrefs.connections(context), DownloaderPrefs.royal(context))
+                .coerceAtMost(pieces.size)
+        coroutineScope {
+            val reporter =
+                launch {
+                    while (isActive) {
+                        delay(TICK_MS)
+                        val donePieces = board.snapshot().count { it.complete }
+                        val got = doneBytes.get()
+                        val estimate = HlsPlaylist.estimateTotal(got, donePieces, pieces.size)
+                        val bps = meter.bytesPerSecond()
+                        mutate(id) {
+                            it.copy(
+                                downloaded = got,
+                                total = estimate,
+                                speedBps = bps,
+                                etaSeconds = if (estimate > 0) DownloadMath.etaSeconds(estimate - got, bps) else -1,
+                            )
+                        }
+                        persist(force = false)
+                    }
+                }
+            (0 until workers)
+                .map {
+                    async {
+                        while (true) {
+                            currentCoroutineContext().ensureActive()
+                            val index = board.claim() ?: break
+                            try {
+                                val target = pieceFile(index)
+                                fetchHlsPiece(item, pieces[index], target, keys, meter)
+                                doneBytes.addAndGet(target.length())
+                                board.advance(index, 1)
+                            } finally {
+                                board.release(index)
+                            }
+                        }
+                    }
+                }.awaitAll()
+            reporter.cancel()
+        }
+        if (!board.isComplete()) throw IOException("Download stopped before the end")
+        // Join the pieces in order (TS concatenates as is; fMP4 is init + fragments).
+        part.parentFile?.mkdirs()
+        part.outputStream().buffered(256 * 1024).use { out ->
+            pieces.indices.forEach { i ->
+                currentCoroutineContext().ensureActive()
+                pieceFile(i).inputStream().use { it.copyTo(out, 128 * 1024) }
+            }
+        }
+        dir.deleteRecursively()
+        val size = part.length()
+        mutate(id) { it.copy(downloaded = size, total = size, segments = emptyList()) }
+    }
+
+    /** The media playlist for [item]: the link itself, or the best variant of its master playlist. */
+    private suspend fun openHlsStream(item: DownloadItem): Pair<String, HlsPlaylist.Media> {
+        val (finalUrl, text) = withHttpRetries { HlsResolver.fetchText(client, item.url, playlistHeaders(item)) }
+        return when (val playlist = HlsPlaylist.parse(text, finalUrl)) {
+            is HlsPlaylist.Media -> finalUrl to playlist
+            is HlsPlaylist.Master -> {
+                val variant = HlsPlaylist.pickVariant(playlist) ?: throw IOException("No playable variant in the playlist")
+                if (HlsPlaylist.needsSeparateAudio(playlist, variant)) {
+                    throw IOException("This stream keeps sound and picture apart, which can't be joined yet")
+                }
+                variant.url to loadMediaPlaylist(item, variant.url)
+            }
+        }
+    }
+
+    private suspend fun loadMediaPlaylist(
+        item: DownloadItem,
+        url: String,
+    ): HlsPlaylist.Media {
+        val (finalUrl, text) = withHttpRetries { HlsResolver.fetchText(client, url, playlistHeaders(item)) }
+        return HlsPlaylist.parse(text, finalUrl) as? HlsPlaylist.Media ?: throw IOException("Nested master playlist")
+    }
+
+    private fun playlistHeaders(item: DownloadItem): Map<String, String> =
+        item.headers.filterKeys { it.lowercase(Locale.ROOT) !in MANAGED_HEADERS }
+
+    /** One piece into [target] (through a .tmp file), with its own retries; decrypted when it has a key. */
+    private suspend fun fetchHlsPiece(
+        item: DownloadItem,
+        piece: HlsPlaylist.Piece,
+        target: File,
+        keys: ConcurrentHashMap<String, ByteArray>,
+        meter: SpeedMeter,
+    ) {
+        val tmp = File(target.path + ".tmp")
+        var attempt = 0
+        while (true) {
+            currentCoroutineContext().ensureActive()
+            try {
+                val key = piece.key?.let { k -> hlsKey(item, k, keys) to HlsCrypto.ivFor(k, piece.sequence) }
+                val range = piece.range
+                val request = requestFor(item, piece.url).apply { range?.let { header("Range", it.header()) } }.build()
+                client.newCall(request).execute().use { r ->
+                    if (!r.isSuccessful) throw HttpFailure(r.code, RetryPolicy.parseRetryAfter(r.header("Retry-After")))
+                    r.body.byteStream().use { raw ->
+                        // A server that ignores Range sends the whole resource: skip to the piece ourselves.
+                        if (range != null && r.code == 200) skipFully(raw, range.offset)
+                        val limit = range?.length ?: Long.MAX_VALUE
+                        val buffer = ByteArray(BUFFER_SIZE)
+                        val encrypted = if (key != null) java.io.ByteArrayOutputStream() else null
+                        var total = 0L
+                        tmp.outputStream().use { out ->
+                            while (total < limit) {
+                                currentCoroutineContext().ensureActive()
+                                val read = raw.read(buffer, 0, minOf(buffer.size.toLong(), limit - total).toInt())
+                                if (read < 0) break
+                                limiter.reserve(read).takeIf { it > 0 }?.let { delay(it) }
+                                if (encrypted != null) {
+                                    if (total + read > MAX_ENCRYPTED_PIECE) throw IOException("Encrypted segment too large")
+                                    encrypted.write(buffer, 0, read)
+                                } else {
+                                    out.write(buffer, 0, read)
+                                }
+                                total += read
+                                meter.add(read.toLong())
+                                countBytes(read.toLong())
+                            }
+                            if (range != null && total < range.length) throw IOException("Short segment")
+                            if (encrypted != null && key != null) {
+                                out.write(HlsCrypto.decrypt(encrypted.toByteArray(), key.first, key.second))
+                            }
+                        }
+                    }
+                }
+                if (!tmp.renameTo(target)) {
+                    tmp.copyTo(target, overwrite = true)
+                    tmp.delete()
+                }
+                return
+            } catch (e: HttpFailure) {
+                tmp.delete()
+                if (e.outcome != RetryPolicy.Outcome.RETRY) throw e
+                if (++attempt > RetryPolicy.MAX_ATTEMPTS) throw e
+                delay(RetryPolicy.delayMs(attempt - 1, e.retryAfterMs))
+            } catch (e: java.security.GeneralSecurityException) {
+                tmp.delete()
+                throw IOException("Couldn't decrypt the stream (wrong key)", e)
+            } catch (e: IOException) {
+                tmp.delete()
+                if (++attempt > RetryPolicy.MAX_ATTEMPTS) throw e
+                delay(RetryPolicy.delayMs(attempt - 1))
+            }
+        }
+    }
+
+    /** The 16-byte AES key behind [key] (fetched once per URI; data: URIs read inline). */
+    private fun hlsKey(
+        item: DownloadItem,
+        key: HlsPlaylist.Key,
+        keys: ConcurrentHashMap<String, ByteArray>,
+    ): ByteArray {
+        val uri = key.url ?: throw IOException("Encrypted stream without a key")
+        keys[uri]?.let { return it }
+        val bytes =
+            if (uri.startsWith("data:", ignoreCase = true)) {
+                val payload = uri.substringAfter(',')
+                if (uri.substringBefore(',').endsWith(";base64", ignoreCase = true)) {
+                    java.util.Base64.getDecoder().decode(payload)
+                } else {
+                    java.net.URLDecoder.decode(payload, "ISO-8859-1").toByteArray(Charsets.ISO_8859_1)
+                }
+            } else {
+                client.newCall(requestFor(item, uri).build()).execute().use { r ->
+                    if (!r.isSuccessful) throw HttpFailure(r.code, RetryPolicy.parseRetryAfter(r.header("Retry-After")))
+                    r.body.byteStream().use { it.readNBytesCompat(1024) }
+                }
+            }
+        if (bytes.size != 16) throw IOException("The stream's key is not a 16-byte AES-128 key")
+        keys[uri] = bytes
+        return bytes
+    }
+
+    private fun skipFully(
+        input: java.io.InputStream,
+        bytes: Long,
+    ) {
+        var left = bytes
+        val scratch = ByteArray(BUFFER_SIZE)
+        while (left > 0) {
+            val skipped = input.skip(left)
+            if (skipped > 0) {
+                left -= skipped
+                continue
+            }
+            val read = input.read(scratch, 0, minOf(scratch.size.toLong(), left).toInt())
+            if (read < 0) throw IOException("Short segment")
+            left -= read
+        }
+    }
+
+    /** Runs a playlist / key fetch with the engine's retry policy. */
+    private suspend fun <T> withHttpRetries(block: () -> T): T {
+        var attempt = 0
+        while (true) {
+            currentCoroutineContext().ensureActive()
+            try {
+                return block()
+            } catch (e: HttpFailure) {
+                if (e.outcome != RetryPolicy.Outcome.RETRY || ++attempt > PROBE_RETRIES) throw e
+                delay(RetryPolicy.delayMs(attempt - 1, e.retryAfterMs))
+            } catch (e: IOException) {
+                if (++attempt > PROBE_RETRIES) throw e
+                delay(RetryPolicy.delayMs(attempt - 1))
+            }
+        }
+    }
+
+    /**
+     * FTP through the platform's `java.net.URL` handler (anonymous, or user:password@ in the link).
+     * One stream, no resume inside a file: a retry starts the file again.
+     */
+    private suspend fun fetchFtp(
+        id: String,
+        item: DownloadItem,
+        part: File,
+        meter: SpeedMeter,
+    ) {
+        var attempt = 0
+        part.parentFile?.mkdirs()
+        while (true) {
+            currentCoroutineContext().ensureActive()
+            var written = 0L
+            try {
+                val connection = java.net.URL(item.url).openConnection()
+                connection.connectTimeout = 20_000
+                connection.readTimeout = 45_000
+                val size = runCatching { connection.contentLengthLong }.getOrDefault(-1L)
+                if (size > 0) mutate(id) { it.copy(total = size) }
+                coroutineScope {
+                    val reporter = launch { report(id, size, meter, single = { written }) { emptyList() } }
+                    connection.getInputStream().use { input ->
+                        part.outputStream().use { out ->
+                            val buffer = ByteArray(BUFFER_SIZE)
+                            while (true) {
+                                currentCoroutineContext().ensureActive()
+                                val read = input.read(buffer)
+                                if (read < 0) break
+                                limiter.reserve(read).takeIf { it > 0 }?.let { delay(it) }
+                                out.write(buffer, 0, read)
+                                written += read
+                                meter.add(read.toLong())
+                                countBytes(read.toLong())
+                            }
+                        }
+                    }
+                    reporter.cancel()
+                }
+                if (size > 0 && written != size) throw IOException("Short download: $written of $size")
+                mutate(id) { it.copy(downloaded = written, total = written) }
+                return
+            } catch (e: IOException) {
+                if (++attempt > RetryPolicy.MAX_ATTEMPTS) throw e
+                delay(RetryPolicy.delayMs(attempt - 1))
+            }
+        }
+    }
+
+    /** What a link is before it is queued (name, size, kind), from its resolver; null when it can't tell. */
+    suspend fun preview(
+        context: Context,
+        url: String,
+    ): ResolvedFile? {
+        init(context)
+        return withContext(Dispatchers.IO) { runCatching { LinkResolvers.resolve(url).firstOrNull() }.getOrNull() }
+    }
+
+    /**
+     * Adds a file a tool made (trim, audio, compress) as a finished download next to its source:
+     * copied into Downloads/Mawja/<category>, hashed, published. [file] is left for the caller to delete.
+     */
+    fun addToolOutput(
+        context: Context,
+        source: DownloadItem,
+        file: File,
+        fileName: String,
+        mimeType: String,
+        tag: String,
+    ): DownloadItem {
+        init(context)
+        val name = SmartNaming.clean(fileName)
+        val draft =
+            DownloadItem(
+                id = UUID.randomUUID().toString(),
+                title = name,
+                url = "tool://${source.id}/$tag",
+                fileName = name,
+                mimeType = mimeType,
+                subfolder = "",
+                headers = emptyMap(),
+                sourceId = null,
+            )
+        val folder = if (DownloaderPrefs.autoSort(context)) draft.category.folder else source.subfolder
+        val target = Target.create(context, draft.copy(subfolder = folder))
+        val sha = MessageDigest.getInstance("SHA-256")
+        var copied = 0L
+        try {
+            target.stream.use { out ->
+                file.inputStream().use { input ->
+                    val buffer = ByteArray(128 * 1024)
+                    while (true) {
+                        val read = input.read(buffer)
+                        if (read < 0) break
+                        out.write(buffer, 0, read)
+                        sha.update(buffer, 0, read)
+                        copied += read
+                    }
+                }
+            }
+            target.publish(context)
+        } catch (t: Throwable) {
+            target.discard(context)
+            throw t
+        }
+        val now = System.currentTimeMillis()
+        val done =
+            draft.copy(
+                state = State.COMPLETED,
+                contentUri = target.uri.toString(),
+                fileName = target.displayName,
+                title = target.displayName,
+                subfolder = folder,
+                downloaded = copied,
+                total = copied,
+                sha256 = hex(sha.digest()),
+                verified = true,
+                safety = FileSafety.Verdict.OK.name,
+                createdAt = now,
+                finishedAt = now,
+            )
+        _items.update { listOf(done) + it }
+        emit(done)
+        persist(force = true)
+        return done
+    }
+
     private fun countBytes(bytes: Long) {
         if (bytes > 0) unsavedBytes.addAndGet(bytes)
     }
@@ -996,6 +1432,12 @@ object DownloadEngine {
         id: String,
     ): File = File(File(context.filesDir, "parts"), "$id.part")
 
+    /** Where an HLS download keeps its finished pieces until they are joined. */
+    private fun hlsDir(
+        context: Context,
+        id: String,
+    ): File = File(File(context.filesDir, "parts"), "$id.hls")
+
     private fun persist(force: Boolean) {
         val ctx = appContext ?: return
         val now = System.currentTimeMillis()
@@ -1030,6 +1472,10 @@ object DownloadEngine {
         DuplicateFinder.Record(id, url, sourceId, fileName, total, sha256, state == State.COMPLETED, isActive, finishedAt)
 
     private const val OCTET = "application/octet-stream"
+    private const val HLS_MIME = "application/vnd.apple.mpegurl"
+
+    /** An encrypted piece is decrypted in memory; real HLS segments are a few MB. */
+    private const val MAX_ENCRYPTED_PIECE = 256L shl 20
     private const val PROBE_RETRIES = 4
     private const val MAX_UNZIP_ENTRIES = 10_000
     private const val MAX_UNZIP_BYTES = 8L shl 30

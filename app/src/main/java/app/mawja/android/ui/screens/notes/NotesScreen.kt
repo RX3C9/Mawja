@@ -56,10 +56,10 @@ import app.mawja.android.R
 import app.mawja.android.data.model.Video
 import app.mawja.android.data.notes.Note
 import app.mawja.android.data.notes.NoteKind
-import app.mawja.android.ui.components.layout.LocalFlowBottomInsets
+import app.mawja.android.ui.components.layout.LocalMawjaBottomInsets
 import app.mawja.android.ui.components.layout.floatAboveBottomChrome
 import app.mawja.android.ui.components.layout.navigation.LocalMediaNavigator
-import app.mawja.android.ui.components.layout.rememberFlowPaneScaffoldDirective
+import app.mawja.android.ui.components.layout.rememberMawjaPaneScaffoldDirective
 import app.mawja.android.ui.components.layout.topbar.MawjaTopBar
 import app.mawja.android.ui.components.shared.MawjaEmptyState
 import app.mawja.android.ui.components.shared.MawjaNoteEditorDialog
@@ -83,7 +83,7 @@ internal fun NotesScreen(
     viewModel: NotesViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val navigator = rememberListDetailPaneScaffoldNavigator<String>(scaffoldDirective = rememberFlowPaneScaffoldDirective())
+    val navigator = rememberListDetailPaneScaffoldNavigator<String>(scaffoldDirective = rememberMawjaPaneScaffoldDirective())
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val resources = LocalResources.current
@@ -192,7 +192,7 @@ internal fun NotesScreen(
                 }
             }
         },
-        snackbarHost = { SnackbarHost(snackbarHostState, Modifier.floatAboveBottomChrome(LocalFlowBottomInsets.current)) },
+        snackbarHost = { SnackbarHost(snackbarHostState, Modifier.floatAboveBottomChrome(LocalMawjaBottomInsets.current)) },
         containerColor = MaterialTheme.colorScheme.background,
     ) { padding ->
         Box(modifier = Modifier.fillMaxSize().padding(padding)) {

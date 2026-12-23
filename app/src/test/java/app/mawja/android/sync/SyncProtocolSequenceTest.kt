@@ -25,7 +25,7 @@ import org.junit.Test
 import java.util.concurrent.atomic.AtomicReference
 
 /**
- * End-to-end protocol loopback that locks in the canonical FLOW-SYNC/1 sequence agreed with the
+ * End-to-end protocol loopback that locks in the canonical MAWJA-SYNC/1 sequence agreed with the
  * desktop authority: `MANIFEST` → `CONSENT` both ways → per-collection `CHUNK*`/`CHUNK_ACK`/
  * `COMPLETE` → one aggregate `APPLY_RESULT`. Two [SyncProtocol] instances run concurrently over a
  * pair of in-memory channels.
@@ -47,7 +47,7 @@ class SyncProtocolSequenceTest {
             override suspend fun confirmConsent(summary: TransferSummary) = true
         }
 
-    private fun hello(tag: String) = Hello("dev-$tag", "Flow ($tag)", "android", "1.0")
+    private fun hello(tag: String) = Hello("dev-$tag", "Mawja ($tag)", "android", "1.0")
 
     private fun playlistsPayload(): Map<String, CollectionWire> {
         // Mirror the desktop's canonical playlist shape, INCLUDING items + a null youtubeId, so the

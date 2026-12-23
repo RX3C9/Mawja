@@ -36,7 +36,7 @@ data class MusicSection(
 )
 
 /**
- * Advanced Music Recommendation Algorithm (FlowMusicAlgorithm)
+ * Advanced Music Recommendation Algorithm (MawjaMusicAlgorithm)
  *
  * A hybrid recommendation engine that combines:
  * 1. YouTube Music's native Home Feed (Gold Standard)

@@ -39,7 +39,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.mawja.android.R
 import app.mawja.android.data.localmedia.LocalMediaItem
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.library.LibrarySelection
 import app.mawja.android.ui.components.library.libraryGridLayoutFor
 import app.mawja.android.ui.components.shared.MawjaEmptyState
@@ -95,7 +95,7 @@ internal fun LocalMediaContent(
                 remember(state.items.size, grid, asGrid) { if (asGrid) grid.partialRows(state.items.size) else emptySet() }
             LazyVerticalGrid(
                 columns = GridCells.Fixed(if (showFolders) 1 else columns),
-                contentPadding = PaddingValues(start = gridPadding, end = gridPadding, bottom = flowBottomContentPadding()),
+                contentPadding = PaddingValues(start = gridPadding, end = gridPadding, bottom = mawjaBottomContentPadding()),
                 horizontalArrangement = Arrangement.spacedBy(grid.spacing),
                 modifier = Modifier.fillMaxSize(),
             ) {

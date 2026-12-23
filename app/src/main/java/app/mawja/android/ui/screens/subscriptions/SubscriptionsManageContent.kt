@@ -35,7 +35,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.mawja.android.R
 import app.mawja.android.data.model.Channel
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.shared.MawjaConnectedToggleGroup
 import app.mawja.android.ui.components.shared.MawjaToggleOption
 
@@ -116,7 +116,7 @@ internal fun SubscriptionsManageContent(
                     start = ContentHorizontalPadding,
                     end = ContentHorizontalPadding,
                     top = 4.dp,
-                    bottom = flowBottomContentPadding(),
+                    bottom = mawjaBottomContentPadding(),
                 ),
             verticalArrangement = Arrangement.spacedBy(ListItemSpacing),
         ) {

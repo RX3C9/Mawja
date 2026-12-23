@@ -38,7 +38,7 @@ import app.mawja.android.R
 import app.mawja.android.ui.components.shared.MawjaSheetHeader
 import app.mawja.android.ui.components.shared.MawjaSwitch
 import app.mawja.android.ui.components.shared.ReorderHandle
-import app.mawja.android.ui.components.shared.rememberFlowSheetState
+import app.mawja.android.ui.components.shared.rememberMawjaSheetState
 import sh.calvin.reorderable.ReorderableColumn
 
 private val RowPadding = 24.dp
@@ -71,7 +71,7 @@ internal fun LyricsProvidersSheet(
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberFlowSheetState(),
+        sheetState = rememberMawjaSheetState(),
         containerColor = MaterialTheme.colorScheme.surface,
     ) {
         MawjaSheetHeader(

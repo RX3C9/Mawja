@@ -9,7 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.mawja.android.ui.components.FeedGridLayout
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.shared.card.VideoCardLayout
 import app.mawja.android.ui.components.shared.card.VideoCardSkeleton
 
@@ -43,7 +43,7 @@ fun FeedGridSkeleton(
     LazyVerticalGrid(
         columns = plan.cells,
         modifier = modifier.fillMaxSize(),
-        contentPadding = plan.contentPadding(top = topPadding, bottom = flowBottomContentPadding()),
+        contentPadding = plan.contentPadding(top = topPadding, bottom = mawjaBottomContentPadding()),
         verticalArrangement = Arrangement.spacedBy(plan.rowSpacing),
         userScrollEnabled = false,
     ) {

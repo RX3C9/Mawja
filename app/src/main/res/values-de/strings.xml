@@ -164,7 +164,7 @@
     <string name="release_notes">VERSIONSHINWEISE</string>
     <string name="premiere_date_prefix">Premieren %1$s</string>
     <string name="maybe_later">Vielleicht später</string>
-    <string name="update_flow">Mawja Aktualisieren</string>
+    <string name="update_mawja">Mawja Aktualisieren</string>
     <string name="nav_home">Startseite</string>
     <string name="nav_shorts">Shorts</string>
     <string name="nav_music">Musik</string>
@@ -278,33 +278,33 @@
     <string name="peace_and_quiet">Ruhe und Frieden</string>
     <string name="notifications_empty_body">Jetzt bist du auf dem neuesten Stand! Neue Updates aus deinen Abonnements werden hier angezeigt.</string>
     <string name="settings_title">Einstellungen</string>
-    <string name="settings_flow_engine_header">Mawja Engine</string>
+    <string name="settings_mawja_engine_header">Mawja Engine</string>
     <string name="settings_active_learning">AKTIVES LERNEN</string>
     <string name="settings_reset_brain_title">Mawja-Persönlichkeit zurücksetzen?</string>
     <string name="settings_reset_brain_body">Dadurch wird dein „Mawja Brain“-Profil gelöscht.\n\n• Erlernte Themen werden vergessen.\n• Persönlichkeitsmerkmale werden zurückgesetzt.\n• Empfehlungen werden auf die Standardeinstellungen zurückgesetzt.\n\nDies kann nicht rückgängig gemacht werden.</string>
     <string name="settings_reset_everything">Alles zurücksetzen</string>
     <string name="settings_analyzing_interactions">Analysieren Sie Ihre Interaktionen...</string>
     <string name="settings_view_analytics">Analysen anzeigen</string>
-    <string name="deep_flow_mode_title">Deep-Mawja-Modus</string>
-    <string name="deep_flow_mode_subtitle">Lernen unterbrechen – während du stöberst</string>
-    <string name="deep_flow_learning_paused">Lernen pausiert</string>
-    <string name="deep_flow_expires_in">Läuft in %s ab</string>
-    <string name="deep_flow_expire_duration_title">Automatisch deaktivieren nach</string>
-    <string name="deep_flow_expire_duration_subtitle">Das Lernen wird automatisch nach %s fortgesetzt</string>
-    <string name="deep_flow_dialog_title">Pausendauer</string>
-    <string name="deep_flow_dialog_body">Wie lange sollte das Lernen unterbrochen bleiben?</string>
-    <string name="deep_flow_enabled_message">Deep Mawja aktiviert</string>
-    <string name="deep_flow_disabled_message">Deep Mawja deaktiviert</string>
-    <string name="deep_flow_expired_message">Der Deep Mawja-Timer ist abgelaufen</string>
-    <string name="deep_flow_active_until_disabled">Deep Mawja bleibt aktiv, bis Sie es ausschalten</string>
-    <string name="deep_flow_duration_never">Niemals</string>
-    <string name="deep_flow_duration_1h">1 Stunde</string>
-    <string name="deep_flow_duration_2h">2 Stunden</string>
-    <string name="deep_flow_duration_4h">4 Stunden</string>
-    <string name="deep_flow_duration_6h">6 Stunden</string>
-    <string name="deep_flow_duration_8h">8 Stunden</string>
-    <string name="deep_flow_duration_12h">12 Stunden</string>
-    <string name="deep_flow_duration_24h">24 Stunden</string>
+    <string name="deep_mawja_mode_title">Deep-Mawja-Modus</string>
+    <string name="deep_mawja_mode_subtitle">Lernen unterbrechen – während du stöberst</string>
+    <string name="deep_mawja_learning_paused">Lernen pausiert</string>
+    <string name="deep_mawja_expires_in">Läuft in %s ab</string>
+    <string name="deep_mawja_expire_duration_title">Automatisch deaktivieren nach</string>
+    <string name="deep_mawja_expire_duration_subtitle">Das Lernen wird automatisch nach %s fortgesetzt</string>
+    <string name="deep_mawja_dialog_title">Pausendauer</string>
+    <string name="deep_mawja_dialog_body">Wie lange sollte das Lernen unterbrochen bleiben?</string>
+    <string name="deep_mawja_enabled_message">Deep Mawja aktiviert</string>
+    <string name="deep_mawja_disabled_message">Deep Mawja deaktiviert</string>
+    <string name="deep_mawja_expired_message">Der Deep Mawja-Timer ist abgelaufen</string>
+    <string name="deep_mawja_active_until_disabled">Deep Mawja bleibt aktiv, bis Sie es ausschalten</string>
+    <string name="deep_mawja_duration_never">Niemals</string>
+    <string name="deep_mawja_duration_1h">1 Stunde</string>
+    <string name="deep_mawja_duration_2h">2 Stunden</string>
+    <string name="deep_mawja_duration_4h">4 Stunden</string>
+    <string name="deep_mawja_duration_6h">6 Stunden</string>
+    <string name="deep_mawja_duration_8h">8 Stunden</string>
+    <string name="deep_mawja_duration_12h">12 Stunden</string>
+    <string name="deep_mawja_duration_24h">24 Stunden</string>
     <string name="settings_header_appearance">Aussehen</string>
     <string name="settings_header_content_playback">Inhalt &amp; Wiedergabe</string>
     <string name="settings_header_data_management">Datenmanagement</string>
@@ -366,8 +366,8 @@
     <string name="settings_item_export_data_subtitle">Sichern Sie Ihre Daten</string>
     <string name="settings_item_import_data">Daten importieren</string>
     <string name="settings_item_import_data_subtitle">Aus einem Backup wiederherstellen oder Import aus anderen Apps</string>
-    <string name="settings_item_about_flow">Über Mawja</string>
-    <string name="settings_item_about_flow_subtitle">Version, Lizenz, Mitwirkende</string>
+    <string name="settings_item_about_mawja">Über Mawja</string>
+    <string name="settings_item_about_mawja_subtitle">Version, Lizenz, Mitwirkende</string>
     <string name="settings_item_support">Unterstützung &amp; Spenden</string>
     <string name="settings_item_support_subtitle">Unterstützung bei der Entwicklung von Mawja</string>
     <string name="settings_region_dialog_title">Region auswählen</string>
@@ -425,7 +425,7 @@
     <string name="app_icon_picker_subtitle">Wählen Sie einen Launcher-Symbol-Stil. Die Änderung wird sofort wirksam und der Launcher wird kurz aktualisiert.</string>
     <string name="app_icon_picker_warning">Achtung: Beim Wechseln der Symbole wird ein Android-Systemmechanismus verwendet, der die App-Verknüpfung möglicherweise kurzzeitig von deinem Startbildschirm entfernt. Halte den Launcher bei Bedarf lange gedrückt, um sie wieder hinzuzufügen.</string>
     <string name="app_icon_apply_toast">Symbol aktualisiert - Ihr Launcher wird neu geladen</string>
-    <string name="icon_name_flow_red">Mawja Rot</string>
+    <string name="icon_name_mawja_red">Mawja Rot</string>
     <string name="icon_name_amoled">AMOLED Dunkel</string>
     <string name="icon_name_monochrome">Monochrom</string>
     <string name="icon_name_ghost">Geist</string>
@@ -640,7 +640,7 @@
     <string name="categories_switch_to_list">Zur Listenansicht wechseln</string>
     <string name="category_all">Alle</string>
     <string name="category_trending">Im Trend</string>
-    <string name="icon_name_flow_light">Mawja hell</string>
+    <string name="icon_name_mawja_light">Mawja hell</string>
     <string name="lyrics_provider_lyrics_plus">LyricsPlus</string>
     <string name="content_settings_subs_show_shorts_subtitle">„Shorts“ im Abonnement-Feed anzeigen</string>
     <string name="content_settings_subs_show_live_title">Live-Streams im Abonnement</string>
@@ -942,8 +942,8 @@
     <string name="local_media_grant">Zugriff gewähren</string>
     <string name="history_tab_local_videos">Lokale Videos</string>
     <string name="history_tab_local_music">Lokale Musik</string>
-    <string name="deep_flow_save_history_title">Zum Verlauf hinzufügen</string>
-    <string name="deep_flow_save_history_subtitle">Behalte Wiedergabeverlauf ohne Interessen zu trainieren</string>
+    <string name="deep_mawja_save_history_title">Zum Verlauf hinzufügen</string>
+    <string name="deep_mawja_save_history_subtitle">Behalte Wiedergabeverlauf ohne Interessen zu trainieren</string>
     <string name="content_settings_watched_threshold_title">Als „gesehen“ markieren, wenn</string>
     <string name="content_settings_watched_threshold_dialog_body">Legen Sie fest, wie viel von einem Video abgespielt werden muss, bevor es als angesehen gilt und ausgeblendet wird.</string>
     <string name="share_link_only_template">https://youtube.com/watch?v=%1$s</string>
@@ -1000,12 +1000,12 @@
     <string name="shorts_player_ui_impressive">Beeindruckend</string>
     <string name="shorts_saved">Short gespeichert</string>
     <string name="shorts_unsaved">Short, nicht gespeichert</string>
-    <string name="import_flow_backup_success">Mawja-Backup erfolgreich importiert</string>
-    <string name="import_flow_backup_failed_template">Der Import des Mawja-Backups ist fehlgeschlagen: %1$s</string>
+    <string name="import_mawja_backup_success">Mawja-Backup erfolgreich importiert</string>
+    <string name="import_mawja_backup_failed_template">Der Import des Mawja-Backups ist fehlgeschlagen: %1$s</string>
     <string name="import_newpipe_failed_template">Der Import des NewPipe-Backups ist fehlgeschlagen: %1$s</string>
     <string name="import_youtube_failed_template">Der Import des YouTube-Backups ist fehlgeschlagen: %1$s</string>
-    <string name="import_flow_backup_item_title">Mawja-Backup importieren</string>
-    <string name="import_flow_backup_desc">Stellen Sie Ihren Verlauf, Ihre Einstellungen und Ihre Abonnements aus einer Mawja-Backup wieder her.</string>
+    <string name="import_mawja_backup_item_title">Mawja-Backup importieren</string>
+    <string name="import_mawja_backup_desc">Stellen Sie Ihren Verlauf, Ihre Einstellungen und Ihre Abonnements aus einer Mawja-Backup wieder her.</string>
     <string name="import_from_newpipe">Aus NewPipe importieren</string>
     <string name="player_settings_display">Anzeige</string>
     <string name="sleep_timer_stops_in">Schaltet sich nach</string>
@@ -1253,7 +1253,7 @@
     <string name="subtitle_background_color">Hintergrundfarbe</string>
     <string name="check_for_updates">Nach Updates suchen</string>
     <string name="checking_for_updates">Suche nach Updates…</string>
-    <string name="flow_is_up_to_date">Mawja ist auf dem neuesten Stand!</string>
+    <string name="mawja_is_up_to_date">Mawja ist auf dem neuesten Stand!</string>
     <string name="update_check_failed">Konnte nicht nach Updates suchen. Überprüfe deine Verbindung.</string>
     <string name="sync_devices_title">Synchronisiere Geräte</string>
     <string name="sync_notification_title">Geräte synchronisieren</string>
@@ -1363,7 +1363,7 @@
     <string name="processing">Verarbeiten…</string>
     <string name="recognition_error">Erkennung fehlgeschlagen</string>
     <string name="try_again">Erneut versuchen</string>
-    <string name="search_in_flow">In Mawja suchen</string>
+    <string name="search_in_mawja">In Mawja suchen</string>
     <string name="recognition_clear_history">Verlauf leeren?</string>
     <string name="appearance_variant_title">Designstil</string>
     <string name="appearance_variant_amoled">AMOLED</string>
@@ -1442,7 +1442,7 @@
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="about_license_name">GNU GPL v3</string>
     <string name="about_changelog">Änderungsprotokoll</string>
-    <string name="whats_new_in_flow">Was gibt es Neues bei Mawja?</string>
+    <string name="whats_new_in_mawja">Was gibt es Neues bei Mawja?</string>
     <string name="no_changelog_found_message">Es wurde kein Änderungsprotokoll gefunden.</string>
     <string name="error_changelog_load">Die Änderungsprotokoll-Datei konnte nicht geladen werden.</string>
     <string name="app_logo_desc">App Logo</string>
@@ -1471,7 +1471,7 @@
     <string name="playlist_sort_date_published_oldest">Veröffentlichungsdatum (ältestes)</string>
     <string name="remove_selected_playlist_text">Sie werden aus dieser Playlist entfernt.</string>
     <string name="remove_selected_watch_later_text">Sie werden aus „Später ansehen“ entfernt.</string>
-    <string name="welcome_to_flow">Willkommen bei Mawja</string>
+    <string name="welcome_to_mawja">Willkommen bei Mawja</string>
     <string name="onboarding_interests_title">Was macht dir Spaß?</string>
     <string name="onboarding_interests_hint">Wähle mindestens %1$d Themen aus, um deinen Feed individuell anzupassen. Es fehlen noch %2$d.</string>
     <string name="onboarding_channels_empty_prompt">Gib einen Kanalnamen ein, um danach zu suchen</string>
@@ -1482,7 +1482,7 @@
     <string name="onboarding_btn_continue">Weiter</string>
     <string name="category_creative">Kreativ</string>
     <string name="category_news_current_events">Nachrichten &amp; Aktuelles</string>
-    <string name="flow_control_center">Mawja Kontrollzentrum</string>
+    <string name="mawja_control_center">Mawja Kontrollzentrum</string>
     <string name="filter_deep_cuts">Deep cuts</string>
     <string name="player_portrait_seekbar_width_title">Breite der Suchleiste im Hochformat</string>
     <string name="player_settings_stable_voice">Stabiler Ton</string>
@@ -1666,7 +1666,7 @@
     <string name="diagnostics_clear_crashes">Absturzberichte löschen</string>
     <string name="diagnostics_clear_confirm_title">Absturzberichte löschen?</string>
     <string name="diagnostics_clear_confirm_body">Alle gespeicherten Absturzberichte werden endgültig gelöscht. Dieser Vorgang kann nicht rückgängig gemacht werden.</string>
-    <string name="tv_settings_flow_engine">Mawja Engine</string>
+    <string name="tv_settings_mawja_engine">Mawja Engine</string>
     <string name="newpipe_extractor_subtitle">Kern-Extraktionsbibliothek</string>
     <string name="onboarding_step_interests">Interessen</string>
     <plurals name="subscriptions_refresh_progress_template">
@@ -1750,7 +1750,7 @@
     <string name="import_label_libretube_playlists">LibreTube Playlisten</string>
     <string name="import_label_youtube_takeout">YouTube-Auszug</string>
     <string name="imported_from_google_takeout">Aus Google-Auszug importieren</string>
-    <string name="flow_neural_profile_export_subject">Mawja Neural Profil Export</string>
+    <string name="mawja_neural_profile_export_subject">Mawja Neural Profil Export</string>
     <string name="export_music_brain_title">Export Musik Engine Daten</string>
     <string name="export_music_brain_desc">Speichere Sie ihr Musikgeschmacksprofil als JSON-Datei</string>
     <string name="music_brain_export_success">Musik Engine Daten exportiert</string>
@@ -1906,11 +1906,11 @@
     <string name="notifications_removed">Benachrichtigung entfernt</string>
     <string name="notifications_open_settings">Benachrichtigungseinstellungen</string>
     <string name="notifications_clear_title">Benachrichtigungen leeren?</string>
-    <plurals name="deep_flow_duration_hours">
+    <plurals name="deep_mawja_duration_hours">
         <item quantity="one">%1$d Stunde</item>
         <item quantity="other">%1$d Stunden</item>
     </plurals>
-    <string name="icon_name_flow_play">Mawja Play</string>
+    <string name="icon_name_mawja_play">Mawja Play</string>
     <string name="player_appearance_haptics_title">Vibration</string>
     <string name="player_appearance_gesture_overlay_subtitle">Wie Lautstärke und Helligkeit gezeigt werden, während du wischst</string>
     <string name="gesture_overlay_style_vertical">Vertikal</string>
@@ -1936,7 +1936,7 @@
         <item quantity="one">%1$d Eintrag</item>
         <item quantity="other">%1$d Einträge</item>
     </plurals>
-    <string name="downloads_recover_body">Flow speichert Dowloads in Download/Flow und Music/Flow. Um die Dateien aufzulisten, die eine frühere Installation dort gespeichert hat, erlaube Zugriff auf Videos und Musik.</string>
+    <string name="downloads_recover_body">Frühere Versionen speicherten Downloads in Download/Flow und Music/Flow. Um die Dateien aufzulisten, die eine frühere Installation dort gespeichert hat, erlaube Zugriff auf Videos und Audio.</string>
     <string name="downloads_recover_allow">Zugriff erlauben</string>
     <string name="downloads_recover_dismiss">Nicht jetzt</string>
     <plurals name="downloads_recovered_count">
@@ -2115,7 +2115,7 @@
         <item quantity="other">%1$d Videos entfernen?</item>
     </plurals>
     <string name="onboarding_channels_results_header">Kanäle</string>
-    <string name="onboarding_import_source_flow">Mawja Backup</string>
+    <string name="onboarding_import_source_mawja">Mawja Backup</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_done">Importiert</string>
     <string name="onboarding_progress">Schritt %1$d von %2$d</string>

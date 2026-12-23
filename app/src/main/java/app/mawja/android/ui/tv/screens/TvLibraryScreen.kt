@@ -19,7 +19,7 @@ import app.mawja.android.data.model.Video
 import app.mawja.android.data.music.DownloadedTrack
 import app.mawja.android.data.music.model.MusicTrack
 import app.mawja.android.data.video.DownloadedVideo
-import app.mawja.android.ui.components.layout.flowBottomContentPadding
+import app.mawja.android.ui.components.layout.mawjaBottomContentPadding
 import app.mawja.android.ui.components.library.LibrarySection
 import app.mawja.android.ui.components.shared.MawjaEmptyState
 import app.mawja.android.ui.components.shared.MediaKind
@@ -59,7 +59,7 @@ fun TvLibraryScreen(
     TvScreenFrame(modifier = modifier) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = flowBottomContentPadding(extra = 24.dp)),
+            contentPadding = PaddingValues(bottom = mawjaBottomContentPadding(extra = 24.dp)),
             verticalArrangement = Arrangement.spacedBy(ShelfSpacing),
         ) {
             val hidden = hiddenSections ?: return@LazyColumn

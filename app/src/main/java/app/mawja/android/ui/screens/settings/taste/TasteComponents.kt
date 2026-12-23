@@ -34,7 +34,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.mawja.android.R
 import app.mawja.android.data.recommendation.MawjaPersona
-import app.mawja.android.ui.components.shared.flowArtistShape
+import app.mawja.android.ui.components.shared.mawjaArtistShape
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.roundToInt
@@ -60,7 +60,7 @@ internal fun PersonaEmblem(
 ) {
     Surface(
         modifier = modifier,
-        shape = flowArtistShape(),
+        shape = mawjaArtistShape(),
         color = MaterialTheme.colorScheme.primaryContainer,
         contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
     ) {

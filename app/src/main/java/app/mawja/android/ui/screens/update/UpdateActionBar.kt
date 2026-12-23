@@ -26,7 +26,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.mawja.android.R
-import app.mawja.android.ui.components.layout.LocalFlowBottomInsets
+import app.mawja.android.ui.components.layout.LocalMawjaBottomInsets
 import app.mawja.android.ui.components.shared.MawjaActionButton
 import app.mawja.android.ui.components.shared.MawjaMaxContentWidth
 
@@ -42,7 +42,7 @@ internal fun UpdateActionBar(
     onSecondary: () -> Unit,
 ) {
     Box(
-        Modifier.fillMaxWidth().padding(bottom = LocalFlowBottomInsets.current.contentBottom),
+        Modifier.fillMaxWidth().padding(bottom = LocalMawjaBottomInsets.current.contentBottom),
         contentAlignment = Alignment.Center,
     ) {
         Row(

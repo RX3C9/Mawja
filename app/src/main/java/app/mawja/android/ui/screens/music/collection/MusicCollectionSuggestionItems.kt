@@ -21,7 +21,7 @@ import app.mawja.android.ui.components.music.header.MusicSectionAction
 import app.mawja.android.ui.components.music.header.MusicSectionHeader
 import app.mawja.android.ui.components.music.item.MusicItemDensity
 import app.mawja.android.ui.components.music.item.MusicTrackItem
-import app.mawja.android.ui.components.shared.flowSegmentShape
+import app.mawja.android.ui.components.shared.mawjaSegmentShape
 import app.mawja.android.ui.theme.Dimensions
 
 /** The suggestions under a playlist; [onAdd] is set only where songs can be added. */
@@ -60,7 +60,7 @@ internal fun LazyListScope.collectionSuggestions(suggestions: CollectionSuggesti
             onLongClick = { suggestions.onMenu(track) },
             modifier = Modifier.padding(horizontal = Dimensions.ContentPaddingHorizontal),
             density = MusicItemDensity.Compact,
-            shape = flowSegmentShape(index = index, count = state.tracks.size),
+            shape = mawjaSegmentShape(index = index, count = state.tracks.size),
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             showMenu = false,
             trailingContent =

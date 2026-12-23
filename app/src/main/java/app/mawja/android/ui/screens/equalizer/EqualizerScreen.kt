@@ -52,15 +52,15 @@ import app.mawja.android.R
 import app.mawja.android.data.audio.eq.EqMode
 import app.mawja.android.data.audio.eq.EqState
 import app.mawja.android.ui.components.equalizer.EqBandEditor
-import app.mawja.android.ui.components.layout.LocalFlowBottomInsets
+import app.mawja.android.ui.components.layout.LocalMawjaBottomInsets
 import app.mawja.android.ui.components.layout.floatAboveBottomChrome
 import app.mawja.android.ui.components.layout.topbar.MawjaGlobalActionsMode
 import app.mawja.android.ui.components.layout.topbar.MawjaTopBar
 import app.mawja.android.ui.components.layout.topbar.MawjaTopBarMenuItem
 import app.mawja.android.ui.components.layout.topbar.MawjaTopBarOverflow
 import app.mawja.android.ui.components.shared.MawjaModalSheetDefaults
-import app.mawja.android.ui.components.shared.rememberFlowPaneState
-import app.mawja.android.ui.components.shared.rememberFlowSheetState
+import app.mawja.android.ui.components.shared.rememberMawjaPaneState
+import app.mawja.android.ui.components.shared.rememberMawjaSheetState
 import app.mawja.android.utils.shareLink
 import kotlinx.coroutines.launch
 
@@ -87,7 +87,7 @@ fun EqualizerScreen(
     var dialog by remember { mutableStateOf<EqDialog?>(null) }
     val systemEqualizer = remember { viewModel.systemEqualizerIntent() }
     val undoLabel = stringResource(R.string.undo)
-    val panes = rememberFlowPaneState()
+    val panes = rememberMawjaPaneState()
     val twoPane = !inSettings && panes.showsSidePane
 
     val openFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(viewModel::importFromFile) }
@@ -114,7 +114,7 @@ fun EqualizerScreen(
         modifier = modifier,
         contentWindowInsets = WindowInsets(0.dp),
         containerColor = MaterialTheme.colorScheme.background,
-        snackbarHost = { SnackbarHost(snackbar, Modifier.floatAboveBottomChrome(LocalFlowBottomInsets.current)) },
+        snackbarHost = { SnackbarHost(snackbar, Modifier.floatAboveBottomChrome(LocalMawjaBottomInsets.current)) },
         topBar = {
             if (showPresets) {
                 MawjaTopBar(
@@ -218,7 +218,7 @@ private fun BandSheet(
 ) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberFlowSheetState(),
+        sheetState = rememberMawjaSheetState(),
         modifier = MawjaModalSheetDefaults.modifier,
         contentWindowInsets = MawjaModalSheetDefaults.contentWindowInsets,
     ) {
